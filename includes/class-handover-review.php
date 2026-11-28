@@ -117,7 +117,7 @@ final class Handover_Review {
 			echo '<p><label for="handover-review-note">' . esc_html__( 'What needs changing', 'handover-reports' ) . '</label><textarea id="handover-review-note" class="widefat" name="handover_review_note" rows="3" maxlength="1000"></textarea></p>';
 		}
 		foreach ( $buttons as $action => $label ) {
-			echo '<p><button type="submit" class="button' . ( 'approve' === $action ? ' button-primary' : '' ) . ' widefat" name="handover_review" value="' . esc_attr( $action ) . '">' . esc_html( $label ) . '</button></p>';
+			echo '<p><button type="submit" class="button widefat handover-review-' . esc_attr( $action ) . '" name="handover_review" value="' . esc_attr( $action ) . '">' . esc_html( $label ) . '</button></p>';
 		}
 	}
 

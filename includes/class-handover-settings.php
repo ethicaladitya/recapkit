@@ -114,7 +114,7 @@ final class Handover_Settings {
 		}
 		wp_enqueue_media();
 		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_script( 'handover-settings', HANDOVER_URL . 'assets/js/settings.js', array( 'jquery', 'wp-color-picker' ), HANDOVER_VERSION, true );
+		wp_enqueue_script( 'handover-settings', HANDOVER_URL . 'assets/js/settings.js', array( 'jquery', 'wp-color-picker' ), Handover_Plugin::ver( 'assets/js/settings.js' ), true );
 		wp_localize_script(
 			'handover-settings',
 			'handoverSettings',
@@ -170,8 +170,8 @@ final class Handover_Settings {
 						<td>
 							<fieldset class="handover-cover-choice">
 								<legend class="screen-reader-text"><?php esc_html_e( 'Cover', 'handover-reports' ); ?></legend>
-								<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[cover]" value="bold" <?php checked( $s['cover'], 'bold' ); ?>> <span class="handover-cover-sample is-bold" aria-hidden="true"></span> <?php esc_html_e( 'Bold: the accent colour fills the cover', 'handover-reports' ); ?></label>
-								<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[cover]" value="clean" <?php checked( $s['cover'], 'clean' ); ?>> <span class="handover-cover-sample is-clean" aria-hidden="true"></span> <?php esc_html_e( 'Clean: white, with an accent stripe', 'handover-reports' ); ?></label>
+								<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[cover]" value="bold" <?php checked( $s['cover'], 'bold' ); ?>> <span class="handover-cover-sample is-bold" style="background:<?php echo esc_attr( $s['accent'] ); ?>;border-color:<?php echo esc_attr( $s['accent'] ); ?>" aria-hidden="true"></span> <?php esc_html_e( 'Bold: the accent colour fills the cover', 'handover-reports' ); ?></label>
+								<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[cover]" value="clean" <?php checked( $s['cover'], 'clean' ); ?>> <span class="handover-cover-sample is-clean" style="background:linear-gradient(90deg,<?php echo esc_attr( $s['accent'] ); ?> 0 5px,#fff 5px)" aria-hidden="true"></span> <?php esc_html_e( 'Clean: white, with an accent stripe', 'handover-reports' ); ?></label>
 							</fieldset>
 						</td>
 					</tr>

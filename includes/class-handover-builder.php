@@ -52,7 +52,7 @@ final class Handover_Builder {
 				'icon'  => $type[2],
 			);
 		}
-		wp_enqueue_script( 'handover-builder', HANDOVER_URL . 'assets/js/builder.js', array( 'jquery', 'jquery-ui-sortable', 'wp-a11y' ), HANDOVER_VERSION, true );
+		wp_enqueue_script( 'handover-builder', HANDOVER_URL . 'assets/js/builder.js', array( 'jquery', 'jquery-ui-sortable', 'wp-a11y' ), Handover_Plugin::ver( 'assets/js/builder.js' ), true );
 		wp_localize_script(
 			'handover-builder',
 			'handoverBuilder',

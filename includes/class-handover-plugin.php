@@ -52,6 +52,7 @@ final class Handover_Plugin {
 		add_submenu_page( self::MENU, __( 'Add report', 'handover-reports' ), __( 'Add report', 'handover-reports' ), 'edit_posts', 'handover-add', array( 'Handover_Reports', 'chooser_page' ), 1 );
 		add_submenu_page( self::MENU, __( 'Templates', 'handover-reports' ), __( 'Templates', 'handover-reports' ), 'manage_options', 'handover-templates', array( 'Handover_Builder', 'page' ), 2 );
 		add_submenu_page( self::MENU, __( 'Report settings', 'handover-reports' ), __( 'Settings', 'handover-reports' ), 'manage_options', 'handover-settings', array( 'Handover_Settings', 'page' ), 3 );
+		remove_submenu_page( self::MENU, 'post-new.php?post_type=handover_report' ); // "Add report" opens the template chooser instead
 	}
 
 	/** "Settings" and "Templates" links on the Plugins screen. */
@@ -71,6 +72,12 @@ final class Handover_Plugin {
 		return add_query_arg( array_merge( array( 'post_type' => 'handover_report', 'page' => $page ), $args ), admin_url( 'edit.php' ) );
 	}
 
+	/** Version string for an asset: the plugin version plus the file's time, so a changed file is never served from cache. */
+	public static function ver( $file ) {
+		$time = @filemtime( HANDOVER_PATH . $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- a missing file just gets the plugin version
+		return HANDOVER_VERSION . ( $time ? '.' . $time : '' );
+	}
+
 	/** Is this one of the plugin's screens? */
 	public static function is_screen() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -82,7 +89,7 @@ final class Handover_Plugin {
 		if ( ! self::is_screen() ) {
 			return;
 		}
-		wp_enqueue_style( 'handover-admin', HANDOVER_URL . 'assets/css/admin.css', array(), HANDOVER_VERSION );
-		wp_enqueue_script( 'handover-admin', HANDOVER_URL . 'assets/js/admin.js', array(), HANDOVER_VERSION, true );
+		wp_enqueue_style( 'handover-admin', HANDOVER_URL . 'assets/css/admin.css', array(), Handover_Plugin::ver( 'assets/css/admin.css' ) );
+		wp_enqueue_script( 'handover-admin', HANDOVER_URL . 'assets/js/admin.js', array(), Handover_Plugin::ver( 'assets/js/admin.js' ), true );
 	}
 }

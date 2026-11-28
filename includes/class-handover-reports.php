@@ -202,8 +202,9 @@ final class Handover_Reports {
 		if ( ! $screen || Handover_Post_Types::REPORT !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
+		wp_dequeue_script( 'autosave' ); // reports save their own fields on Save; a browser backup of the title only confuses
 		wp_enqueue_media();
-		wp_enqueue_script( 'handover-report', HANDOVER_URL . 'assets/js/report.js', array( 'jquery' ), HANDOVER_VERSION, true );
+		wp_enqueue_script( 'handover-report', HANDOVER_URL . 'assets/js/report.js', array( 'jquery' ), Handover_Plugin::ver( 'assets/js/report.js' ), true );
 		wp_localize_script(
 			'handover-report',
 			'handoverReport',
@@ -242,10 +243,10 @@ final class Handover_Reports {
 		$can   = Handover_Review::can_edit( $post->ID );
 		wp_nonce_field( 'handover_save_' . $post->ID, 'handover_nonce' );
 		echo '<div class="handover-report-box">';
-		do_action( 'handover_report_box', $post );
 		if ( $can ) {
 			echo '<p><button type="submit" name="save" id="publish" class="button button-primary button-large handover-save">' . esc_html__( 'Save report', 'handover-reports' ) . '</button></p>';
 		}
+		do_action( 'handover_report_box', $post );
 		if ( $saved ) {
 			echo '<p class="handover-actions">';
 			echo '<a class="button" target="_blank" rel="noopener" href="' . esc_url( self::action_url( 'handover_preview', $post->ID ) ) . '">' . esc_html__( 'Preview', 'handover-reports' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'handover-reports' ) . '</span></a> ';

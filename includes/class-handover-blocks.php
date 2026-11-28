@@ -707,7 +707,7 @@ final class Handover_Blocks {
 		$pct  = 0.0 !== $b ? $diff / abs( $b ) * 100 : null;
 		$text = ( $diff > 0 ? '+' : '−' ) . self::number( abs( $diff ) );
 		if ( null !== $pct ) {
-			$text .= ' (' . ( $diff > 0 ? '+' : '−' ) . self::number( abs( $pct ), 0 ) . '%)';
+			$text .= ' (' . ( $diff > 0 ? '+' : '−' ) . self::number( abs( $pct ), abs( $pct ) < 10 ? 1 : 0 ) . '%)';
 		}
 		$good = 'none' === $better ? null : ( 'up' === $better ? $diff > 0 : $diff < 0 );
 		return array(

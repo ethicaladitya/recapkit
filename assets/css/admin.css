@@ -52,7 +52,7 @@
 .hb-section { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 12px 14px 4px; margin: 0 0 14px; }
 .hb-section-head { display: flex; align-items: center; gap: 8px; }
 .hb-num { flex: none; width: 24px; height: 24px; border-radius: 12px; background: #1d2327; color: #fff; font-weight: 600; font-size: 12px; text-align: center; line-height: 24px; }
-.hb-section-title { flex: 1; font-size: 16px; font-weight: 600; min-width: 0; }
+.hb-section-title { flex: 1; font-size: 16px; font-weight: 600; min-width: 0; width: 100%; }
 .hb-intro { width: 100%; margin: 8px 0 10px; font-size: 13px; resize: vertical; }
 .hb-tools { display: inline-flex; gap: 2px; align-items: center; flex: none; }
 .hb-icon { color: #50575e; padding: 4px !important; border-radius: 4px; min-width: 30px; min-height: 30px; }
@@ -118,13 +118,15 @@
 .handover-report-box .handover-save { width: 100%; text-align: center; }
 .handover-trash { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #f0f0f1; }
 .handover-trash .submitdelete { color: #b32d2e; }
+.handover-review-status { margin: 4px 0 8px; }
+.handover-review-approve { border-color: #00a32a !important; color: #00632e !important; }
 .handover-review-note { background: #fcf0f1; border-left: 3px solid #d63638; padding: 6px 10px; margin: 0 0 10px; }
 fieldset[disabled] { opacity: .75; }
 
 /* Settings */
 .handover-logo-field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .handover-logo-preview { max-height: 56px; max-width: 200px; background: #f6f7f7; padding: 6px; border-radius: 4px; }
-.handover-cover-choice label { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.form-table td fieldset.handover-cover-choice label { display: flex !important; align-items: center; gap: 8px; margin: 0 0 8px !important; width: fit-content; }
 .handover-cover-sample { display: inline-block; width: 28px; height: 38px; border-radius: 3px; border: 1px solid #c3c4c7; }
 .handover-cover-sample.is-bold { background: #2f5bea; border-color: #2f5bea; }
 .handover-cover-sample.is-clean { background: linear-gradient(90deg, #2f5bea 0 5px, #fff 5px); }
@@ -132,7 +134,7 @@ fieldset[disabled] { opacity: .75; }
 
 /* Narrow screens */
 @media (max-width: 960px) {
-	.handover-builder { grid-template-columns: 1fr; }
+	.handover-builder { grid-template-columns: minmax(0, 1fr); }
 	.handover-builder-side { position: static; order: -1; }
 	.handover-template-fields { grid-template-columns: 1fr; }
 }
