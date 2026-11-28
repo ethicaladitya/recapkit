@@ -1,0 +1,12 @@
+# Built dependencies: vendor-prefixed/ is made from vendor/ by `composer install` (Strauss); tools/strauss is build-only
+/vendor/
+/vendor-prefixed/
+/tools/strauss/vendor/
+# Local output
+/build/
+/tests/out/
+/tests/.build/
+.DS_Store
+*.log
+.env*
+!.env.example

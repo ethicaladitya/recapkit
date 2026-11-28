@@ -1,0 +1,93 @@
+=== Handover – Service Reports for Agencies ===
+Contributors: ethicaladitya
+Tags: report, pdf, client report, agency, maintenance report
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Build report templates from simple blocks, fill them in for each client and send a branded PDF.
+
+== Description ==
+
+Handover turns the work you do for clients into clear, branded reports: monthly care reports, project handovers, audits, or anything else you deliver.
+
+**Templates you design.** A template is a list of sections, each made of blocks:
+
+* **Text** written per report, with basic formatting
+* **Fixed text** that's the same in every report
+* **Details**: label and value pairs, such as plan, period or contact
+* **Checklist**: tasks marked done, not done or not applicable (unanswered items are left out)
+* **Table** with the columns you choose
+* **Before & after** numbers, with the change worked out and coloured
+* **Images** from the media library, with captions
+* **Links** to docs, dashboards or recordings
+* **Highlight**: a short coloured box for the key point
+* **Sign-off** with names and dates, or blank lines to sign on paper
+
+Drag sections and blocks into place, preview the template with sample content, and save. Start blank or from a ready-made template: monthly website care, project handover or website audit.
+
+**Reports in minutes.** Pick a template, fill in the client's details and the blocks, preview, download the PDF. Each report keeps the version of the template it was made from, so improving a template never changes reports you've already sent.
+
+**Your brand.** Logo, accent colour, a bold or clean cover, and your own footer on every page.
+
+**Optional approval.** Turn on review and reports carry a watermark until an approver signs them off; approved reports are locked.
+
+**Share templates.** Export templates to a file and import them on another site.
+
+Handover makes no requests to outside services. Reports, templates and PDFs stay on your site.
+
+== Installation ==
+
+1. Install and activate the plugin.
+2. Go to **Reports › Templates** and start from a ready-made template or a blank one.
+3. Set your logo and colours in **Reports › Settings**.
+4. Go to **Reports › Add report**, pick a template and fill it in.
+
+== Frequently Asked Questions ==
+
+= Who can write reports? =
+
+Anyone who can write posts (Authors and up) can add and edit their own reports; Editors and Administrators can edit everyone's. Only Administrators manage templates and settings.
+
+= Are reports public? =
+
+No. Reports have no public pages. They're seen in wp-admin and shared as PDFs.
+
+= Does editing a template change old reports? =
+
+No. A report copies its template when it's created. Later changes to the template only affect new reports.
+
+= The PDF button shows a page instead of a download =
+
+Your server lacks something the PDF library needs (the PHP mbstring, dom or gd extension). Handover then shows the report in the browser so you can use Print › Save as PDF, and says what's missing.
+
+= Can I put passwords in a report? =
+
+Please don't. PDFs get forwarded. Share passwords through a password manager.
+
+= What happens to my data if I delete the plugin? =
+
+It stays, unless you tick "Delete all reports, templates and settings when the plugin is deleted" in Reports › Settings first.
+
+== Screenshots ==
+
+1. A report's cover and first page.
+2. The template builder.
+3. Filling in a report.
+
+== Credits ==
+
+PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundled with php-font-lib (LGPL-2.1), php-svg-lib (LGPL-3.0), masterminds/html5 (MIT) and sabberworm/php-css-parser (MIT), and the DejaVu fonts (Bitstream Vera licence). Reports are set in Roboto (SIL Open Font License 1.1, see assets/fonts/OFL.txt).
+
+== Changelog ==
+
+= 1.0.0 =
+* First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First release.

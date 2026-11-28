@@ -1,0 +1,21 @@
+# Not shipped in the plugin zip or deployed by tools/deploy.sh.
+/.git
+/.github
+/.claude
+/.gitignore
+/.gitattributes
+/.distignore
+/.editorconfig
+/build
+/tests
+/tools
+/vendor
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/README.md
+/AGENTS.md
+/CHANGELOG.md
+.DS_Store
+*.zip
+node_modules
