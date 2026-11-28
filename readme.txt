@@ -4,7 +4,7 @@ Tags: report, pdf, client report, agency, maintenance report
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,14 @@ Drag sections and blocks into place, preview the template with sample content, a
 
 **Share templates.** Export templates to a file and import them on another site.
 
-Handover makes no requests to outside services. Reports, templates and PDFs stay on your site.
+= Privacy =
+
+Handover makes no requests to outside services and adds nothing to your site's front end. Reports, templates and PDFs stay on your site; reports have no public pages.
+
+= Credits =
+
+PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundled with php-font-lib (LGPL-2.1), php-svg-lib (LGPL-3.0), masterminds/html5 (MIT) and sabberworm/php-css-parser (MIT), and the DejaVu fonts (Bitstream Vera licence). Reports are set in Roboto (SIL Open Font License 1.1, see assets/fonts/OFL.txt).
+
 
 == Installation ==
 
@@ -75,15 +82,17 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 
 == Screenshots ==
 
-1. A report's cover and first page.
-2. The template builder.
-3. Filling in a report.
-
-== Credits ==
-
-PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundled with php-font-lib (LGPL-2.1), php-svg-lib (LGPL-3.0), masterminds/html5 (MIT) and sabberworm/php-css-parser (MIT), and the DejaVu fonts (Bitstream Vera licence). Reports are set in Roboto (SIL Open Font License 1.1, see assets/fonts/OFL.txt).
+1. A finished report: the cover and the first pages of the PDF.
+2. The template builder: sections of blocks, reordered by dragging.
+3. Filling in a report from its template.
+4. Starting a template from blank or a ready-made one.
+5. Branding: logo, accent colour, cover style and footer.
 
 == Changelog ==
+
+= 1.1.2 =
+* A report you start but never save no longer stays in the list: it's removed automatically after a week, like an unsaved post.
+* Before a report's first save, its side box says why Preview and PDF aren't there yet.
 
 = 1.1.1 =
 * The plugin zip leaves out the bundled libraries' development files (test configuration, a command-line script, readmes).
@@ -97,6 +106,9 @@ PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundle
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Unsaved new reports no longer clutter the list.
 
 = 1.1.1 =
 Housekeeping: smaller package, no changes to how reports work.

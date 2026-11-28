@@ -17,6 +17,8 @@ tools/deploy.sh           # copies the plugin to a test site over SSH
 tools/build-zip.sh        # makes build/handover-reports.zip
 ```
 
+WordPress.org: see [docs/wporg-submission.md](docs/wporg-submission.md) (assets in `.wordpress-org/`, release with `tools/svn-release.sh`; screenshots are rebuilt with `tools/screens/`).
+
 Tests run on a test site with WP-CLI: `wp eval-file tests/smoke.php` (see the file).
 
 Requires PHP 7.4+ and WordPress 6.4+. GPL-2.0-or-later.

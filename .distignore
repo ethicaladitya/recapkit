@@ -25,3 +25,5 @@ node_modules
 /vendor-prefixed/*/*/composer.json
 /vendor-prefixed/masterminds/html5/bin
 /vendor-prefixed/dompdf/dompdf/lib/fonts/mustRead.html
+/.wordpress-org
+/docs

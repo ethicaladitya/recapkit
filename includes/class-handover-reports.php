@@ -47,7 +47,7 @@ final class Handover_Reports {
 	 * Whether it's ready to send is the review status (Handover_Review), not the post status.
 	 */
 	public static function saved_status( $data, $postarr ) {
-		if ( Handover_Post_Types::REPORT === $data['post_type'] && isset( $postarr['handover_nonce'] ) && in_array( $data['post_status'], array( 'draft', 'pending', 'future' ), true ) ) {
+		if ( Handover_Post_Types::REPORT === $data['post_type'] && isset( $postarr['handover_nonce'] ) && in_array( $data['post_status'], array( 'auto-draft', 'draft', 'pending', 'future' ), true ) ) {
 			$data['post_status'] = 'publish';
 		}
 		return $data;
@@ -167,7 +167,7 @@ final class Handover_Reports {
 		$id = wp_insert_post(
 			array(
 				'post_type'   => Handover_Post_Types::REPORT,
-				'post_status' => 'draft',
+				'post_status' => 'auto-draft', // a real report on its first save; WordPress clears abandoned ones after a week
 				'post_title'  => '',
 				'post_author' => get_current_user_id(),
 			),
