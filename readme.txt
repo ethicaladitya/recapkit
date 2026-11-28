@@ -42,6 +42,10 @@ Drag sections and blocks into place, preview the template with sample content, a
 
 Handover makes no requests to outside services and adds nothing to your site's front end. Reports, templates and PDFs stay on your site; reports have no public pages.
 
+= Source code =
+
+The full source, including the build setup for the bundled PDF library (`composer install`), is on GitHub: [github.com/ethicaladitya/wp-handover-reports](https://github.com/ethicaladitya/wp-handover-reports). Bug reports and pull requests are welcome there.
+
 = Credits =
 
 PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundled with php-font-lib (LGPL-2.1), php-svg-lib (LGPL-3.0), masterminds/html5 (MIT) and sabberworm/php-css-parser (MIT), and the DejaVu fonts (Bitstream Vera licence). Reports are set in Roboto (SIL Open Font License 1.1, see assets/fonts/OFL.txt).
