@@ -512,6 +512,8 @@ final class Handover_Builder {
 				return '' !== $c['placeholder'] ? $c['placeholder'] : __( 'The one thing the client should take away from this report.', 'handover-reports' );
 			case 'signoff':
 				return array();
+			case 'code':
+				return "add_filter( 'example_setting', '__return_true' );\n\n// " . __( 'Code, commands or settings appear exactly as typed.', 'handover-reports' );
 		}
 		return null;
 	}

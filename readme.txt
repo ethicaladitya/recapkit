@@ -4,7 +4,7 @@ Tags: report, pdf, client report, agency, maintenance report
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Handover turns the work you do for clients into clear, branded reports: monthly 
 * **Images** from the media library, with captions
 * **Links** to docs, dashboards or recordings
 * **Highlight**: a short coloured box for the key point
+* **Code**: code, commands or settings, kept exactly as typed
 * **Sign-off** with names and dates, or blank lines to sign on paper
 
 Drag sections and blocks into place, preview the template with sample content, and save. Start blank or from a ready-made template: monthly website care, project handover or website audit.
@@ -84,10 +85,17 @@ PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundle
 
 == Changelog ==
 
+= 1.1.0 =
+* New Code block: code, commands or settings kept exactly as typed, in a monospace font.
+* Small percentage changes in Before & after keep one decimal (+0.1% instead of +0%).
+
 = 1.0.0 =
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a Code block for templates.
 
 = 1.0.0 =
 First release.

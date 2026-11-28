@@ -124,6 +124,7 @@ th.ho-num { text-align: right; }
 .ho-signoff td { width: 50%; padding: 22pt 18pt 0 0; vertical-align: bottom; }
 .ho-sign-line { border-bottom: 0.8pt solid #9ca3af; padding-bottom: 3pt; font-weight: bold; min-height: 14pt; }
 .ho-sign-label { font-size: 7.8pt; color: #6b7280; margin-top: 3pt; }
+.ho-code { font-family: 'DejaVu Sans Mono', monospace; font-size: 7.4pt; line-height: 1.45; color: #1f2937; background: #f6f8fa; border: 0.6pt solid #e5e7eb; padding: 8pt 10pt; margin: 0; white-space: pre-wrap; word-wrap: break-word; }
 
 <?php if ( $web ) : ?>
 /* Browser preview: pages drawn as sheets */

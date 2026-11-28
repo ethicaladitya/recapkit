@@ -98,6 +98,7 @@
 			case 'links': return { defaults: [] };
 			case 'callout': return { tone: 'info', placeholder: '' };
 			case 'signoff': return { parties: [ { id: uid( 'p' ), label: t.parties } ] };
+			case 'code': return { placeholder: '' };
 		}
 		return {};
 	}
@@ -291,6 +292,9 @@
 				break;
 			case 'signoff':
 				$body.append( listEditor( block, 'parties', t.parties, [ { key: 'label', label: t.label } ], t.addParty, 4 ) );
+				break;
+			case 'code':
+				$body.append( field( t.placeholder, cfgInput( 'placeholder', c.placeholder, { maxlength: 200 } ) ) );
 				break;
 		}
 		return $body;

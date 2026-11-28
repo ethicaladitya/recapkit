@@ -24,6 +24,7 @@ final class Handover_Blocks {
 		'links'  => 30,
 		'text'   => 500, // short text fields
 		'html'   => 50000,
+		'code'   => 20000,
 	);
 
 	/**
@@ -42,6 +43,7 @@ final class Handover_Blocks {
 			'images'    => array( __( 'Images', 'handover-reports' ), __( 'Screenshots or photos from the media library, with captions.', 'handover-reports' ), 'format-gallery' ),
 			'links'     => array( __( 'Links', 'handover-reports' ), __( 'Useful links: docs, dashboards, recordings.', 'handover-reports' ), 'admin-links' ),
 			'callout'   => array( __( 'Highlight', 'handover-reports' ), __( 'A short, coloured box for the key point.', 'handover-reports' ), 'megaphone' ),
+			'code'      => array( __( 'Code', 'handover-reports' ), __( 'Code, commands or settings, kept exactly as typed in a monospace font.', 'handover-reports' ), 'editor-code' ),
 			'signoff'   => array( __( 'Sign-off', 'handover-reports' ), __( 'Names and dates of the people signing off.', 'handover-reports' ), 'edit' ),
 		);
 	}
@@ -185,6 +187,8 @@ final class Handover_Blocks {
 				);
 			case 'signoff':
 				return array( 'parties' => array_slice( self::entries( $raw['parties'] ?? array(), 'p' ), 0, 4 ) );
+			case 'code':
+				return array( 'placeholder' => self::line( $raw['placeholder'] ?? '' ) );
 		}
 		return array();
 	}
@@ -297,8 +301,16 @@ final class Handover_Blocks {
 					}
 				}
 				return $out;
+			case 'code':
+				return self::code( is_string( $raw ) ? $raw : '' );
 		}
 		return null; // note: nothing to store
+	}
+
+	/** Code as typed: line breaks and spacing kept, no HTML handling (it's escaped when printed), limited in size. */
+	public static function code( $value ) {
+		$value = str_replace( array( "\r\n", "\r", "\0" ), array( "\n", "\n", '' ), wp_check_invalid_utf8( (string) $value ) );
+		return '' === trim( $value ) ? '' : rtrim( mb_substr( $value, 0, self::LIMITS['code'] ) );
 	}
 
 	/** A date as Y-m-d, or ''. */
@@ -474,6 +486,17 @@ final class Handover_Blocks {
 					esc_textarea( (string) $value ),
 					esc_attr( $config['tone'] ),
 					esc_attr( $config['placeholder'] )
+				);
+				break;
+
+			case 'code':
+				printf(
+					'<textarea class="large-text code handover-code-input" id="%1$s" name="%2$s" rows="8" spellcheck="false" autocapitalize="off" placeholder="%4$s" aria-label="%5$s">%3$s</textarea>',
+					esc_attr( $uid ),
+					esc_attr( $name ),
+					esc_textarea( (string) $value ),
+					esc_attr( $config['placeholder'] ),
+					esc_attr( '' !== $block['label'] ? $block['label'] : __( 'Code', 'handover-reports' ) )
 				);
 				break;
 
@@ -661,6 +684,10 @@ final class Handover_Blocks {
 
 			case 'callout':
 				echo '<div class="ho-callout ho-callout-' . esc_attr( $config['tone'] ) . '">' . nl2br( esc_html( (string) $value ) ) . '</div>';
+				break;
+
+			case 'code':
+				echo '<pre class="ho-code">' . esc_html( str_replace( "\t", '    ', (string) $value ) ) . '</pre>'; // the PDF font has no tab glyph
 				break;
 
 			case 'signoff':

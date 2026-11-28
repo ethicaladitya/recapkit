@@ -108,6 +108,7 @@
 .handover-image { position: relative; border: 1px solid #dcdcde; border-radius: 6px; padding: 8px; background: #fff; margin: 0; }
 .handover-image img { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: 4px; background: #f0f0f1; margin-bottom: 6px; }
 .handover-image .handover-remove-row { position: absolute; top: 12px; right: 12px; background: #fff; border-radius: 50%; }
+.handover-code-input { font-family: Menlo, Consolas, monospace; font-size: 12px; tab-size: 4; }
 .handover-fixed { background: #f6f7f7; border-left: 3px solid #c3c4c7; padding: 8px 12px; }
 .handover-callout-input { border-left-width: 4px !important; }
 .handover-tone-info { border-left-color: #2271b1 !important; }

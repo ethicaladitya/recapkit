@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Handover – Service Reports for Agencies 1.0.0\n"
+"Project-Id-Version: Handover – Service Reports for Agencies 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ethicaladitya/wp-handover-reports/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T08:47:24+00:00\n"
+"POT-Creation-Date: 2026-11-28T09:22:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: handover-reports\n"
@@ -39,220 +39,229 @@ msgstr ""
 msgid "https://github.com/ethicaladitya"
 msgstr ""
 
-#: includes/class-handover-blocks.php:36
+#: includes/class-handover-blocks.php:37
 msgid "Text"
 msgstr ""
 
-#: includes/class-handover-blocks.php:36
+#: includes/class-handover-blocks.php:37
 msgid "Written per report, with basic formatting."
 msgstr ""
 
-#: includes/class-handover-blocks.php:37
+#: includes/class-handover-blocks.php:38
 msgid "Fixed text"
 msgstr ""
 
-#: includes/class-handover-blocks.php:37
+#: includes/class-handover-blocks.php:38
 msgid "The same text in every report, set here."
 msgstr ""
 
-#: includes/class-handover-blocks.php:38
+#: includes/class-handover-blocks.php:39
 msgid "Details"
 msgstr ""
 
-#: includes/class-handover-blocks.php:38
+#: includes/class-handover-blocks.php:39
 msgid "Label and value pairs, such as plan, period or contact."
 msgstr ""
 
-#: includes/class-handover-blocks.php:39
+#: includes/class-handover-blocks.php:40
 msgid "Checklist"
 msgstr ""
 
-#: includes/class-handover-blocks.php:39
+#: includes/class-handover-blocks.php:40
 msgid "Tasks marked done, not done or not applicable. Unanswered items are left out."
 msgstr ""
 
-#: includes/class-handover-blocks.php:40
+#: includes/class-handover-blocks.php:41
 msgid "Table"
 msgstr ""
 
-#: includes/class-handover-blocks.php:40
+#: includes/class-handover-blocks.php:41
 msgid "Rows filled in per report under the columns you set."
 msgstr ""
 
-#: includes/class-handover-blocks.php:41
+#: includes/class-handover-blocks.php:42
 msgid "Before & after"
 msgstr ""
 
-#: includes/class-handover-blocks.php:41
+#: includes/class-handover-blocks.php:42
 msgid "Numbers compared, with the change worked out."
 msgstr ""
 
-#: includes/class-handover-blocks.php:42
+#: includes/class-handover-blocks.php:43
 msgid "Images"
 msgstr ""
 
-#: includes/class-handover-blocks.php:42
+#: includes/class-handover-blocks.php:43
 msgid "Screenshots or photos from the media library, with captions."
 msgstr ""
 
-#: includes/class-handover-blocks.php:43
+#: includes/class-handover-blocks.php:44
 msgid "Links"
 msgstr ""
 
-#: includes/class-handover-blocks.php:43
+#: includes/class-handover-blocks.php:44
 msgid "Useful links: docs, dashboards, recordings."
 msgstr ""
 
-#: includes/class-handover-blocks.php:44
+#: includes/class-handover-blocks.php:45
 #: starters/care.php:29
 msgid "Highlight"
 msgstr ""
 
-#: includes/class-handover-blocks.php:44
+#: includes/class-handover-blocks.php:45
 msgid "A short, coloured box for the key point."
 msgstr ""
 
-#: includes/class-handover-blocks.php:45
+#: includes/class-handover-blocks.php:46
+#: includes/class-handover-blocks.php:499
+msgid "Code"
+msgstr ""
+
+#: includes/class-handover-blocks.php:46
+msgid "Code, commands or settings, kept exactly as typed in a monospace font."
+msgstr ""
+
+#: includes/class-handover-blocks.php:47
 #: starters/handover.php:84
 #: starters/handover.php:88
 msgid "Sign-off"
 msgstr ""
 
-#: includes/class-handover-blocks.php:45
+#: includes/class-handover-blocks.php:47
 msgid "Names and dates of the people signing off."
 msgstr ""
 
-#: includes/class-handover-blocks.php:368
+#: includes/class-handover-blocks.php:380
 msgid "Fixed text from the template: the same in every report."
 msgstr ""
 
-#: includes/class-handover-blocks.php:388
+#: includes/class-handover-blocks.php:400
 msgid "Item"
 msgstr ""
 
-#: includes/class-handover-blocks.php:388
+#: includes/class-handover-blocks.php:400
 #: includes/class-handover-builder.php:234
 #: includes/class-handover-builder.php:261
 #: includes/class-handover-review.php:185
 msgid "Status"
 msgstr ""
 
-#: includes/class-handover-blocks.php:390
+#: includes/class-handover-blocks.php:402
 msgid "Note"
 msgstr ""
 
-#: includes/class-handover-blocks.php:397
+#: includes/class-handover-blocks.php:409
 msgid "— Leave out —"
 msgstr ""
 
 #. translators: %s: checklist item
-#: includes/class-handover-blocks.php:404
+#: includes/class-handover-blocks.php:416
 #, php-format
 msgid "Note for %s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:417
-#: includes/class-handover-blocks.php:458
+#: includes/class-handover-blocks.php:429
+#: includes/class-handover-blocks.php:470
 msgid "Actions"
 msgstr ""
 
-#: includes/class-handover-blocks.php:425
+#: includes/class-handover-blocks.php:437
 #: includes/class-handover-builder.php:100
 msgid "Add row"
 msgstr ""
 
-#: includes/class-handover-blocks.php:429
-#: includes/class-handover-blocks.php:607
+#: includes/class-handover-blocks.php:441
+#: includes/class-handover-blocks.php:630
 msgid "Before"
 msgstr ""
 
-#: includes/class-handover-blocks.php:430
-#: includes/class-handover-blocks.php:608
+#: includes/class-handover-blocks.php:442
+#: includes/class-handover-blocks.php:631
 msgid "After"
 msgstr ""
 
-#: includes/class-handover-blocks.php:431
-#: includes/class-handover-blocks.php:609
+#: includes/class-handover-blocks.php:443
+#: includes/class-handover-blocks.php:632
 msgid "Measure"
 msgstr ""
 
 #. translators: 1: measure, 2: "Before" or "After"
-#: includes/class-handover-blocks.php:437
+#: includes/class-handover-blocks.php:449
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:453
+#: includes/class-handover-blocks.php:465
 #: includes/class-handover-reports.php:212
 msgid "Add images"
 msgstr ""
 
-#: includes/class-handover-blocks.php:458
-#: includes/class-handover-blocks.php:524
+#: includes/class-handover-blocks.php:470
+#: includes/class-handover-blocks.php:547
 #: includes/class-handover-builder.php:122
 msgid "Title"
 msgstr ""
 
-#: includes/class-handover-blocks.php:458
-#: includes/class-handover-blocks.php:525
+#: includes/class-handover-blocks.php:470
+#: includes/class-handover-blocks.php:548
 #: includes/class-handover-builder.php:123
 msgid "URL"
 msgstr ""
 
-#: includes/class-handover-blocks.php:466
+#: includes/class-handover-blocks.php:478
 #: includes/class-handover-builder.php:105
 msgid "Add link"
 msgstr ""
 
 #. translators: %s: who signs, e.g. "Approved by"
-#: includes/class-handover-blocks.php:485
+#: includes/class-handover-blocks.php:508
 #, php-format
 msgid "Date for %s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:492
+#: includes/class-handover-blocks.php:515
 #: starters/care.php:66
 msgid "Name"
 msgstr ""
 
-#: includes/class-handover-blocks.php:499
+#: includes/class-handover-blocks.php:522
 msgid "Left empty, the report prints blank lines to sign on paper."
 msgstr ""
 
-#: includes/class-handover-blocks.php:507
+#: includes/class-handover-blocks.php:530
 #: includes/class-handover-builder.php:86
 msgid "Done"
 msgstr ""
 
-#: includes/class-handover-blocks.php:508
+#: includes/class-handover-blocks.php:531
 msgid "Not done"
 msgstr ""
 
-#: includes/class-handover-blocks.php:509
+#: includes/class-handover-blocks.php:532
 msgid "Not applicable"
 msgstr ""
 
-#: includes/class-handover-blocks.php:519
+#: includes/class-handover-blocks.php:542
 msgid "Remove row"
 msgstr ""
 
-#: includes/class-handover-blocks.php:526
+#: includes/class-handover-blocks.php:549
 msgid "Remove link"
 msgstr ""
 
-#: includes/class-handover-blocks.php:535
+#: includes/class-handover-blocks.php:558
 msgid "Caption"
 msgstr ""
 
-#: includes/class-handover-blocks.php:536
+#: includes/class-handover-blocks.php:559
 msgid "Remove image"
 msgstr ""
 
-#: includes/class-handover-blocks.php:609
+#: includes/class-handover-blocks.php:632
 msgid "Change"
 msgstr ""
 
-#: includes/class-handover-blocks.php:703
+#: includes/class-handover-blocks.php:730
 msgid "No change"
 msgstr ""
 
@@ -688,6 +697,10 @@ msgstr ""
 msgid "The one thing the client should take away from this report."
 msgstr ""
 
+#: includes/class-handover-builder.php:516
+msgid "Code, commands or settings appear exactly as typed."
+msgstr ""
+
 #: includes/class-handover-pdf.php:30
 msgid "the bundled PDF library"
 msgstr ""
@@ -858,7 +871,7 @@ msgid "(opens in a new tab)"
 msgstr ""
 
 #: includes/class-handover-reports.php:253
-#: templates/report.php:154
+#: templates/report.php:155
 msgid "Download PDF"
 msgstr ""
 
@@ -1594,10 +1607,10 @@ msgstr ""
 msgid "Prepared for"
 msgstr ""
 
-#: templates/report.php:158
+#: templates/report.php:159
 msgid "Not approved yet: the PDF carries a watermark until it is."
 msgstr ""
 
-#: templates/report.php:201
+#: templates/report.php:202
 msgid "This report is empty so far."
 msgstr ""
