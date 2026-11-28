@@ -153,7 +153,15 @@ final class Handover_Transfer {
 
 	/** Back to the import screen with an error. */
 	private static function fail( $error ) {
-		wp_safe_redirect( Handover_Plugin::url( 'handover-templates', array( 'action' => 'import', 'import_error' => $error ) ) );
+		wp_safe_redirect(
+			Handover_Plugin::url(
+				'handover-templates',
+				array(
+					'action'       => 'import',
+					'import_error' => $error,
+				)
+			)
+		);
 		exit;
 	}
 
@@ -180,7 +188,15 @@ final class Handover_Transfer {
 		}
 		$token = strtolower( wp_generate_password( 20, false ) );
 		set_transient( self::key( $token ), $list, HOUR_IN_SECONDS );
-		wp_safe_redirect( Handover_Plugin::url( 'handover-templates', array( 'action' => 'import', 'token' => $token ) ) );
+		wp_safe_redirect(
+			Handover_Plugin::url(
+				'handover-templates',
+				array(
+					'action' => 'import',
+					'token'  => $token,
+				)
+			)
+		);
 		exit;
 	}
 

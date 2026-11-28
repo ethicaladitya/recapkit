@@ -15,7 +15,10 @@ return array(
 		array(
 			'title'  => __( 'Summary', 'handover-reports' ),
 			'blocks' => array(
-				array( 'type' => 'text', 'label' => __( 'Summary', 'handover-reports' ) ),
+				array(
+					'type'  => 'text',
+					'label' => __( 'Summary', 'handover-reports' ),
+				),
 			),
 		),
 	),

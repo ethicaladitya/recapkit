@@ -28,14 +28,20 @@ return array(
 					'type'   => 'callout',
 					'label'  => __( 'Highlight', 'handover-reports' ),
 					'help'   => __( 'One or two sentences the client should read even if they read nothing else.', 'handover-reports' ),
-					'config' => array( 'tone' => 'success', 'placeholder' => __( 'Everything is up to date and the site is 18% faster than last month.', 'handover-reports' ) ),
+					'config' => array(
+						'tone'        => 'success',
+						'placeholder' => __( 'Everything is up to date and the site is 18% faster than last month.', 'handover-reports' ),
+					),
 				),
 				array(
 					'type'   => 'facts',
 					'label'  => __( 'Plan details', 'handover-reports' ),
 					'config' => array( 'rows' => $handover_items( array( __( 'Care plan', 'handover-reports' ), __( 'Hours used', 'handover-reports' ), __( 'Next review', 'handover-reports' ) ) ) ),
 				),
-				array( 'type' => 'text', 'label' => __( 'Summary', 'handover-reports' ) ),
+				array(
+					'type'  => 'text',
+					'label' => __( 'Summary', 'handover-reports' ),
+				),
 			),
 		),
 		array(
@@ -77,10 +83,26 @@ return array(
 						'before'  => __( 'Last month', 'handover-reports' ),
 						'after'   => __( 'This month', 'handover-reports' ),
 						'metrics' => array(
-							array( 'label' => __( 'Uptime', 'handover-reports' ), 'unit' => '%', 'better' => 'up' ),
-							array( 'label' => __( 'Page load time', 'handover-reports' ), 'unit' => 's', 'better' => 'down' ),
-							array( 'label' => __( 'Performance score', 'handover-reports' ), 'unit' => '', 'better' => 'up' ),
-							array( 'label' => __( 'Visitors', 'handover-reports' ), 'unit' => '', 'better' => 'up' ),
+							array(
+								'label'  => __( 'Uptime', 'handover-reports' ),
+								'unit'   => '%',
+								'better' => 'up',
+							),
+							array(
+								'label'  => __( 'Page load time', 'handover-reports' ),
+								'unit'   => 's',
+								'better' => 'down',
+							),
+							array(
+								'label'  => __( 'Performance score', 'handover-reports' ),
+								'unit'   => '',
+								'better' => 'up',
+							),
+							array(
+								'label'  => __( 'Visitors', 'handover-reports' ),
+								'unit'   => '',
+								'better' => 'up',
+							),
 						),
 					),
 				),
@@ -99,8 +121,14 @@ return array(
 		array(
 			'title'  => __( 'Recommendations', 'handover-reports' ),
 			'blocks' => array(
-				array( 'type' => 'text', 'label' => __( 'What we suggest next', 'handover-reports' ) ),
-				array( 'type' => 'links', 'label' => __( 'Helpful links', 'handover-reports' ) ),
+				array(
+					'type'  => 'text',
+					'label' => __( 'What we suggest next', 'handover-reports' ),
+				),
+				array(
+					'type'  => 'links',
+					'label' => __( 'Helpful links', 'handover-reports' ),
+				),
 			),
 		),
 	),

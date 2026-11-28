@@ -114,15 +114,22 @@ final class Handover_PDF {
 	private static function running_header_footer( $dompdf, array $data ) {
 		$canvas  = $dompdf->getCanvas();
 		$metrics = $dompdf->getFontMetrics();
-		$regular = $metrics->getFont( 'Roboto' ) ?: $metrics->getFont( 'DejaVu Sans' );
-		$bold    = $metrics->getFont( 'Roboto', 'bold' ) ?: $metrics->getFont( 'DejaVu Sans', 'bold' );
+		$regular = $metrics->getFont( 'Roboto' );
+		$regular = $regular ? $regular : $metrics->getFont( 'DejaVu Sans' );
+		$bold    = $metrics->getFont( 'Roboto', 'bold' );
+		$bold    = $bold ? $bold : $metrics->getFont( 'DejaVu Sans', 'bold' );
 		$w       = $canvas->get_width();
 		$h       = $canvas->get_height();
 		$x0      = 18 * 72 / 25.4;
 		$x1      = $w - $x0;
 		$grey    = array( 0.42, 0.45, 0.50 );
 		$rule    = array( 0.88, 0.89, 0.91 );
-		$accent  = array_map( static function ( $c ) { return $c / 255; }, Handover_Render::rgb( $data['brand']['accent'] ) );
+		$accent  = array_map(
+			static function ( $c ) {
+				return $c / 255;
+			},
+			Handover_Render::rgb( $data['brand']['accent'] )
+		);
 		$left    = $data['cover'];
 		$right   = '' !== $data['details']['client'] ? $data['details']['client'] : $data['details']['host'];
 		$footer  = $data['brand']['footer'];

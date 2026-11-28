@@ -83,15 +83,15 @@ final class Handover_Blocks {
 	/**
 	 * A list of config entries, each with a unique id and a label, plus extra keys cleaned by $extra.
 	 *
-	 * @param mixed    $list   Posted entries.
+	 * @param mixed    $entries Posted entries.
 	 * @param string   $prefix Prefix for ids made up for entries that have none.
 	 * @param callable $extra  Optional: fn( array $raw ) => array of extra cleaned keys.
 	 * @return array
 	 */
-	private static function entries( $list, $prefix, $extra = null ) {
+	private static function entries( $entries, $prefix, $extra = null ) {
 		$out  = array();
 		$used = array();
-		foreach ( array_slice( is_array( $list ) ? array_values( $list ) : array(), 0, self::LIMITS['items'] ) as $raw ) {
+		foreach ( array_slice( is_array( $entries ) ? array_values( $entries ) : array(), 0, self::LIMITS['items'] ) as $raw ) {
 			if ( ! is_array( $raw ) ) {
 				continue;
 			}
@@ -194,9 +194,9 @@ final class Handover_Blocks {
 	}
 
 	/** Links: [ [ t => title, u => url ] ], only those with a valid URL. */
-	private static function sanitize_links( $list ) {
+	private static function sanitize_links( $links ) {
 		$out = array();
-		foreach ( array_slice( is_array( $list ) ? array_values( $list ) : array(), 0, self::LIMITS['links'] ) as $raw ) {
+		foreach ( array_slice( is_array( $links ) ? array_values( $links ) : array(), 0, self::LIMITS['links'] ) as $raw ) {
 			$url = is_array( $raw ) ? self::url( $raw['u'] ?? '' ) : '';
 			if ( '' !== $url ) {
 				$out[] = array(
@@ -342,7 +342,12 @@ final class Handover_Blocks {
 			return '' === trim( wp_strip_all_tags( (string) $value ) ) && false === strpos( (string) $value, '<img' );
 		}
 		if ( 'checklist' === $block['type'] ) {
-			return ! array_filter( (array) $value, static function ( $v ) { return '' !== $v['s']; } );
+			return ! array_filter(
+				(array) $value,
+				static function ( $v ) {
+					return '' !== $v['s'];
+				}
+			);
 		}
 		return empty( $value );
 	}
@@ -403,7 +408,10 @@ final class Handover_Blocks {
 				}
 				echo '</tr></thead><tbody>';
 				foreach ( $config['items'] as $item ) {
-					$saved = $value[ $item['id'] ] ?? array( 's' => '', 'n' => '' );
+					$saved = $value[ $item['id'] ] ?? array(
+						's' => '',
+						'n' => '',
+					);
 					echo '<tr><td><label for="' . esc_attr( $uid . '-' . $item['id'] ) . '">' . esc_html( $item['label'] ) . '</label></td><td>';
 					echo '<select id="' . esc_attr( $uid . '-' . $item['id'] ) . '" name="' . esc_attr( $name . '[' . $item['id'] . '][s]' ) . '">';
 					echo '<option value="">' . esc_html__( '— Leave out —', 'handover-reports' ) . '</option>';
@@ -442,7 +450,10 @@ final class Handover_Blocks {
 				$after  = $config['after'] ? $config['after'] : __( 'After', 'handover-reports' );
 				echo '<table class="widefat striped handover-metrics-input"><thead><tr><th>' . esc_html__( 'Measure', 'handover-reports' ) . '</th><th>' . esc_html( $before ) . '</th><th>' . esc_html( $after ) . '</th></tr></thead><tbody>';
 				foreach ( $config['metrics'] as $metric ) {
-					$saved = $value[ $metric['id'] ] ?? array( 'b' => '', 'a' => '' );
+					$saved = $value[ $metric['id'] ] ?? array(
+						'b' => '',
+						'a' => '',
+					);
 					$label = $metric['label'] . ( $metric['unit'] ? ' (' . $metric['unit'] . ')' : '' );
 					echo '<tr><td>' . esc_html( $label ) . '</td>';
 					/* translators: 1: measure, 2: "Before" or "After" */
@@ -460,20 +471,39 @@ final class Handover_Blocks {
 				}
 				echo '</ul>';
 				echo '<template class="handover-image-template">';
-				self::image_item( $name, '__i__', array( 'id' => 0, 'c' => '' ) );
+				self::image_item(
+					$name,
+					'__i__',
+					array(
+						'id' => 0,
+						'c'  => '',
+					)
+				);
 				echo '</template>';
 				echo '<p><button type="button" class="button handover-add-images">' . esc_html__( 'Add images', 'handover-reports' ) . '</button></p>';
 				break;
 
 			case 'links':
-				$links = $value ? (array) $value : array( array( 't' => '', 'u' => '' ) );
+				$links = $value ? (array) $value : array(
+					array(
+						't' => '',
+						'u' => '',
+					),
+				);
 				echo '<table class="widefat handover-links-input" data-name="' . esc_attr( $name ) . '"><thead><tr><th scope="col">' . esc_html__( 'Title', 'handover-reports' ) . '</th><th scope="col">' . esc_html__( 'URL', 'handover-reports' ) . '</th><th class="handover-row-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'handover-reports' ) . '</span></th></tr></thead><tbody>';
 				foreach ( array_values( $links ) as $i => $link ) {
 					self::link_row( $name, $i, $link );
 				}
 				echo '</tbody></table>';
 				echo '<template class="handover-row-template">';
-				self::link_row( $name, '__i__', array( 't' => '', 'u' => '' ) );
+				self::link_row(
+					$name,
+					'__i__',
+					array(
+						't' => '',
+						'u' => '',
+					)
+				);
 				echo '</template>';
 				echo '<p><button type="button" class="button handover-add-row">' . esc_html__( 'Add link', 'handover-reports' ) . '</button></p>';
 				break;
@@ -503,7 +533,10 @@ final class Handover_Blocks {
 			case 'signoff':
 				echo '<table class="handover-facts-input"><tbody>';
 				foreach ( $config['parties'] as $party ) {
-					$saved = $value[ $party['id'] ] ?? array( 'name' => '', 'date' => '' );
+					$saved = $value[ $party['id'] ] ?? array(
+						'name' => '',
+						'date' => '',
+					);
 					/* translators: %s: who signs, e.g. "Approved by" */
 					$date_label = sprintf( __( 'Date for %s', 'handover-reports' ), $party['label'] );
 					printf(
@@ -693,7 +726,10 @@ final class Handover_Blocks {
 			case 'signoff':
 				echo '<table class="ho-signoff"><tr>';
 				foreach ( $config['parties'] as $party ) {
-					$saved = $value[ $party['id'] ] ?? array( 'name' => '', 'date' => '' );
+					$saved = $value[ $party['id'] ] ?? array(
+						'name' => '',
+						'date' => '',
+					);
 					echo '<td><div class="ho-sign-line">' . ( '' !== $saved['name'] ? esc_html( $saved['name'] ) : '&nbsp;' ) . '</div>';
 					echo '<div class="ho-sign-label">' . esc_html( $party['label'] ) . ( '' !== $saved['date'] ? ' · ' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $saved['date'] ) ) ) : '' ) . '</div></td>';
 				}
@@ -716,8 +752,8 @@ final class Handover_Blocks {
 			$v = str_replace( array( ',', ' ' ), '', (string) $v );
 			return is_numeric( $v ) ? (float) $v : null;
 		};
-		$b = $num( $before );
-		$a = $num( $after );
+		$b   = $num( $before );
+		$a   = $num( $after );
 		if ( null === $b || null === $a ) {
 			return array(
 				'text' => '—',

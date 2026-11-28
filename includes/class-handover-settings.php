@@ -44,7 +44,11 @@ final class Handover_Settings {
 		$saved = get_option( self::OPTION, array() ); // cached by WordPress after the first read
 		$all   = array_merge(
 			self::defaults(),
-			is_array( $saved ) ? array_filter( $saved, static function ( $v ) { return '' !== $v && null !== $v; } ) : array()
+			is_array( $saved ) ? array_filter(
+				$saved,
+				static function ( $v ) {
+					return '' !== $v && null !== $v; }
+			) : array()
 		);
 		return null === $key ? $all : ( $all[ $key ] ?? null );
 	}
@@ -97,7 +101,7 @@ final class Handover_Settings {
 		return array(
 			'company'     => Handover_Blocks::line( $raw['company'] ?? '', 120 ),
 			'logo'        => $logo && wp_attachment_is_image( $logo ) ? $logo : 0,
-			'accent'      => sanitize_hex_color( $raw['accent'] ?? '' ) ?: '#2f5bea',
+			'accent'      => sanitize_hex_color( $raw['accent'] ?? '' ) ? sanitize_hex_color( $raw['accent'] ) : '#2f5bea',
 			'cover'       => in_array( $raw['cover'] ?? '', array( 'bold', 'clean' ), true ) ? $raw['cover'] : 'bold',
 			'footer'      => Handover_Blocks::line( $raw['footer'] ?? '', 160 ),
 			'review'      => ! empty( $raw['review'] ),

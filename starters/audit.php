@@ -27,7 +27,10 @@ return array(
 				array(
 					'type'   => 'callout',
 					'label'  => __( 'Key finding', 'handover-reports' ),
-					'config' => array( 'tone' => 'warning', 'placeholder' => __( 'The biggest issue, and why it matters.', 'handover-reports' ) ),
+					'config' => array(
+						'tone'        => 'warning',
+						'placeholder' => __( 'The biggest issue, and why it matters.', 'handover-reports' ),
+					),
 				),
 				array(
 					'type'   => 'metrics',
@@ -36,10 +39,26 @@ return array(
 						'before'  => __( 'Now', 'handover-reports' ),
 						'after'   => __( 'Target', 'handover-reports' ),
 						'metrics' => array(
-							array( 'label' => __( 'Performance', 'handover-reports' ), 'unit' => '', 'better' => 'up' ),
-							array( 'label' => __( 'Accessibility', 'handover-reports' ), 'unit' => '', 'better' => 'up' ),
-							array( 'label' => __( 'Search engine basics', 'handover-reports' ), 'unit' => '', 'better' => 'up' ),
-							array( 'label' => __( 'Page weight', 'handover-reports' ), 'unit' => 'MB', 'better' => 'down' ),
+							array(
+								'label'  => __( 'Performance', 'handover-reports' ),
+								'unit'   => '',
+								'better' => 'up',
+							),
+							array(
+								'label'  => __( 'Accessibility', 'handover-reports' ),
+								'unit'   => '',
+								'better' => 'up',
+							),
+							array(
+								'label'  => __( 'Search engine basics', 'handover-reports' ),
+								'unit'   => '',
+								'better' => 'up',
+							),
+							array(
+								'label'  => __( 'Page weight', 'handover-reports' ),
+								'unit'   => 'MB',
+								'better' => 'down',
+							),
 						),
 					),
 				),
@@ -75,13 +94,20 @@ return array(
 		array(
 			'title'  => __( 'Screenshots', 'handover-reports' ),
 			'blocks' => array(
-				array( 'type' => 'images', 'label' => __( 'Screenshots', 'handover-reports' ), 'config' => array( 'columns' => 2 ) ),
+				array(
+					'type'   => 'images',
+					'label'  => __( 'Screenshots', 'handover-reports' ),
+					'config' => array( 'columns' => 2 ),
+				),
 			),
 		),
 		array(
 			'title'  => __( 'Next steps', 'handover-reports' ),
 			'blocks' => array(
-				array( 'type' => 'text', 'label' => __( 'Plan', 'handover-reports' ) ),
+				array(
+					'type'  => 'text',
+					'label' => __( 'Plan', 'handover-reports' ),
+				),
 			),
 		),
 	),

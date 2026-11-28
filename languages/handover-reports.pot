@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Handover – Service Reports for Agencies 1.1.0\n"
+"Project-Id-Version: Handover – Service Reports for Agencies 1.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ethicaladitya/wp-handover-reports/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T09:22:55+00:00\n"
+"POT-Creation-Date: 2026-11-28T10:13:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: handover-reports\n"
@@ -113,7 +113,7 @@ msgid "A short, coloured box for the key point."
 msgstr ""
 
 #: includes/class-handover-blocks.php:46
-#: includes/class-handover-blocks.php:499
+#: includes/class-handover-blocks.php:529
 msgid "Code"
 msgstr ""
 
@@ -122,8 +122,8 @@ msgid "Code, commands or settings, kept exactly as typed in a monospace font."
 msgstr ""
 
 #: includes/class-handover-blocks.php:47
-#: starters/handover.php:84
-#: starters/handover.php:88
+#: starters/handover.php:93
+#: starters/handover.php:97
 msgid "Sign-off"
 msgstr ""
 
@@ -131,137 +131,137 @@ msgstr ""
 msgid "Names and dates of the people signing off."
 msgstr ""
 
-#: includes/class-handover-blocks.php:380
+#: includes/class-handover-blocks.php:385
 msgid "Fixed text from the template: the same in every report."
 msgstr ""
 
-#: includes/class-handover-blocks.php:400
+#: includes/class-handover-blocks.php:405
 msgid "Item"
 msgstr ""
 
-#: includes/class-handover-blocks.php:400
+#: includes/class-handover-blocks.php:405
 #: includes/class-handover-builder.php:234
-#: includes/class-handover-builder.php:261
+#: includes/class-handover-builder.php:285
 #: includes/class-handover-review.php:185
 msgid "Status"
 msgstr ""
 
-#: includes/class-handover-blocks.php:402
+#: includes/class-handover-blocks.php:407
 msgid "Note"
 msgstr ""
 
-#: includes/class-handover-blocks.php:409
+#: includes/class-handover-blocks.php:417
 msgid "— Leave out —"
 msgstr ""
 
 #. translators: %s: checklist item
-#: includes/class-handover-blocks.php:416
+#: includes/class-handover-blocks.php:424
 #, php-format
 msgid "Note for %s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:429
-#: includes/class-handover-blocks.php:470
+#: includes/class-handover-blocks.php:437
+#: includes/class-handover-blocks.php:493
 msgid "Actions"
 msgstr ""
 
-#: includes/class-handover-blocks.php:437
+#: includes/class-handover-blocks.php:445
 #: includes/class-handover-builder.php:100
 msgid "Add row"
 msgstr ""
 
-#: includes/class-handover-blocks.php:441
-#: includes/class-handover-blocks.php:630
+#: includes/class-handover-blocks.php:449
+#: includes/class-handover-blocks.php:663
 msgid "Before"
 msgstr ""
 
-#: includes/class-handover-blocks.php:442
-#: includes/class-handover-blocks.php:631
+#: includes/class-handover-blocks.php:450
+#: includes/class-handover-blocks.php:664
 msgid "After"
 msgstr ""
 
-#: includes/class-handover-blocks.php:443
-#: includes/class-handover-blocks.php:632
+#: includes/class-handover-blocks.php:451
+#: includes/class-handover-blocks.php:665
 msgid "Measure"
 msgstr ""
 
 #. translators: 1: measure, 2: "Before" or "After"
-#: includes/class-handover-blocks.php:449
+#: includes/class-handover-blocks.php:460
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:465
-#: includes/class-handover-reports.php:212
+#: includes/class-handover-blocks.php:483
+#: includes/class-handover-reports.php:216
 msgid "Add images"
 msgstr ""
 
-#: includes/class-handover-blocks.php:470
-#: includes/class-handover-blocks.php:547
+#: includes/class-handover-blocks.php:493
+#: includes/class-handover-blocks.php:580
 #: includes/class-handover-builder.php:122
 msgid "Title"
 msgstr ""
 
-#: includes/class-handover-blocks.php:470
-#: includes/class-handover-blocks.php:548
+#: includes/class-handover-blocks.php:493
+#: includes/class-handover-blocks.php:581
 #: includes/class-handover-builder.php:123
 msgid "URL"
 msgstr ""
 
-#: includes/class-handover-blocks.php:478
+#: includes/class-handover-blocks.php:508
 #: includes/class-handover-builder.php:105
 msgid "Add link"
 msgstr ""
 
 #. translators: %s: who signs, e.g. "Approved by"
-#: includes/class-handover-blocks.php:508
+#: includes/class-handover-blocks.php:541
 #, php-format
 msgid "Date for %s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:515
-#: starters/care.php:66
+#: includes/class-handover-blocks.php:548
+#: starters/care.php:72
 msgid "Name"
 msgstr ""
 
-#: includes/class-handover-blocks.php:522
+#: includes/class-handover-blocks.php:555
 msgid "Left empty, the report prints blank lines to sign on paper."
 msgstr ""
 
-#: includes/class-handover-blocks.php:530
+#: includes/class-handover-blocks.php:563
 #: includes/class-handover-builder.php:86
 msgid "Done"
 msgstr ""
 
-#: includes/class-handover-blocks.php:531
+#: includes/class-handover-blocks.php:564
 msgid "Not done"
 msgstr ""
 
-#: includes/class-handover-blocks.php:532
+#: includes/class-handover-blocks.php:565
 msgid "Not applicable"
 msgstr ""
 
-#: includes/class-handover-blocks.php:542
+#: includes/class-handover-blocks.php:575
 msgid "Remove row"
 msgstr ""
 
-#: includes/class-handover-blocks.php:549
+#: includes/class-handover-blocks.php:582
 msgid "Remove link"
 msgstr ""
 
-#: includes/class-handover-blocks.php:558
+#: includes/class-handover-blocks.php:591
 msgid "Caption"
 msgstr ""
 
-#: includes/class-handover-blocks.php:559
+#: includes/class-handover-blocks.php:592
 msgid "Remove image"
 msgstr ""
 
-#: includes/class-handover-blocks.php:632
+#: includes/class-handover-blocks.php:665
 msgid "Change"
 msgstr ""
 
-#: includes/class-handover-blocks.php:730
+#: includes/class-handover-blocks.php:766
 msgid "No change"
 msgstr ""
 
@@ -282,7 +282,7 @@ msgid "Introduction (optional, printed under the title)"
 msgstr ""
 
 #: includes/class-handover-builder.php:78
-#: includes/class-handover-builder.php:315
+#: includes/class-handover-builder.php:339
 msgid "Add section"
 msgstr ""
 
@@ -307,12 +307,12 @@ msgid "Move down"
 msgstr ""
 
 #: includes/class-handover-builder.php:84
-#: includes/class-handover-settings.php:159
+#: includes/class-handover-settings.php:163
 msgid "Remove"
 msgstr ""
 
 #: includes/class-handover-builder.php:85
-#: includes/class-handover-builder.php:247
+#: includes/class-handover-builder.php:271
 msgid "Edit"
 msgstr ""
 
@@ -536,7 +536,7 @@ msgid "Use this template"
 msgstr ""
 
 #: includes/class-handover-builder.php:212
-#: includes/class-handover-builder.php:289
+#: includes/class-handover-builder.php:313
 #: includes/class-handover-transfer.php:111
 msgid "All templates"
 msgstr ""
@@ -550,154 +550,154 @@ msgstr ""
 
 #: includes/class-handover-builder.php:231
 #: includes/class-handover-builder.php:241
-#: includes/class-handover-builder.php:319
+#: includes/class-handover-builder.php:343
 #: includes/class-handover-post-types.php:67
-#: includes/class-handover-reports.php:383
+#: includes/class-handover-reports.php:387
 #: includes/class-handover-transfer.php:121
 msgid "Template"
 msgstr ""
 
 #: includes/class-handover-builder.php:232
-#: includes/class-handover-builder.php:259
-#: includes/class-handover-builder.php:314
+#: includes/class-handover-builder.php:283
+#: includes/class-handover-builder.php:338
 #: includes/class-handover-transfer.php:121
 msgid "Sections"
 msgstr ""
 
 #: includes/class-handover-builder.php:233
-#: includes/class-handover-builder.php:260
+#: includes/class-handover-builder.php:284
 #: includes/class-handover-post-types.php:29
 #: includes/class-handover-post-types.php:31
 msgid "Reports"
 msgstr ""
 
-#: includes/class-handover-builder.php:249
+#: includes/class-handover-builder.php:273
 msgid "Duplicate"
 msgstr ""
 
-#: includes/class-handover-builder.php:250
+#: includes/class-handover-builder.php:274
 msgid "Turn off"
 msgstr ""
 
-#: includes/class-handover-builder.php:250
+#: includes/class-handover-builder.php:274
 msgid "Turn on"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:254
+#: includes/class-handover-builder.php:278
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:254
+#: includes/class-handover-builder.php:278
 #, php-format
 msgid "Delete the template \"%s\"? This can't be undone."
 msgstr ""
 
-#: includes/class-handover-builder.php:261
+#: includes/class-handover-builder.php:285
 msgid "On"
 msgstr ""
 
-#: includes/class-handover-builder.php:261
+#: includes/class-handover-builder.php:285
 msgid "Off"
 msgstr ""
 
-#: includes/class-handover-builder.php:290
+#: includes/class-handover-builder.php:314
 msgid "Edit template"
 msgstr ""
 
-#: includes/class-handover-builder.php:292
+#: includes/class-handover-builder.php:316
 msgid "The template builder needs JavaScript."
 msgstr ""
 
-#: includes/class-handover-builder.php:301
-#: includes/class-handover-builder.php:302
+#: includes/class-handover-builder.php:325
+#: includes/class-handover-builder.php:326
 msgid "Template name"
 msgstr ""
 
-#: includes/class-handover-builder.php:305
+#: includes/class-handover-builder.php:329
 msgid "Cover title"
 msgstr ""
 
-#: includes/class-handover-builder.php:306
+#: includes/class-handover-builder.php:330
 msgid "e.g. Website Care Report"
 msgstr ""
 
-#: includes/class-handover-builder.php:309
+#: includes/class-handover-builder.php:333
 msgid "Description"
 msgstr ""
 
-#: includes/class-handover-builder.php:310
+#: includes/class-handover-builder.php:334
 msgid "Shown when picking a template for a new report"
 msgstr ""
 
-#: includes/class-handover-builder.php:320
+#: includes/class-handover-builder.php:344
 msgid "Can be used for new reports"
 msgstr ""
 
-#: includes/class-handover-builder.php:322
+#: includes/class-handover-builder.php:346
 msgid "Save template"
 msgstr ""
 
-#: includes/class-handover-builder.php:323
+#: includes/class-handover-builder.php:347
 msgid "Preview with sample content"
 msgstr ""
 
-#: includes/class-handover-builder.php:324
+#: includes/class-handover-builder.php:348
 msgid "Reports already written keep the version of the template they were made from."
 msgstr ""
 
-#: includes/class-handover-builder.php:348
+#: includes/class-handover-builder.php:372
 msgid "Unknown starter template."
 msgstr ""
 
-#: includes/class-handover-builder.php:364
+#: includes/class-handover-builder.php:397
 msgid "That template no longer exists."
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:402
+#: includes/class-handover-builder.php:444
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: includes/class-handover-builder.php:448
+#: includes/class-handover-builder.php:490
 msgid "Sample Client Ltd"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:455
+#: includes/class-handover-builder.php:497
 #, php-format
 msgid "Preview: %s"
 msgstr ""
 
-#: includes/class-handover-builder.php:466
+#: includes/class-handover-builder.php:508
 msgid "This is where the report's own text goes: what happened, what was found and what it means for the client. A few short paragraphs read best."
 msgstr ""
 
-#: includes/class-handover-builder.php:470
+#: includes/class-handover-builder.php:512
 msgid "Sample value"
 msgstr ""
 
-#: includes/class-handover-builder.php:479
+#: includes/class-handover-builder.php:521
 msgid "Planned for next month"
 msgstr ""
 
 #. translators: 1: column, 2: row number
-#: includes/class-handover-builder.php:489
+#: includes/class-handover-builder.php:531
 #, php-format
 msgid "%1$s %2$d"
 msgstr ""
 
-#: includes/class-handover-builder.php:507
+#: includes/class-handover-builder.php:549
 msgid "Example link"
 msgstr ""
 
-#: includes/class-handover-builder.php:512
+#: includes/class-handover-builder.php:554
 msgid "The one thing the client should take away from this report."
 msgstr ""
 
-#: includes/class-handover-builder.php:516
+#: includes/class-handover-builder.php:558
 msgid "Code, commands or settings appear exactly as typed."
 msgstr ""
 
@@ -727,13 +727,13 @@ msgstr ""
 msgid "The PDF couldn't be made. Use your browser's Print › Save as PDF instead."
 msgstr ""
 
-#: includes/class-handover-pdf.php:130
+#: includes/class-handover-pdf.php:137
 #: includes/class-handover-settings.php:32
 msgid "DRAFT"
 msgstr ""
 
 #. translators: 1: page number, 2: number of pages
-#: includes/class-handover-pdf.php:132
+#: includes/class-handover-pdf.php:139
 #, php-format
 msgid "%1$d / %2$d"
 msgstr ""
@@ -741,12 +741,12 @@ msgstr ""
 #: includes/class-handover-plugin.php:52
 #: includes/class-handover-post-types.php:33
 #: includes/class-handover-post-types.php:34
-#: includes/class-handover-reports.php:103
+#: includes/class-handover-reports.php:107
 msgid "Add report"
 msgstr ""
 
 #: includes/class-handover-plugin.php:54
-#: includes/class-handover-settings.php:140
+#: includes/class-handover-settings.php:144
 msgid "Report settings"
 msgstr ""
 
@@ -757,8 +757,8 @@ msgstr ""
 
 #: includes/class-handover-post-types.php:30
 #: includes/class-handover-render.php:77
-#: includes/class-handover-reports.php:221
-#: includes/class-handover-reports.php:382
+#: includes/class-handover-reports.php:225
+#: includes/class-handover-reports.php:386
 #: starters/blank.php:13
 msgid "Report"
 msgstr ""
@@ -789,147 +789,147 @@ msgstr ""
 
 #: includes/class-handover-post-types.php:40
 #: includes/class-handover-post-types.php:41
-#: includes/class-handover-reports.php:371
+#: includes/class-handover-reports.php:375
 msgid "Report saved."
 msgstr ""
 
-#: includes/class-handover-reports.php:107
+#: includes/class-handover-reports.php:111
 msgid "No templates yet"
 msgstr ""
 
-#: includes/class-handover-reports.php:109
+#: includes/class-handover-reports.php:113
 msgid "A report is made from a template: the sections and blocks your team fills in. Start from a ready-made one or build your own."
 msgstr ""
 
-#: includes/class-handover-reports.php:110
+#: includes/class-handover-reports.php:114
 msgid "Create a template"
 msgstr ""
 
-#: includes/class-handover-reports.php:112
+#: includes/class-handover-reports.php:116
 msgid "An administrator needs to create a template first, in Reports › Templates."
 msgstr ""
 
-#: includes/class-handover-reports.php:116
+#: includes/class-handover-reports.php:120
 msgid "Which template is this report for?"
 msgstr ""
 
 #. translators: %d: number of sections
-#: includes/class-handover-reports.php:130
+#: includes/class-handover-reports.php:134
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-handover-reports.php:134
+#: includes/class-handover-reports.php:138
 msgid "Start report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-reports.php:138
+#: includes/class-handover-reports.php:142
 #, php-format
 msgid "from %s"
 msgstr ""
 
-#: includes/class-handover-reports.php:146
+#: includes/class-handover-reports.php:150
 msgid "Manage templates"
 msgstr ""
 
-#: includes/class-handover-reports.php:157
+#: includes/class-handover-reports.php:161
 msgid "You can't add reports."
 msgstr ""
 
-#: includes/class-handover-reports.php:161
+#: includes/class-handover-reports.php:165
 msgid "That template isn't available."
 msgstr ""
 
-#: includes/class-handover-reports.php:213
+#: includes/class-handover-reports.php:217
 msgid "Add to report"
 msgstr ""
 
-#: includes/class-handover-reports.php:222
+#: includes/class-handover-reports.php:226
 msgid "Client and report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-reports.php:236
+#: includes/class-handover-reports.php:240
 #, php-format
 msgid "Template: %s"
 msgstr ""
 
-#: includes/class-handover-reports.php:247
+#: includes/class-handover-reports.php:251
 msgid "Save report"
 msgstr ""
 
-#: includes/class-handover-reports.php:252
-#: includes/class-handover-reports.php:417
+#: includes/class-handover-reports.php:256
+#: includes/class-handover-reports.php:421
 msgid "Preview"
 msgstr ""
 
-#: includes/class-handover-reports.php:252
+#: includes/class-handover-reports.php:256
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-handover-reports.php:253
-#: templates/report.php:155
+#: includes/class-handover-reports.php:257
+#: templates/report.php:156
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-handover-reports.php:255
+#: includes/class-handover-reports.php:259
 msgid "Preview and PDF show the last saved version."
 msgstr ""
 
-#: includes/class-handover-reports.php:258
+#: includes/class-handover-reports.php:262
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/class-handover-reports.php:268
-#: includes/class-handover-reports.php:384
+#: includes/class-handover-reports.php:272
+#: includes/class-handover-reports.php:388
 msgid "Client"
 msgstr ""
 
-#: includes/class-handover-reports.php:268
+#: includes/class-handover-reports.php:272
 msgid "Acme Bakery"
 msgstr ""
 
-#: includes/class-handover-reports.php:269
-#: includes/class-handover-reports.php:385
-#: templates/report.php:26
+#: includes/class-handover-reports.php:273
+#: includes/class-handover-reports.php:389
+#: templates/report.php:27
 msgid "Website"
 msgstr ""
 
-#: includes/class-handover-reports.php:270
-#: includes/class-handover-reports.php:386
+#: includes/class-handover-reports.php:274
+#: includes/class-handover-reports.php:390
 msgid "Report date"
 msgstr ""
 
-#: includes/class-handover-reports.php:271
-#: templates/report.php:27
+#: includes/class-handover-reports.php:275
+#: templates/report.php:28
 msgid "Period"
 msgstr ""
 
-#: includes/class-handover-reports.php:271
+#: includes/class-handover-reports.php:275
 msgid "e.g. October 2026"
 msgstr ""
 
-#: includes/class-handover-reports.php:272
-#: templates/report.php:29
+#: includes/class-handover-reports.php:276
+#: templates/report.php:30
 msgid "Prepared by"
 msgstr ""
 
-#: includes/class-handover-reports.php:297
+#: includes/class-handover-reports.php:301
 msgid "This section has no blocks."
 msgstr ""
 
-#: includes/class-handover-reports.php:366
+#: includes/class-handover-reports.php:370
 msgid "Report title (left empty: client and template)"
 msgstr ""
 
-#: includes/class-handover-reports.php:418
+#: includes/class-handover-reports.php:422
 msgid "PDF"
 msgstr ""
 
-#: includes/class-handover-reports.php:435
+#: includes/class-handover-reports.php:439
 msgid "You can't view this report."
 msgstr ""
 
@@ -989,113 +989,113 @@ msgstr ""
 msgid "Report reopened for changes."
 msgstr ""
 
-#: includes/class-handover-settings.php:122
+#: includes/class-handover-settings.php:126
 msgid "Choose a logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:123
+#: includes/class-handover-settings.php:127
 msgid "Use this logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:145
+#: includes/class-handover-settings.php:149
 msgid "Branding"
 msgstr ""
 
-#: includes/class-handover-settings.php:146
+#: includes/class-handover-settings.php:150
 msgid "How every report and PDF looks."
 msgstr ""
 
-#: includes/class-handover-settings.php:149
+#: includes/class-handover-settings.php:153
 msgid "Company name"
 msgstr ""
 
-#: includes/class-handover-settings.php:153
+#: includes/class-handover-settings.php:157
 msgid "Logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:158
+#: includes/class-handover-settings.php:162
 msgid "Choose logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:161
+#: includes/class-handover-settings.php:165
 msgid "A PNG or JPG from the media library. Shown on the cover."
 msgstr ""
 
-#: includes/class-handover-settings.php:165
+#: includes/class-handover-settings.php:169
 msgid "Accent colour"
 msgstr ""
 
-#: includes/class-handover-settings.php:169
-#: includes/class-handover-settings.php:172
+#: includes/class-handover-settings.php:173
+#: includes/class-handover-settings.php:176
 msgid "Cover"
 msgstr ""
 
-#: includes/class-handover-settings.php:173
+#: includes/class-handover-settings.php:177
 msgid "Bold: the accent colour fills the cover"
 msgstr ""
 
-#: includes/class-handover-settings.php:174
+#: includes/class-handover-settings.php:178
 msgid "Clean: white, with an accent stripe"
 msgstr ""
 
-#: includes/class-handover-settings.php:179
+#: includes/class-handover-settings.php:183
 msgid "Footer"
 msgstr ""
 
-#: includes/class-handover-settings.php:182
+#: includes/class-handover-settings.php:186
 msgid "At the bottom of every page. {year} and {company} are filled in."
 msgstr ""
 
-#: includes/class-handover-settings.php:187
+#: includes/class-handover-settings.php:191
 msgid "Review"
 msgstr ""
 
-#: includes/class-handover-settings.php:188
+#: includes/class-handover-settings.php:192
 msgid "Optional: have reports approved before they go out."
 msgstr ""
 
-#: includes/class-handover-settings.php:191
+#: includes/class-handover-settings.php:195
 msgid "Approval"
 msgstr ""
 
-#: includes/class-handover-settings.php:193
+#: includes/class-handover-settings.php:197
 msgid "Reports need approval before the final PDF"
 msgstr ""
 
-#: includes/class-handover-settings.php:194
+#: includes/class-handover-settings.php:198
 msgid "Until a report is approved, its PDF carries a watermark. Once approved, only approvers can change it."
 msgstr ""
 
-#: includes/class-handover-settings.php:198
-#: includes/class-handover-settings.php:201
+#: includes/class-handover-settings.php:202
+#: includes/class-handover-settings.php:205
 msgid "Approvers"
 msgstr ""
 
-#: includes/class-handover-settings.php:206
+#: includes/class-handover-settings.php:210
 msgid "None ticked: every editor and administrator can approve."
 msgstr ""
 
-#: includes/class-handover-settings.php:210
+#: includes/class-handover-settings.php:214
 msgid "Watermark"
 msgstr ""
 
-#: includes/class-handover-settings.php:215
+#: includes/class-handover-settings.php:219
 msgid "Data"
 msgstr ""
 
-#: includes/class-handover-settings.php:218
+#: includes/class-handover-settings.php:222
 msgid "When deleted"
 msgstr ""
 
-#: includes/class-handover-settings.php:220
+#: includes/class-handover-settings.php:224
 msgid "Delete all reports, templates and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/class-handover-settings.php:221
+#: includes/class-handover-settings.php:225
 msgid "Off: they stay in the database, ready if the plugin is installed again."
 msgstr ""
 
-#: includes/class-handover-settings.php:225
+#: includes/class-handover-settings.php:229
 msgid "Save settings"
 msgstr ""
 
@@ -1176,13 +1176,13 @@ msgstr ""
 msgid "Check the file"
 msgstr ""
 
-#: includes/class-handover-transfer.php:164
-#: includes/class-handover-transfer.php:216
+#: includes/class-handover-transfer.php:172
+#: includes/class-handover-transfer.php:232
 msgid "You can't import templates."
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-transfer.php:232
+#: includes/class-handover-transfer.php:248
 #, php-format
 msgid "%s (imported)"
 msgstr ""
@@ -1201,8 +1201,8 @@ msgstr ""
 
 #: starters/audit.php:25
 #: starters/blank.php:16
-#: starters/blank.php:18
-#: starters/care.php:38
+#: starters/blank.php:20
+#: starters/care.php:43
 msgid "Summary"
 msgstr ""
 
@@ -1210,98 +1210,98 @@ msgstr ""
 msgid "Key finding"
 msgstr ""
 
-#: starters/audit.php:30
+#: starters/audit.php:32
 msgid "The biggest issue, and why it matters."
 msgstr ""
 
-#: starters/audit.php:34
+#: starters/audit.php:37
 msgid "Scores"
 msgstr ""
 
-#: starters/audit.php:36
+#: starters/audit.php:39
 msgid "Now"
 msgstr ""
 
-#: starters/audit.php:37
+#: starters/audit.php:40
 msgid "Target"
 msgstr ""
 
-#: starters/audit.php:39
-#: starters/care.php:71
+#: starters/audit.php:43
+#: starters/care.php:77
 msgid "Performance"
 msgstr ""
 
-#: starters/audit.php:40
+#: starters/audit.php:48
 msgid "Accessibility"
 msgstr ""
 
-#: starters/audit.php:41
+#: starters/audit.php:53
 msgid "Search engine basics"
 msgstr ""
 
-#: starters/audit.php:42
+#: starters/audit.php:58
 msgid "Page weight"
 msgstr ""
 
-#: starters/audit.php:49
-#: starters/audit.php:53
+#: starters/audit.php:68
+#: starters/audit.php:72
 msgid "Findings"
 msgstr ""
 
-#: starters/audit.php:54
+#: starters/audit.php:73
 msgid "Area"
 msgstr ""
 
-#: starters/audit.php:54
+#: starters/audit.php:73
 msgid "Finding"
 msgstr ""
 
-#: starters/audit.php:54
+#: starters/audit.php:73
 msgid "Priority"
 msgstr ""
 
-#: starters/audit.php:54
+#: starters/audit.php:73
 msgid "Recommendation"
 msgstr ""
 
-#: starters/audit.php:58
+#: starters/audit.php:77
 msgid "Checks"
 msgstr ""
 
-#: starters/audit.php:63
+#: starters/audit.php:82
 msgid "Secure connection (HTTPS) everywhere"
 msgstr ""
 
-#: starters/audit.php:64
+#: starters/audit.php:83
 msgid "Works well on phones"
 msgstr ""
 
-#: starters/audit.php:65
+#: starters/audit.php:84
 msgid "Images sized and compressed"
 msgstr ""
 
-#: starters/audit.php:66
+#: starters/audit.php:85
 msgid "Software up to date"
 msgstr ""
 
-#: starters/audit.php:67
+#: starters/audit.php:86
 msgid "Backups in place"
 msgstr ""
 
-#: starters/audit.php:68
+#: starters/audit.php:87
 msgid "Readable text contrast"
 msgstr ""
 
-#: starters/audit.php:76
-#: starters/audit.php:78
+#: starters/audit.php:95
+#: starters/audit.php:99
 msgid "Screenshots"
 msgstr ""
 
-#: starters/audit.php:82
+#: starters/audit.php:105
 msgid "Next steps"
 msgstr ""
 
-#: starters/audit.php:84
+#: starters/audit.php:109
 msgid "Plan"
 msgstr ""
 
@@ -1333,136 +1333,136 @@ msgstr ""
 msgid "One or two sentences the client should read even if they read nothing else."
 msgstr ""
 
-#: starters/care.php:31
+#: starters/care.php:33
 msgid "Everything is up to date and the site is 18% faster than last month."
 msgstr ""
 
-#: starters/care.php:35
+#: starters/care.php:38
 msgid "Plan details"
 msgstr ""
 
-#: starters/care.php:36
+#: starters/care.php:39
 msgid "Care plan"
 msgstr ""
 
-#: starters/care.php:36
+#: starters/care.php:39
 msgid "Hours used"
 msgstr ""
 
-#: starters/care.php:36
+#: starters/care.php:39
 msgid "Next review"
 msgstr ""
 
-#: starters/care.php:42
+#: starters/care.php:48
 msgid "Updates and maintenance"
 msgstr ""
 
-#: starters/care.php:46
+#: starters/care.php:52
 msgid "Routine checks"
 msgstr ""
 
-#: starters/care.php:51
+#: starters/care.php:57
 msgid "WordPress updated"
 msgstr ""
 
-#: starters/care.php:52
+#: starters/care.php:58
 msgid "Plugins updated"
 msgstr ""
 
-#: starters/care.php:53
+#: starters/care.php:59
 msgid "Theme updated"
 msgstr ""
 
-#: starters/care.php:54
+#: starters/care.php:60
 msgid "Backups checked and restorable"
 msgstr ""
 
-#: starters/care.php:55
+#: starters/care.php:61
 msgid "Uptime monitored"
 msgstr ""
 
-#: starters/care.php:56
+#: starters/care.php:62
 msgid "Security scan run"
 msgstr ""
 
-#: starters/care.php:57
+#: starters/care.php:63
 msgid "Forms tested"
 msgstr ""
 
-#: starters/care.php:58
+#: starters/care.php:64
 msgid "Broken links checked"
 msgstr ""
 
-#: starters/care.php:65
+#: starters/care.php:71
 msgid "Updates applied"
 msgstr ""
 
-#: starters/care.php:66
+#: starters/care.php:72
 msgid "From"
 msgstr ""
 
-#: starters/care.php:66
+#: starters/care.php:72
 msgid "To"
 msgstr ""
 
-#: starters/care.php:75
+#: starters/care.php:81
 msgid "Compared with last month"
 msgstr ""
 
-#: starters/care.php:77
+#: starters/care.php:83
 msgid "Last month"
 msgstr ""
 
-#: starters/care.php:78
+#: starters/care.php:84
 msgid "This month"
 msgstr ""
 
-#: starters/care.php:80
+#: starters/care.php:87
 msgid "Uptime"
 msgstr ""
 
-#: starters/care.php:81
+#: starters/care.php:92
 msgid "Page load time"
 msgstr ""
 
-#: starters/care.php:82
+#: starters/care.php:97
 msgid "Performance score"
 msgstr ""
 
-#: starters/care.php:83
+#: starters/care.php:102
 msgid "Visitors"
 msgstr ""
 
-#: starters/care.php:90
+#: starters/care.php:112
 msgid "Work done"
 msgstr ""
 
-#: starters/care.php:94
+#: starters/care.php:116
 msgid "Tasks"
 msgstr ""
 
-#: starters/care.php:95
-#: templates/report.php:28
+#: starters/care.php:117
+#: templates/report.php:29
 msgid "Date"
 msgstr ""
 
-#: starters/care.php:95
+#: starters/care.php:117
 msgid "Task"
 msgstr ""
 
-#: starters/care.php:95
+#: starters/care.php:117
 msgid "Time"
 msgstr ""
 
-#: starters/care.php:100
+#: starters/care.php:122
 msgid "Recommendations"
 msgstr ""
 
-#: starters/care.php:102
+#: starters/care.php:126
 msgid "What we suggest next"
 msgstr ""
 
-#: starters/care.php:103
+#: starters/care.php:130
 msgid "Helpful links"
 msgstr ""
 
@@ -1499,118 +1499,118 @@ msgstr ""
 msgid "Hosting"
 msgstr ""
 
-#: starters/handover.php:32
+#: starters/handover.php:34
 msgid "Overview"
 msgstr ""
 
-#: starters/handover.php:36
+#: starters/handover.php:39
 msgid "What was delivered"
 msgstr ""
 
-#: starters/handover.php:40
+#: starters/handover.php:43
 msgid "Launch checklist"
 msgstr ""
 
-#: starters/handover.php:45
+#: starters/handover.php:48
 msgid "Design signed off"
 msgstr ""
 
-#: starters/handover.php:46
+#: starters/handover.php:49
 msgid "Content added and proofread"
 msgstr ""
 
-#: starters/handover.php:47
+#: starters/handover.php:50
 msgid "Contact forms tested"
 msgstr ""
 
-#: starters/handover.php:48
+#: starters/handover.php:51
 msgid "Mobile layouts checked"
 msgstr ""
 
-#: starters/handover.php:49
+#: starters/handover.php:52
 msgid "Search engine basics set up"
 msgstr ""
 
-#: starters/handover.php:50
+#: starters/handover.php:53
 msgid "Analytics installed"
 msgstr ""
 
-#: starters/handover.php:51
+#: starters/handover.php:54
 msgid "Backups scheduled"
 msgstr ""
 
-#: starters/handover.php:52
+#: starters/handover.php:55
 msgid "Training given"
 msgstr ""
 
-#: starters/handover.php:60
+#: starters/handover.php:63
 msgid "Accounts and access"
 msgstr ""
 
-#: starters/handover.php:61
+#: starters/handover.php:64
 msgid "Where each service lives and who owns it. Passwords are shared separately, never in this report."
 msgstr ""
 
-#: starters/handover.php:65
+#: starters/handover.php:68
 msgid "Services"
 msgstr ""
 
-#: starters/handover.php:66
+#: starters/handover.php:69
 msgid "Never put passwords in a report."
 msgstr ""
 
-#: starters/handover.php:67
+#: starters/handover.php:70
 msgid "Service"
 msgstr ""
 
-#: starters/handover.php:67
+#: starters/handover.php:70
 msgid "Address"
 msgstr ""
 
-#: starters/handover.php:67
+#: starters/handover.php:70
 msgid "Account owner"
 msgstr ""
 
-#: starters/handover.php:67
+#: starters/handover.php:70
 msgid "Notes"
 msgstr ""
 
-#: starters/handover.php:72
+#: starters/handover.php:75
 msgid "Looking after your site"
 msgstr ""
 
-#: starters/handover.php:74
+#: starters/handover.php:79
 msgid "How to"
 msgstr ""
 
-#: starters/handover.php:75
+#: starters/handover.php:83
 msgid "Guides and recordings"
 msgstr ""
 
-#: starters/handover.php:78
+#: starters/handover.php:87
 msgid "Support"
 msgstr ""
 
-#: starters/handover.php:79
+#: starters/handover.php:88
 msgid "Need a hand? Reply to the email this report came with and we will get back to you within one working day."
 msgstr ""
 
-#: starters/handover.php:89
+#: starters/handover.php:98
 msgid "Delivered by"
 msgstr ""
 
-#: starters/handover.php:89
+#: starters/handover.php:98
 msgid "Accepted by"
 msgstr ""
 
-#: templates/report.php:25
+#: templates/report.php:26
 msgid "Prepared for"
 msgstr ""
 
-#: templates/report.php:159
+#: templates/report.php:160
 msgid "Not approved yet: the PDF carries a watermark until it is."
 msgstr ""
 
-#: templates/report.php:202
+#: templates/report.php:203
 msgid "This report is empty so far."
 msgstr ""

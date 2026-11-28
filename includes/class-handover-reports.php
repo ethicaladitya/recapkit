@@ -58,7 +58,11 @@ final class Handover_Reports {
 	/** A report's definition (its copy of the template). */
 	public static function definition( $post_id ) {
 		$def = get_post_meta( $post_id, self::META_DEF, true );
-		return is_array( $def ) ? $def : array( 'sections' => array(), 'cover' => '', 'name' => '' );
+		return is_array( $def ) ? $def : array(
+			'sections' => array(),
+			'cover'    => '',
+			'name'     => '',
+		);
 	}
 
 	/** A report's values, keyed by block id. */
@@ -172,7 +176,7 @@ final class Handover_Reports {
 		if ( is_wp_error( $id ) ) {
 			wp_die( esc_html( $id->get_error_message() ) );
 		}
-		$def = array(
+		$def    = array(
 			'name'     => $template['name'],
 			'cover'    => $template['cover'],
 			'sections' => $template['sections'],

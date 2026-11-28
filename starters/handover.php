@@ -29,7 +29,10 @@ return array(
 					'label'  => __( 'Project', 'handover-reports' ),
 					'config' => array( 'rows' => $handover_items( array( __( 'Project', 'handover-reports' ), __( 'Launch date', 'handover-reports' ), __( 'Live address', 'handover-reports' ), __( 'Hosting', 'handover-reports' ) ) ) ),
 				),
-				array( 'type' => 'text', 'label' => __( 'Overview', 'handover-reports' ) ),
+				array(
+					'type'  => 'text',
+					'label' => __( 'Overview', 'handover-reports' ),
+				),
 			),
 		),
 		array(
@@ -71,8 +74,14 @@ return array(
 		array(
 			'title'  => __( 'Looking after your site', 'handover-reports' ),
 			'blocks' => array(
-				array( 'type' => 'text', 'label' => __( 'How to', 'handover-reports' ) ),
-				array( 'type' => 'links', 'label' => __( 'Guides and recordings', 'handover-reports' ) ),
+				array(
+					'type'  => 'text',
+					'label' => __( 'How to', 'handover-reports' ),
+				),
+				array(
+					'type'  => 'links',
+					'label' => __( 'Guides and recordings', 'handover-reports' ),
+				),
 				array(
 					'type'   => 'note',
 					'label'  => __( 'Support', 'handover-reports' ),

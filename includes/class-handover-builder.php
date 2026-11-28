@@ -72,66 +72,66 @@ final class Handover_Builder {
 	/** Builder strings. */
 	private static function strings() {
 		return array(
-			'section'        => __( 'Section', 'handover-reports' ),
-			'sectionTitle'   => __( 'Section title', 'handover-reports' ),
-			'intro'          => __( 'Introduction (optional, printed under the title)', 'handover-reports' ),
-			'addSection'     => __( 'Add section', 'handover-reports' ),
-			'addBlock'       => __( 'Add block', 'handover-reports' ),
-			'chooseBlock'    => __( 'Choose a block', 'handover-reports' ),
-			'cancel'         => __( 'Cancel', 'handover-reports' ),
-			'moveUp'         => __( 'Move up', 'handover-reports' ),
-			'moveDown'       => __( 'Move down', 'handover-reports' ),
-			'remove'         => __( 'Remove', 'handover-reports' ),
-			'edit'           => __( 'Edit', 'handover-reports' ),
-			'done'           => __( 'Done', 'handover-reports' ),
-			'drag'           => __( 'Drag to reorder', 'handover-reports' ),
-			'label'          => __( 'Label', 'handover-reports' ),
-			'labelHelp'      => __( 'Shown above the block in the report and on the report screen.', 'handover-reports' ),
-			'help'           => __( 'Help for whoever fills it in (not printed)', 'handover-reports' ),
-			'placeholder'    => __( 'Placeholder', 'handover-reports' ),
-			'defaultText'    => __( 'Starting text (each new report begins with it)', 'handover-reports' ),
-			'content'        => __( 'Text (the same in every report; basic HTML allowed)', 'handover-reports' ),
-			'rows'           => __( 'Rows', 'handover-reports' ),
-			'items'          => __( 'Items', 'handover-reports' ),
-			'columns'        => __( 'Columns', 'handover-reports' ),
-			'measures'       => __( 'Measures', 'handover-reports' ),
-			'parties'        => __( 'Who signs', 'handover-reports' ),
-			'links'          => __( 'Links every new report starts with', 'handover-reports' ),
-			'addRow'         => __( 'Add row', 'handover-reports' ),
-			'addItem'        => __( 'Add item', 'handover-reports' ),
-			'addColumn'      => __( 'Add column', 'handover-reports' ),
-			'addMeasure'     => __( 'Add measure', 'handover-reports' ),
-			'addParty'       => __( 'Add person', 'handover-reports' ),
-			'addLink'        => __( 'Add link', 'handover-reports' ),
-			'notes'          => __( 'Allow a note on each item', 'handover-reports' ),
-			'unit'           => __( 'Unit', 'handover-reports' ),
-			'better'         => __( 'Better when', 'handover-reports' ),
-			'higher'         => __( 'Higher', 'handover-reports' ),
-			'lower'          => __( 'Lower', 'handover-reports' ),
-			'neither'        => __( 'Neither', 'handover-reports' ),
-			'beforeLabel'    => __( 'First column title (default: Before)', 'handover-reports' ),
-			'afterLabel'     => __( 'Second column title (default: After)', 'handover-reports' ),
-			'perRow'         => __( 'Images per row', 'handover-reports' ),
-			'tone'           => __( 'Colour', 'handover-reports' ),
-			'tones'          => array(
+			'section'       => __( 'Section', 'handover-reports' ),
+			'sectionTitle'  => __( 'Section title', 'handover-reports' ),
+			'intro'         => __( 'Introduction (optional, printed under the title)', 'handover-reports' ),
+			'addSection'    => __( 'Add section', 'handover-reports' ),
+			'addBlock'      => __( 'Add block', 'handover-reports' ),
+			'chooseBlock'   => __( 'Choose a block', 'handover-reports' ),
+			'cancel'        => __( 'Cancel', 'handover-reports' ),
+			'moveUp'        => __( 'Move up', 'handover-reports' ),
+			'moveDown'      => __( 'Move down', 'handover-reports' ),
+			'remove'        => __( 'Remove', 'handover-reports' ),
+			'edit'          => __( 'Edit', 'handover-reports' ),
+			'done'          => __( 'Done', 'handover-reports' ),
+			'drag'          => __( 'Drag to reorder', 'handover-reports' ),
+			'label'         => __( 'Label', 'handover-reports' ),
+			'labelHelp'     => __( 'Shown above the block in the report and on the report screen.', 'handover-reports' ),
+			'help'          => __( 'Help for whoever fills it in (not printed)', 'handover-reports' ),
+			'placeholder'   => __( 'Placeholder', 'handover-reports' ),
+			'defaultText'   => __( 'Starting text (each new report begins with it)', 'handover-reports' ),
+			'content'       => __( 'Text (the same in every report; basic HTML allowed)', 'handover-reports' ),
+			'rows'          => __( 'Rows', 'handover-reports' ),
+			'items'         => __( 'Items', 'handover-reports' ),
+			'columns'       => __( 'Columns', 'handover-reports' ),
+			'measures'      => __( 'Measures', 'handover-reports' ),
+			'parties'       => __( 'Who signs', 'handover-reports' ),
+			'links'         => __( 'Links every new report starts with', 'handover-reports' ),
+			'addRow'        => __( 'Add row', 'handover-reports' ),
+			'addItem'       => __( 'Add item', 'handover-reports' ),
+			'addColumn'     => __( 'Add column', 'handover-reports' ),
+			'addMeasure'    => __( 'Add measure', 'handover-reports' ),
+			'addParty'      => __( 'Add person', 'handover-reports' ),
+			'addLink'       => __( 'Add link', 'handover-reports' ),
+			'notes'         => __( 'Allow a note on each item', 'handover-reports' ),
+			'unit'          => __( 'Unit', 'handover-reports' ),
+			'better'        => __( 'Better when', 'handover-reports' ),
+			'higher'        => __( 'Higher', 'handover-reports' ),
+			'lower'         => __( 'Lower', 'handover-reports' ),
+			'neither'       => __( 'Neither', 'handover-reports' ),
+			'beforeLabel'   => __( 'First column title (default: Before)', 'handover-reports' ),
+			'afterLabel'    => __( 'Second column title (default: After)', 'handover-reports' ),
+			'perRow'        => __( 'Images per row', 'handover-reports' ),
+			'tone'          => __( 'Colour', 'handover-reports' ),
+			'tones'         => array(
 				'info'    => __( 'Accent', 'handover-reports' ),
 				'success' => __( 'Green', 'handover-reports' ),
 				'warning' => __( 'Amber', 'handover-reports' ),
 				'danger'  => __( 'Red', 'handover-reports' ),
 			),
-			'title'          => __( 'Title', 'handover-reports' ),
-			'url'            => __( 'URL', 'handover-reports' ),
-			'empty'          => __( 'No blocks yet.', 'handover-reports' ),
-			'noSections'     => __( 'No sections yet. Add one to start.', 'handover-reports' ),
-			'confirmRemove'  => __( 'Remove this section and its blocks?', 'handover-reports' ),
-			'moved'          => __( 'Moved.', 'handover-reports' ),
-			'removed'        => __( 'Removed.', 'handover-reports' ),
-			'added'          => __( 'Added.', 'handover-reports' ),
-			'unsaved'        => __( 'You have unsaved changes.', 'handover-reports' ),
-			'limit'          => __( 'Limit reached.', 'handover-reports' ),
-			'untitled'       => __( 'Untitled', 'handover-reports' ),
+			'title'         => __( 'Title', 'handover-reports' ),
+			'url'           => __( 'URL', 'handover-reports' ),
+			'empty'         => __( 'No blocks yet.', 'handover-reports' ),
+			'noSections'    => __( 'No sections yet. Add one to start.', 'handover-reports' ),
+			'confirmRemove' => __( 'Remove this section and its blocks?', 'handover-reports' ),
+			'moved'         => __( 'Moved.', 'handover-reports' ),
+			'removed'       => __( 'Removed.', 'handover-reports' ),
+			'added'         => __( 'Added.', 'handover-reports' ),
+			'unsaved'       => __( 'You have unsaved changes.', 'handover-reports' ),
+			'limit'         => __( 'Limit reached.', 'handover-reports' ),
+			'untitled'      => __( 'Untitled', 'handover-reports' ),
 			/* translators: 1: number of sections, 2: number of blocks */
-			'counts'         => __( 'Sections: %1$d · Blocks: %2$d', 'handover-reports' ),
+			'counts'        => __( 'Sections: %1$d · Blocks: %2$d', 'handover-reports' ),
 		);
 	}
 
@@ -239,12 +239,36 @@ final class Handover_Builder {
 						<?php $n = $counts[ $t['id'] ] ?? 0; ?>
 						<tr>
 							<td data-label="<?php esc_attr_e( 'Template', 'handover-reports' ); ?>">
-								<strong><a class="row-title" href="<?php echo esc_url( Handover_Plugin::url( 'handover-templates', array( 'action' => 'edit', 'template' => $t['id'] ) ) ); ?>"><?php echo esc_html( $t['name'] ); ?></a></strong>
+								<strong><a class="row-title" href="
+								<?php
+								echo esc_url(
+									Handover_Plugin::url(
+										'handover-templates',
+										array(
+											'action'   => 'edit',
+											'template' => $t['id'],
+										)
+									)
+								);
+								?>
+																	"><?php echo esc_html( $t['name'] ); ?></a></strong>
 								<?php if ( '' !== $t['description'] ) : ?>
 									<p class="handover-muted"><?php echo esc_html( $t['description'] ); ?></p>
 								<?php endif; ?>
 								<div class="handover-row-links">
-									<a href="<?php echo esc_url( Handover_Plugin::url( 'handover-templates', array( 'action' => 'edit', 'template' => $t['id'] ) ) ); ?>"><?php esc_html_e( 'Edit', 'handover-reports' ); ?><span class="screen-reader-text"> <?php echo esc_html( $t['name'] ); ?></span></a>
+									<a href="
+									<?php
+									echo esc_url(
+										Handover_Plugin::url(
+											'handover-templates',
+											array(
+												'action'   => 'edit',
+												'template' => $t['id'],
+											)
+										)
+									);
+									?>
+												"><?php esc_html_e( 'Edit', 'handover-reports' ); ?><span class="screen-reader-text"> <?php echo esc_html( $t['name'] ); ?></span></a>
 									<?php
 									self::action_button( $t['id'], 'duplicate', __( 'Duplicate', 'handover-reports' ), $t['name'] );
 									self::action_button( $t['id'], $t['active'] ? 'off' : 'on', $t['active'] ? __( 'Turn off', 'handover-reports' ) : __( 'Turn on', 'handover-reports' ), $t['name'] );
@@ -269,14 +293,14 @@ final class Handover_Builder {
 	}
 
 	/** A small POST form with one button for a template action. */
-	private static function action_button( $id, $do, $label, $name, $confirm = '' ) {
+	private static function action_button( $id, $what, $label, $name, $confirm = '' ) {
 		?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="handover-inline-form">
 			<input type="hidden" name="action" value="handover_template_action">
 			<input type="hidden" name="template" value="<?php echo esc_attr( (string) $id ); ?>">
-			<input type="hidden" name="do" value="<?php echo esc_attr( $do ); ?>">
+			<input type="hidden" name="do" value="<?php echo esc_attr( $what ); ?>">
 			<?php wp_nonce_field( 'handover_template_' . $id ); ?>
-			<button type="submit" class="button-link<?php echo 'delete' === $do ? ' handover-danger' : ''; ?>"<?php echo $confirm ? ' data-confirm="' . esc_attr( $confirm ) . '"' : ''; ?>><?php echo esc_html( $label ); ?><span class="screen-reader-text"> <?php echo esc_html( $name ); ?></span></button>
+			<button type="submit" class="button-link<?php echo 'delete' === $what ? ' handover-danger' : ''; ?>"<?php echo $confirm ? ' data-confirm="' . esc_attr( $confirm ) . '"' : ''; ?>><?php echo esc_html( $label ); ?><span class="screen-reader-text"> <?php echo esc_html( $name ); ?></span></button>
 		</form>
 		<?php
 	}
@@ -351,7 +375,16 @@ final class Handover_Builder {
 		if ( is_wp_error( $id ) ) {
 			wp_die( esc_html( $id->get_error_message() ) );
 		}
-		wp_safe_redirect( Handover_Plugin::url( 'handover-templates', array( 'action' => 'edit', 'template' => $id, 'done' => 'created' ) ) );
+		wp_safe_redirect(
+			Handover_Plugin::url(
+				'handover-templates',
+				array(
+					'action'   => 'edit',
+					'template' => $id,
+					'done'     => 'created',
+				)
+			)
+		);
 		exit;
 	}
 
@@ -363,14 +396,23 @@ final class Handover_Builder {
 		if ( ! Handover_Templates::get( $id ) ) {
 			wp_die( esc_html__( 'That template no longer exists.', 'handover-reports' ), 404 );
 		}
-		$def = self::posted_definition();
+		$def                = self::posted_definition();
 		$def['description'] = wp_unslash( $_POST['description'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned in Handover_Templates::sanitize()
 		$def['cover']       = wp_unslash( $_POST['cover'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned in Handover_Templates::sanitize()
 		$result             = Handover_Templates::save( $id, sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ), $def, ! empty( $_POST['active'] ) );
 		if ( is_wp_error( $result ) ) {
 			wp_die( esc_html( $result->get_error_message() ) );
 		}
-		wp_safe_redirect( Handover_Plugin::url( 'handover-templates', array( 'action' => 'edit', 'template' => $id, 'done' => 'saved' ) ) );
+		wp_safe_redirect(
+			Handover_Plugin::url(
+				'handover-templates',
+				array(
+					'action'   => 'edit',
+					'template' => $id,
+					'done'     => 'saved',
+				)
+			)
+		);
 		exit;
 	}
 
@@ -435,10 +477,10 @@ final class Handover_Builder {
 	public static function handle_preview() {
 		check_admin_referer( 'handover_template_preview' );
 		self::guard();
-		$def           = Handover_Templates::sanitize( self::posted_definition() );
-		$def['name']   = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
-		$def['cover']  = sanitize_text_field( wp_unslash( $_POST['cover'] ?? '' ) );
-		$values        = array();
+		$def          = Handover_Templates::sanitize( self::posted_definition() );
+		$def['name']  = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+		$def['cover'] = sanitize_text_field( wp_unslash( $_POST['cover'] ?? '' ) );
+		$values       = array();
 		foreach ( $def['sections'] as $section ) {
 			foreach ( $section['blocks'] as $block ) {
 				$values[ $block['id'] ] = self::sample( $block );
@@ -494,7 +536,7 @@ final class Handover_Builder {
 			case 'metrics':
 				$out = array();
 				foreach ( $c['metrics'] as $i => $m ) {
-					$b                 = 40 + 13 * $i;
+					$b               = 40 + 13 * $i;
 					$out[ $m['id'] ] = array(
 						'b' => (string) $b,
 						'a' => (string) ( 'down' === $m['better'] ? $b - 9 : $b + 17 ),

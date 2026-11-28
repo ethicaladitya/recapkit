@@ -10,7 +10,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$handover_accent = sanitize_hex_color( $data['brand']['accent'] ) ?: '#2f5bea';
+$handover_accent = sanitize_hex_color( $data['brand']['accent'] );
+$handover_accent = $handover_accent ? $handover_accent : '#2f5bea';
 $handover_on     = Handover_Render::on( $handover_accent );
 $handover_ink    = Handover_Render::shade( $handover_accent, 0.55 );
 $handover_tint   = Handover_Render::tint( $handover_accent, 0.92 );

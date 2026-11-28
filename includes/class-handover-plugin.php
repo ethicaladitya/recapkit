@@ -69,7 +69,16 @@ final class Handover_Plugin {
 
 	/** URL of one of the plugin's pages. */
 	public static function url( $page, array $args = array() ) {
-		return add_query_arg( array_merge( array( 'post_type' => 'handover_report', 'page' => $page ), $args ), admin_url( 'edit.php' ) );
+		return add_query_arg(
+			array_merge(
+				array(
+					'post_type' => 'handover_report',
+					'page'      => $page,
+				),
+				$args
+			),
+			admin_url( 'edit.php' )
+		);
 	}
 
 	/** Version string for an asset: the plugin version plus the file's time, so a changed file is never served from cache. */
@@ -89,7 +98,7 @@ final class Handover_Plugin {
 		if ( ! self::is_screen() ) {
 			return;
 		}
-		wp_enqueue_style( 'handover-admin', HANDOVER_URL . 'assets/css/admin.css', array(), Handover_Plugin::ver( 'assets/css/admin.css' ) );
-		wp_enqueue_script( 'handover-admin', HANDOVER_URL . 'assets/js/admin.js', array(), Handover_Plugin::ver( 'assets/js/admin.js' ), true );
+		wp_enqueue_style( 'handover-admin', HANDOVER_URL . 'assets/css/admin.css', array(), self::ver( 'assets/css/admin.css' ) );
+		wp_enqueue_script( 'handover-admin', HANDOVER_URL . 'assets/js/admin.js', array(), self::ver( 'assets/js/admin.js' ), true );
 	}
 }

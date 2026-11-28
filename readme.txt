@@ -4,7 +4,7 @@ Tags: report, pdf, client report, agency, maintenance report
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,10 @@ PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundle
 
 == Changelog ==
 
+= 1.1.1 =
+* The plugin zip leaves out the bundled libraries' development files (test configuration, a command-line script, readmes).
+* Code follows the WordPress Coding Standards throughout.
+
 = 1.1.0 =
 * New Code block: code, commands or settings kept exactly as typed, in a monospace font.
 * Small percentage changes in Before & after keep one decimal (+0.1% instead of +0%).
@@ -93,6 +97,9 @@ PDFs are made with [Dompdf](https://github.com/dompdf/dompdf) (LGPL-2.1), bundle
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Housekeeping: smaller package, no changes to how reports work.
 
 = 1.1.0 =
 Adds a Code block for templates.

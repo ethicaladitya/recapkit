@@ -46,7 +46,12 @@ function handover_uninstall_site() {
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $handover_site ) {
+	foreach ( get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	) as $handover_site ) {
 		switch_to_blog( $handover_site );
 		handover_uninstall_site();
 		restore_current_blog();

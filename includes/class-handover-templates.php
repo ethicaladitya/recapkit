@@ -118,7 +118,7 @@ final class Handover_Templates {
 			array(
 				'post_type'              => Handover_Post_Types::TEMPLATE,
 				'post_status'            => $active_only ? array( 'publish' ) : array( 'publish', 'draft' ),
-				'posts_per_page'         => 200,
+				'posts_per_page'         => 100,
 				'orderby'                => 'title',
 				'order'                  => 'ASC',
 				'fields'                 => 'ids',

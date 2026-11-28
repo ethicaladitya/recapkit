@@ -108,13 +108,29 @@ final class Handover_Render {
 	 */
 	public static function tint( $hex, $amount ) {
 		$rgb = self::rgb( $hex );
-		return sprintf( '#%02x%02x%02x', ...array_map( static function ( $c ) use ( $amount ) { return (int) round( $c + ( 255 - $c ) * $amount ); }, $rgb ) );
+		return sprintf(
+			'#%02x%02x%02x',
+			...array_map(
+				static function ( $c ) use ( $amount ) {
+					return (int) round( $c + ( 255 - $c ) * $amount );
+				},
+				$rgb
+			)
+		);
 	}
 
 	/** A colour mixed with black: $amount 0 is the colour, 1 is black. */
 	public static function shade( $hex, $amount ) {
 		$rgb = self::rgb( $hex );
-		return sprintf( '#%02x%02x%02x', ...array_map( static function ( $c ) use ( $amount ) { return (int) round( $c * ( 1 - $amount ) ); }, $rgb ) );
+		return sprintf(
+			'#%02x%02x%02x',
+			...array_map(
+				static function ( $c ) use ( $amount ) {
+					return (int) round( $c * ( 1 - $amount ) );
+				},
+				$rgb
+			)
+		);
 	}
 
 	/** Black or white, whichever reads better on the colour. */
@@ -124,13 +140,14 @@ final class Handover_Render {
 			$c /= 255;
 			return $c <= 0.03928 ? $c / 12.92 : ( ( $c + 0.055 ) / 1.055 ) ** 2.4;
 		};
-		$l = 0.2126 * $lum( $r ) + 0.7152 * $lum( $g ) + 0.0722 * $lum( $b );
+		$l             = 0.2126 * $lum( $r ) + 0.7152 * $lum( $g ) + 0.0722 * $lum( $b );
 		return $l > 0.36 ? '#111827' : '#ffffff';
 	}
 
 	/** [ r, g, b ] of a hex colour. */
 	public static function rgb( $hex ) {
-		$hex = ltrim( sanitize_hex_color( $hex ) ?: '#2f5bea', '#' );
+		$hex = sanitize_hex_color( $hex );
+		$hex = ltrim( $hex ? $hex : '#2f5bea', '#' );
 		if ( 3 === strlen( $hex ) ) {
 			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
 		}

@@ -120,6 +120,17 @@ $ok( 'Acme' === Handover_Reports::details( $rid )['client'], 'bad nonce: nothing
 $html = Handover_PDF::render_html( Handover_Render::data( $rid ) );
 $ok( false === stripos( $html, '<script' ) && false === stripos( $html, 'javascript:' ), 'report HTML has no script or javascript:' );
 
+echo "code block\n";
+$code_block = array( 'id' => 'bcode', 'type' => 'code', 'label' => 'Code', 'help' => '', 'config' => Handover_Blocks::sanitize_config( 'code', array( 'placeholder' => '<b>x</b>' ) ) );
+$ok( 'x' === $code_block['config']['placeholder'], 'code placeholder: tags stripped' );
+$v = Handover_Blocks::sanitize_value( $code_block, "<?php\r\n\techo '<script>alert(1)</script>';\0\r\n" );
+$ok( "<?php\n\techo '<script>alert(1)</script>';" === $v, 'code kept as typed: CRLF to LF, tab kept, NUL removed, trailing space trimmed' );
+$out = Handover_Blocks::output( $code_block, $v, array() );
+$ok( false === strpos( $out, '<script' ) && false !== strpos( $out, '&lt;script&gt;' ) && false !== strpos( $out, '    echo' ), 'code printed escaped, tab as spaces' );
+$ok( '' === Handover_Blocks::sanitize_value( $code_block, "  \n\t " ), 'whitespace-only code is empty' );
+$ok( 20000 === mb_strlen( Handover_Blocks::sanitize_value( $code_block, str_repeat( 'a', 30000 ) ) ), 'code limited to 20,000 characters' );
+$ok( '' === Handover_Blocks::sanitize_value( $code_block, array( 'not', 'a', 'string' ) ), 'non-string code ignored' );
+
 echo "change maths\n";
 $c = Handover_Blocks::change( '2.4', '1.2', 'down' );
 $ok( 'good' === $c['tone'] && false !== strpos( $c['text'], '50%' ), 'lower is better: ' . $c['text'] );
