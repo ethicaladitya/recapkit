@@ -1,17 +1,17 @@
 /**
  * Template builder: edits the template's sections and blocks as data, and posts them as JSON on save.
- * Every value is cleaned again on the server (Handover_Templates::sanitize()).
+ * Every value is cleaned again on the server (RecapKit_Templates::sanitize()).
  */
 ( function ( $ ) {
 	'use strict';
 
-	var cfg = window.handoverBuilder;
+	var cfg = window.recapkitBuilder;
 	var t = cfg.i18n;
 	var def = { sections: ( cfg.definition && cfg.definition.sections ) || [] };
 	var open = {}; // block id => editor open
 	var dirty = false;
-	var $root = $( '#handover-sections' );
-	var $form = $( '#handover-builder-form' );
+	var $root = $( '#recapkit-sections' );
+	var $form = $( '#recapkit-builder-form' );
 
 	/* ------------------------------------------------------------ helpers */
 
@@ -62,7 +62,7 @@
 		def.sections.forEach( function ( s ) {
 			blocks += s.blocks.length;
 		} );
-		$( '.handover-stats' ).text( t.counts.replace( '%1$d', def.sections.length ).replace( '%2$d', blocks ) );
+		$( '.recapkit-stats' ).text( t.counts.replace( '%1$d', def.sections.length ).replace( '%2$d', blocks ) );
 	}
 
 	function findSection( id ) {
@@ -443,7 +443,7 @@
 		speak( up ? t.moved : t.removed );
 	} );
 
-	$( '.handover-add-section' ).on( 'click', function () {
+	$( '.recapkit-add-section' ).on( 'click', function () {
 		if ( def.sections.length >= cfg.limits.sections ) {
 			speak( t.limit );
 			return;
@@ -482,7 +482,7 @@
 		changed();
 		render();
 		var $next = $root.find( '.hb-section' ).eq( Math.min( i, def.sections.length - 1 ) );
-		( $next.length ? $next.find( '.hb-section-title' ) : $( '.handover-add-section' ) ).trigger( 'focus' );
+		( $next.length ? $next.find( '.hb-section-title' ) : $( '.recapkit-add-section' ) ).trigger( 'focus' );
 		speak( t.removed );
 	} );
 
@@ -574,19 +574,19 @@
 	}
 
 	$form.on( 'submit', function () {
-		$( '#handover-definition' ).val( serialize() );
+		$( '#recapkit-definition' ).val( serialize() );
 		dirty = false;
 	} );
 
-	$form.on( 'input change', '.handover-template-head input, input[name="active"]', function () {
+	$form.on( 'input change', '.recapkit-template-head input, input[name="active"]', function () {
 		dirty = true;
 	} );
 
-	$( '.handover-preview-template' ).on( 'click', function () {
-		var $p = $( '#handover-preview-form' );
+	$( '.recapkit-preview-template' ).on( 'click', function () {
+		var $p = $( '#recapkit-preview-form' );
 		$p.find( 'input[name="definition"]' ).val( serialize() );
-		$p.find( 'input[name="name"]' ).val( $( '#handover-name' ).val() );
-		$p.find( 'input[name="cover"]' ).val( $( '#handover-cover' ).val() );
+		$p.find( 'input[name="name"]' ).val( $( '#recapkit-name' ).val() );
+		$p.find( 'input[name="cover"]' ).val( $( '#recapkit-cover' ).val() );
 		$p.trigger( 'submit' );
 	} );
 

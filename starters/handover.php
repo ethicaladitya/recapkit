@@ -2,12 +2,12 @@
 /**
  * Starter: project handover.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$handover_items = static function ( array $labels ) {
+$recapkit_items = static function ( array $labels ) {
 	return array_map(
 		static function ( $label ) {
 			return array( 'label' => $label );
@@ -17,42 +17,42 @@ $handover_items = static function ( array $labels ) {
 };
 
 return array(
-	'name'        => __( 'Project handover', 'handover-reports' ),
-	'description' => __( 'Everything a client needs when a new website goes live.', 'handover-reports' ),
-	'cover'       => __( 'Project Handover', 'handover-reports' ),
+	'name'        => __( 'Project handover', 'recapkit' ),
+	'description' => __( 'Everything a client needs when a new website goes live.', 'recapkit' ),
+	'cover'       => __( 'Project Handover', 'recapkit' ),
 	'sections'    => array(
 		array(
-			'title'  => __( 'Project summary', 'handover-reports' ),
+			'title'  => __( 'Project summary', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'facts',
-					'label'  => __( 'Project', 'handover-reports' ),
-					'config' => array( 'rows' => $handover_items( array( __( 'Project', 'handover-reports' ), __( 'Launch date', 'handover-reports' ), __( 'Live address', 'handover-reports' ), __( 'Hosting', 'handover-reports' ) ) ) ),
+					'label'  => __( 'Project', 'recapkit' ),
+					'config' => array( 'rows' => $recapkit_items( array( __( 'Project', 'recapkit' ), __( 'Launch date', 'recapkit' ), __( 'Live address', 'recapkit' ), __( 'Hosting', 'recapkit' ) ) ) ),
 				),
 				array(
 					'type'  => 'text',
-					'label' => __( 'Overview', 'handover-reports' ),
+					'label' => __( 'Overview', 'recapkit' ),
 				),
 			),
 		),
 		array(
-			'title'  => __( 'What was delivered', 'handover-reports' ),
+			'title'  => __( 'What was delivered', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'checklist',
-					'label'  => __( 'Launch checklist', 'handover-reports' ),
+					'label'  => __( 'Launch checklist', 'recapkit' ),
 					'config' => array(
 						'notes' => true,
-						'items' => $handover_items(
+						'items' => $recapkit_items(
 							array(
-								__( 'Design signed off', 'handover-reports' ),
-								__( 'Content added and proofread', 'handover-reports' ),
-								__( 'Contact forms tested', 'handover-reports' ),
-								__( 'Mobile layouts checked', 'handover-reports' ),
-								__( 'Search engine basics set up', 'handover-reports' ),
-								__( 'Analytics installed', 'handover-reports' ),
-								__( 'Backups scheduled', 'handover-reports' ),
-								__( 'Training given', 'handover-reports' ),
+								__( 'Design signed off', 'recapkit' ),
+								__( 'Content added and proofread', 'recapkit' ),
+								__( 'Contact forms tested', 'recapkit' ),
+								__( 'Mobile layouts checked', 'recapkit' ),
+								__( 'Search engine basics set up', 'recapkit' ),
+								__( 'Analytics installed', 'recapkit' ),
+								__( 'Backups scheduled', 'recapkit' ),
+								__( 'Training given', 'recapkit' ),
 							)
 						),
 					),
@@ -60,42 +60,42 @@ return array(
 			),
 		),
 		array(
-			'title'  => __( 'Accounts and access', 'handover-reports' ),
-			'intro'  => __( 'Where each service lives and who owns it. Passwords are shared separately, never in this report.', 'handover-reports' ),
+			'title'  => __( 'Accounts and access', 'recapkit' ),
+			'intro'  => __( 'Where each service lives and who owns it. Passwords are shared separately, never in this report.', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'table',
-					'label'  => __( 'Services', 'handover-reports' ),
-					'help'   => __( 'Never put passwords in a report.', 'handover-reports' ),
-					'config' => array( 'columns' => $handover_items( array( __( 'Service', 'handover-reports' ), __( 'Address', 'handover-reports' ), __( 'Account owner', 'handover-reports' ), __( 'Notes', 'handover-reports' ) ) ) ),
+					'label'  => __( 'Services', 'recapkit' ),
+					'help'   => __( 'Never put passwords in a report.', 'recapkit' ),
+					'config' => array( 'columns' => $recapkit_items( array( __( 'Service', 'recapkit' ), __( 'Address', 'recapkit' ), __( 'Account owner', 'recapkit' ), __( 'Notes', 'recapkit' ) ) ) ),
 				),
 			),
 		),
 		array(
-			'title'  => __( 'Looking after your site', 'handover-reports' ),
+			'title'  => __( 'Looking after your site', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'  => 'text',
-					'label' => __( 'How to', 'handover-reports' ),
+					'label' => __( 'How to', 'recapkit' ),
 				),
 				array(
 					'type'  => 'links',
-					'label' => __( 'Guides and recordings', 'handover-reports' ),
+					'label' => __( 'Guides and recordings', 'recapkit' ),
 				),
 				array(
 					'type'   => 'note',
-					'label'  => __( 'Support', 'handover-reports' ),
-					'config' => array( 'content' => __( 'Need a hand? Reply to the email this report came with and we will get back to you within one working day.', 'handover-reports' ) ),
+					'label'  => __( 'Support', 'recapkit' ),
+					'config' => array( 'content' => __( 'Need a hand? Reply to the email this report came with and we will get back to you within one working day.', 'recapkit' ) ),
 				),
 			),
 		),
 		array(
-			'title'  => __( 'Sign-off', 'handover-reports' ),
+			'title'  => __( 'Sign-off', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'signoff',
-					'label'  => __( 'Sign-off', 'handover-reports' ),
-					'config' => array( 'parties' => $handover_items( array( __( 'Delivered by', 'handover-reports' ), __( 'Accepted by', 'handover-reports' ) ) ) ),
+					'label'  => __( 'Sign-off', 'recapkit' ),
+					'config' => array( 'parties' => $recapkit_items( array( __( 'Delivered by', 'recapkit' ), __( 'Accepted by', 'recapkit' ) ) ) ),
 				),
 			),
 		),

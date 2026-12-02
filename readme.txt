@@ -1,10 +1,10 @@
-=== Handover – Service Reports for Agencies ===
+=== RecapKit – Client & Website Reports for Agencies ===
 Contributors: ethicaladitya
-Tags: report, pdf, client report, agency, maintenance report
+Tags: client report, website report, maintenance report, pdf report, agency
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Build report templates from simple blocks, fill them in for each client and send
 
 == Description ==
 
-Handover turns the work you do for clients into clear, branded reports: monthly care reports, project handovers, audits, or anything else you deliver.
+RecapKit turns the work you do for clients into clear, branded reports: monthly care reports, project handovers, audits, or anything else you deliver.
 
 **Templates you design.** A template is a list of sections, each made of blocks:
 
@@ -40,11 +40,11 @@ Drag sections and blocks into place, preview the template with sample content, a
 
 = Privacy =
 
-Handover makes no requests to outside services and adds nothing to your site's front end. Reports, templates and PDFs stay on your site; reports have no public pages.
+RecapKit makes no requests to outside services and adds nothing to your site's front end. Reports, templates and PDFs stay on your site; reports have no public pages.
 
 = Source code =
 
-The full source, including the build setup for the bundled PDF library (`composer install`), is on GitHub: [github.com/ethicaladitya/wp-handover-reports](https://github.com/ethicaladitya/wp-handover-reports). Bug reports and pull requests are welcome there.
+The full source, including the build setup for the bundled PDF library (`composer install`), is on GitHub: [github.com/ethicaladitya/recapkit](https://github.com/ethicaladitya/recapkit). Bug reports and pull requests are welcome there.
 
 = Credits =
 
@@ -74,7 +74,7 @@ No. A report copies its template when it's created. Later changes to the templat
 
 = The PDF button shows a page instead of a download =
 
-Your server lacks something the PDF library needs (the PHP mbstring, dom or gd extension). Handover then shows the report in the browser so you can use Print › Save as PDF, and says what's missing.
+Your server lacks something the PDF library needs (the PHP mbstring, dom or gd extension). RecapKit then shows the report in the browser so you can use Print › Save as PDF, and says what's missing.
 
 = Can I put passwords in a report? =
 
@@ -94,6 +94,10 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 
 == Changelog ==
 
+= 1.1.3 =
+* New name: RecapKit.
+* The import screen now checks a nonce before showing an uploaded file's templates.
+
 = 1.1.2 =
 * A report you start but never save no longer stays in the list: it's removed automatically after a week, like an unsaved post.
 * Before a report's first save, its side box says why Preview and PDF aren't there yet.
@@ -110,6 +114,9 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+New name, RecapKit, and a security hardening on template import.
 
 = 1.1.2 =
 Unsaved new reports no longer clutter the list.

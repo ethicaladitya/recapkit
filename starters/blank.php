@@ -2,22 +2,22 @@
 /**
  * Starter: blank (one section with a text block).
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'name'        => __( 'Blank', 'handover-reports' ),
-	'description' => __( 'One section with a text block. Build the rest yourself.', 'handover-reports' ),
-	'cover'       => __( 'Report', 'handover-reports' ),
+	'name'        => __( 'Blank', 'recapkit' ),
+	'description' => __( 'One section with a text block. Build the rest yourself.', 'recapkit' ),
+	'cover'       => __( 'Report', 'recapkit' ),
 	'sections'    => array(
 		array(
-			'title'  => __( 'Summary', 'handover-reports' ),
+			'title'  => __( 'Summary', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'  => 'text',
-					'label' => __( 'Summary', 'handover-reports' ),
+					'label' => __( 'Summary', 'recapkit' ),
 				),
 			),
 		),

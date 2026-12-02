@@ -1,6 +1,6 @@
 {
-    "name": "ethicaladitya/handover-reports",
-    "description": "Handover: branded service reports for agencies and freelancers, built from your own templates.",
+    "name": "ethicaladitya/recapkit",
+    "description": "RecapKit: branded service reports for agencies and freelancers, built from your own templates.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {
@@ -15,9 +15,9 @@
     "extra": {
         "strauss": {
             "target_directory": "vendor-prefixed",
-            "namespace_prefix": "Handover\\Vendor\\",
-            "classmap_prefix": "Handover_Vendor_",
-            "constant_prefix": "HANDOVER_VENDOR_",
+            "namespace_prefix": "RecapKit\\Vendor\\",
+            "classmap_prefix": "RecapKit_Vendor_",
+            "constant_prefix": "RECAPKIT_VENDOR_",
             "packages": [ "dompdf/dompdf" ],
             "delete_vendor_packages": true,
             "update_call_sites": false

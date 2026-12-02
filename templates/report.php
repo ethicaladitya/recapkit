@@ -2,32 +2,32 @@
 /**
  * The report: one HTML document for the PDF (Dompdf) and the browser preview.
  *
- * In scope: $data (Handover_Render::data()), $images (attachment id => [ src, w, h ]), $logo ([ src, w, h ] or null),
+ * In scope: $data (RecapKit_Render::data()), $images (attachment id => [ src, w, h ]), $logo ([ src, w, h ] or null),
  * $web (true for the browser preview).
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$handover_accent = sanitize_hex_color( $data['brand']['accent'] );
-$handover_accent = $handover_accent ? $handover_accent : '#2f5bea';
-$handover_on     = Handover_Render::on( $handover_accent );
-$handover_ink    = Handover_Render::shade( $handover_accent, 0.55 );
-$handover_tint   = Handover_Render::tint( $handover_accent, 0.92 );
-$handover_soft   = Handover_Render::tint( $handover_accent, 0.82 );
-$handover_bold   = 'clean' !== $data['brand']['cover'];
-$handover_font   = static function ( $file ) use ( $web ) {
-	return $web ? HANDOVER_URL . 'assets/fonts/' . $file : 'file://' . HANDOVER_PATH . 'assets/fonts/' . $file;
+$recapkit_accent = sanitize_hex_color( $data['brand']['accent'] );
+$recapkit_accent = $recapkit_accent ? $recapkit_accent : '#2f5bea';
+$recapkit_on     = RecapKit_Render::on( $recapkit_accent );
+$recapkit_ink    = RecapKit_Render::shade( $recapkit_accent, 0.55 );
+$recapkit_tint   = RecapKit_Render::tint( $recapkit_accent, 0.92 );
+$recapkit_soft   = RecapKit_Render::tint( $recapkit_accent, 0.82 );
+$recapkit_bold   = 'clean' !== $data['brand']['cover'];
+$recapkit_font   = static function ( $file ) use ( $web ) {
+	return $web ? RECAPKIT_URL . 'assets/fonts/' . $file : 'file://' . RECAPKIT_PATH . 'assets/fonts/' . $file;
 };
-$handover_d      = $data['details'];
-$handover_rows   = array_filter(
+$recapkit_d      = $data['details'];
+$recapkit_rows   = array_filter(
 	array(
-		__( 'Prepared for', 'handover-reports' ) => $handover_d['client'],
-		__( 'Website', 'handover-reports' )      => $handover_d['host'],
-		__( 'Period', 'handover-reports' )       => $handover_d['period'],
-		__( 'Date', 'handover-reports' )         => $handover_d['date'],
-		__( 'Prepared by', 'handover-reports' )  => $handover_d['prepared'],
+		__( 'Prepared for', 'recapkit' ) => $recapkit_d['client'],
+		__( 'Website', 'recapkit' )      => $recapkit_d['host'],
+		__( 'Period', 'recapkit' )       => $recapkit_d['period'],
+		__( 'Date', 'recapkit' )         => $recapkit_d['date'],
+		__( 'Prepared by', 'recapkit' )  => $recapkit_d['prepared'],
 	),
 	'strlen'
 );
@@ -42,44 +42,44 @@ $handover_rows   = array_filter(
 <?php endif; ?>
 <title><?php echo esc_html( '' !== $data['title'] ? $data['title'] : $data['cover'] ); ?></title>
 <style>
-<?php foreach ( array( array( 'Regular', 'normal', 'normal' ), array( 'Bold', 'bold', 'normal' ), array( 'Italic', 'normal', 'italic' ), array( 'BoldItalic', 'bold', 'italic' ) ) as $handover_f ) : ?>
-@font-face { font-family: 'Roboto'; src: url('<?php echo esc_attr( $handover_font( 'Roboto-' . $handover_f[0] . '.ttf' ) ); ?>') format('truetype'); font-weight: <?php echo esc_attr( $handover_f[1] ); ?>; font-style: <?php echo esc_attr( $handover_f[2] ); ?>; }
+<?php foreach ( array( array( 'Regular', 'normal', 'normal' ), array( 'Bold', 'bold', 'normal' ), array( 'Italic', 'normal', 'italic' ), array( 'BoldItalic', 'bold', 'italic' ) ) as $recapkit_f ) : ?>
+@font-face { font-family: 'Roboto'; src: url('<?php echo esc_attr( $recapkit_font( 'Roboto-' . $recapkit_f[0] . '.ttf' ) ); ?>') format('truetype'); font-weight: <?php echo esc_attr( $recapkit_f[1] ); ?>; font-style: <?php echo esc_attr( $recapkit_f[2] ); ?>; }
 <?php endforeach; ?>
 @page { margin: 22mm 18mm 20mm 18mm; }
 @page :first { margin: 0; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Roboto', 'DejaVu Sans', sans-serif; font-size: 9.4pt; line-height: 1.55; color: #1f2937; }
 p { margin: 0 0 6pt; }
-a { color: <?php echo esc_attr( $handover_ink ); ?>; text-decoration: none; }
+a { color: <?php echo esc_attr( $recapkit_ink ); ?>; text-decoration: none; }
 table { border-collapse: collapse; width: 100%; }
 td, th { word-wrap: break-word; }
 ul, ol { margin: 0 0 6pt; padding-left: 14pt; }
 li { margin-bottom: 2.5pt; }
 
 /* Cover */
-.cover { position: relative; height: 296.6mm; overflow: hidden; page-break-after: always; <?php echo $handover_bold ? 'background: ' . esc_attr( $handover_accent ) . '; color: ' . esc_attr( $handover_on ) . ';' : 'background: #ffffff; color: #111827;'; ?> }
-.cover .stripe { position: absolute; left: 0; top: 0; width: 7mm; height: 296.6mm; background: <?php echo esc_attr( $handover_accent ); ?>; }
-.cover .orb { position: absolute; border-radius: 50%; background: <?php echo esc_attr( $handover_bold ? Handover_Render::tint( $handover_accent, 0.12 ) : $handover_tint ); ?>; }
+.cover { position: relative; height: 296.6mm; overflow: hidden; page-break-after: always; <?php echo $recapkit_bold ? 'background: ' . esc_attr( $recapkit_accent ) . '; color: ' . esc_attr( $recapkit_on ) . ';' : 'background: #ffffff; color: #111827;'; ?> }
+.cover .stripe { position: absolute; left: 0; top: 0; width: 7mm; height: 296.6mm; background: <?php echo esc_attr( $recapkit_accent ); ?>; }
+.cover .orb { position: absolute; border-radius: 50%; background: <?php echo esc_attr( $recapkit_bold ? RecapKit_Render::tint( $recapkit_accent, 0.12 ) : $recapkit_tint ); ?>; }
 .cover .orb-1 { right: -45mm; top: -45mm; width: 150mm; height: 150mm; }
-.cover .orb-2 { right: 38mm; top: 70mm; width: 34mm; height: 34mm; background: <?php echo esc_attr( $handover_bold ? Handover_Render::tint( $handover_accent, 0.22 ) : $handover_soft ); ?>; }
+.cover .orb-2 { right: 38mm; top: 70mm; width: 34mm; height: 34mm; background: <?php echo esc_attr( $recapkit_bold ? RecapKit_Render::tint( $recapkit_accent, 0.22 ) : $recapkit_soft ); ?>; }
 .cover .brand { position: absolute; left: 22mm; top: 20mm; }
-.cover .brand .logo { display: inline-block; <?php echo $handover_bold ? 'background: #ffffff; padding: 7pt 10pt; border-radius: 6pt;' : ''; ?> }
+.cover .brand .logo { display: inline-block; <?php echo $recapkit_bold ? 'background: #ffffff; padding: 7pt 10pt; border-radius: 6pt;' : ''; ?> }
 .cover .brand .name { font-size: 12pt; font-weight: bold; letter-spacing: 0.2pt; }
 .cover .main { position: absolute; left: 22mm; top: 92mm; width: 160mm; }
-.cover .label { font-size: 8pt; font-weight: bold; letter-spacing: 1.6pt; text-transform: uppercase; <?php echo $handover_bold ? 'opacity: 0.8;' : 'color: ' . esc_attr( $handover_accent ) . ';'; ?> }
+.cover .label { font-size: 8pt; font-weight: bold; letter-spacing: 1.6pt; text-transform: uppercase; <?php echo $recapkit_bold ? 'opacity: 0.8;' : 'color: ' . esc_attr( $recapkit_accent ) . ';'; ?> }
 .cover h1 { font-size: 34pt; line-height: 1.08; margin: 8pt 0 10pt; font-weight: bold; }
-.cover .who { font-size: 13pt; <?php echo $handover_bold ? 'opacity: 0.9;' : 'color: #4b5563;'; ?> }
-.cover .card { position: absolute; left: 22mm; top: 214mm; width: 166mm; background: #ffffff; color: #111827; border-radius: 10pt; padding: 14pt 16pt; <?php echo $handover_bold ? '' : 'border: 0.7pt solid #e5e7eb;'; ?> }
+.cover .who { font-size: 13pt; <?php echo $recapkit_bold ? 'opacity: 0.9;' : 'color: #4b5563;'; ?> }
+.cover .card { position: absolute; left: 22mm; top: 214mm; width: 166mm; background: #ffffff; color: #111827; border-radius: 10pt; padding: 14pt 16pt; <?php echo $recapkit_bold ? '' : 'border: 0.7pt solid #e5e7eb;'; ?> }
 .cover .card td { vertical-align: top; padding: 0 12pt 0 0; }
 .cover .card .k { font-size: 6.6pt; letter-spacing: 1pt; text-transform: uppercase; color: #6b7280; margin-bottom: 2pt; }
 .cover .card .v { font-size: 9pt; font-weight: bold; color: #111827; }
-.cover .foot { position: absolute; left: 22mm; top: 280mm; font-size: 7pt; <?php echo $handover_bold ? 'opacity: 0.75;' : 'color: #6b7280;'; ?> }
+.cover .foot { position: absolute; left: 22mm; top: 280mm; font-size: 7pt; <?php echo $recapkit_bold ? 'opacity: 0.75;' : 'color: #6b7280;'; ?> }
 
 /* Sections */
 .section { margin: 0 0 16pt; }
 .section-head { page-break-after: avoid; margin: 0 0 10pt; border-bottom: 0.8pt solid #e5e7eb; }
 .section-head td { vertical-align: bottom; padding: 0 0 6pt; }
-.section-head .n { width: 26pt; font-size: 15pt; font-weight: bold; color: <?php echo esc_attr( $handover_accent ); ?>; }
+.section-head .n { width: 26pt; font-size: 15pt; font-weight: bold; color: <?php echo esc_attr( $recapkit_accent ); ?>; }
 .section-head h2 { font-size: 15pt; line-height: 1.2; color: #111827; margin: 0; }
 .intro { color: #4b5563; margin: 0 0 10pt; }
 .block { margin: 0 0 12pt; }
@@ -98,7 +98,7 @@ tr, .ho-callout, .ho-images td, .ho-signoff td { page-break-inside: avoid; }
 .ho-pill-done { background: #dcfce7; color: #166534; }
 .ho-pill-todo { background: #fef3c7; color: #92400e; }
 .ho-pill-na { background: #f3f4f6; color: #4b5563; }
-.ho-table th { text-align: left; font-size: 7.6pt; letter-spacing: 0.3pt; text-transform: uppercase; color: <?php echo esc_attr( $handover_ink ); ?>; background: <?php echo esc_attr( $handover_tint ); ?>; padding: 5pt 7pt; }
+.ho-table th { text-align: left; font-size: 7.6pt; letter-spacing: 0.3pt; text-transform: uppercase; color: <?php echo esc_attr( $recapkit_ink ); ?>; background: <?php echo esc_attr( $recapkit_tint ); ?>; padding: 5pt 7pt; }
 .ho-table td { padding: 5pt 7pt; border-bottom: 0.6pt solid #eef0f3; vertical-align: top; }
 .ho-metrics th { text-align: left; font-size: 7.6pt; letter-spacing: 0.3pt; text-transform: uppercase; color: #6b7280; padding: 0 7pt 5pt 0; border-bottom: 0.8pt solid #e5e7eb; }
 .ho-metrics td { padding: 6pt 7pt 6pt 0; border-bottom: 0.6pt solid #f0f1f3; }
@@ -118,7 +118,7 @@ th.ho-num { text-align: right; }
 .ho-links a { font-weight: bold; }
 .ho-link-url { display: block; font-size: 7.8pt; color: #6b7280; }
 .ho-callout { padding: 10pt 12pt; font-size: 10pt; line-height: 1.5; border-left: 3pt solid; }
-.ho-callout-info { background: <?php echo esc_attr( $handover_tint ); ?>; border-color: <?php echo esc_attr( $handover_accent ); ?>; color: <?php echo esc_attr( $handover_ink ); ?>; }
+.ho-callout-info { background: <?php echo esc_attr( $recapkit_tint ); ?>; border-color: <?php echo esc_attr( $recapkit_accent ); ?>; color: <?php echo esc_attr( $recapkit_ink ); ?>; }
 .ho-callout-success { background: #f0fdf4; border-color: #22c55e; color: #14532d; }
 .ho-callout-warning { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
 .ho-callout-danger { background: #fef2f2; border-color: #ef4444; color: #7f1d1d; }
@@ -153,17 +153,17 @@ body { padding: 64px 16px 40px; }
 	<div class="bar">
 		<span><?php echo esc_html( '' !== $data['title'] ? $data['title'] : $data['cover'] ); ?></span>
 		<?php if ( $data['post_id'] ) : ?>
-			<a href="<?php echo esc_url( Handover_Reports::action_url( 'handover_pdf', $data['post_id'] ) ); ?>"><?php esc_html_e( 'Download PDF', 'handover-reports' ); ?></a>
+			<a href="<?php echo esc_url( RecapKit_Reports::action_url( 'recapkit_pdf', $data['post_id'] ) ); ?>"><?php esc_html_e( 'Download PDF', 'recapkit' ); ?></a>
 		<?php endif; ?>
 	</div>
 	<?php if ( $data['draft'] ) : ?>
-		<p class="draft-note"><?php esc_html_e( 'Not approved yet: the PDF carries a watermark until it is.', 'handover-reports' ); ?></p>
+		<p class="draft-note"><?php esc_html_e( 'Not approved yet: the PDF carries a watermark until it is.', 'recapkit' ); ?></p>
 	<?php endif; ?>
 	<div class="sheet">
 <?php endif; ?>
 
 <div class="cover">
-	<?php if ( $handover_bold ) : ?>
+	<?php if ( $recapkit_bold ) : ?>
 		<div class="orb orb-1"></div><div class="orb orb-2"></div>
 	<?php else : ?>
 		<div class="stripe"></div><div class="orb orb-1"></div>
@@ -176,17 +176,17 @@ body { padding: 64px 16px 40px; }
 		<?php endif; ?>
 	</div>
 	<div class="main">
-		<div class="label"><?php echo esc_html( '' !== $handover_d['period'] ? $handover_d['period'] : ( '' !== $handover_d['date'] ? $handover_d['date'] : $data['template'] ) ); ?></div>
+		<div class="label"><?php echo esc_html( '' !== $recapkit_d['period'] ? $recapkit_d['period'] : ( '' !== $recapkit_d['date'] ? $recapkit_d['date'] : $data['template'] ) ); ?></div>
 		<h1><?php echo esc_html( $data['cover'] ); ?></h1>
-		<?php if ( '' !== $handover_d['client'] || '' !== $handover_d['host'] ) : ?>
-			<div class="who"><?php echo esc_html( implode( '  ·  ', array_filter( array( $handover_d['client'], $handover_d['host'] ), 'strlen' ) ) ); ?></div>
+		<?php if ( '' !== $recapkit_d['client'] || '' !== $recapkit_d['host'] ) : ?>
+			<div class="who"><?php echo esc_html( implode( '  ·  ', array_filter( array( $recapkit_d['client'], $recapkit_d['host'] ), 'strlen' ) ) ); ?></div>
 		<?php endif; ?>
 	</div>
-	<?php if ( $handover_rows ) : ?>
+	<?php if ( $recapkit_rows ) : ?>
 		<div class="card">
 			<table><tr>
-				<?php foreach ( array_slice( $handover_rows, 0, 4, true ) as $handover_k => $handover_v ) : ?>
-					<td><div class="k"><?php echo esc_html( $handover_k ); ?></div><div class="v"><?php echo esc_html( $handover_v ); ?></div></td>
+				<?php foreach ( array_slice( $recapkit_rows, 0, 4, true ) as $recapkit_k => $recapkit_v ) : ?>
+					<td><div class="k"><?php echo esc_html( $recapkit_k ); ?></div><div class="v"><?php echo esc_html( $recapkit_v ); ?></div></td>
 				<?php endforeach; ?>
 			</tr></table>
 		</div>
@@ -200,21 +200,21 @@ body { padding: 64px 16px 40px; }
 <?php endif; ?>
 
 <?php if ( ! $data['sections'] ) : ?>
-	<p class="intro"><?php esc_html_e( 'This report is empty so far.', 'handover-reports' ); ?></p>
+	<p class="intro"><?php esc_html_e( 'This report is empty so far.', 'recapkit' ); ?></p>
 <?php endif; ?>
 
-<?php foreach ( $data['sections'] as $handover_i => $handover_section ) : ?>
+<?php foreach ( $data['sections'] as $recapkit_i => $recapkit_section ) : ?>
 	<div class="section">
-		<table class="section-head"><tr><td class="n"><?php echo esc_html( str_pad( (string) ( $handover_i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></td><td><h2><?php echo esc_html( $handover_section['title'] ); ?></h2></td></tr></table>
-		<?php if ( '' !== $handover_section['intro'] ) : ?>
-			<p class="intro"><?php echo nl2br( esc_html( $handover_section['intro'] ) ); ?></p>
+		<table class="section-head"><tr><td class="n"><?php echo esc_html( str_pad( (string) ( $recapkit_i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></td><td><h2><?php echo esc_html( $recapkit_section['title'] ); ?></h2></td></tr></table>
+		<?php if ( '' !== $recapkit_section['intro'] ) : ?>
+			<p class="intro"><?php echo nl2br( esc_html( $recapkit_section['intro'] ) ); ?></p>
 		<?php endif; ?>
-		<?php foreach ( $handover_section['blocks'] as $handover_item ) : ?>
+		<?php foreach ( $recapkit_section['blocks'] as $recapkit_item ) : ?>
 			<div class="block">
-				<?php if ( '' !== $handover_item['block']['label'] && 0 !== strcasecmp( $handover_item['block']['label'], $handover_section['title'] ) ) : ?>
-					<h3><?php echo esc_html( $handover_item['block']['label'] ); ?></h3>
+				<?php if ( '' !== $recapkit_item['block']['label'] && 0 !== strcasecmp( $recapkit_item['block']['label'], $recapkit_section['title'] ) ) : ?>
+					<h3><?php echo esc_html( $recapkit_item['block']['label'] ); ?></h3>
 				<?php endif; ?>
-				<?php echo Handover_Blocks::output( $handover_item['block'], $handover_item['value'], $images ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped in Handover_Blocks::output() ?>
+				<?php echo RecapKit_Blocks::output( $recapkit_item['block'], $recapkit_item['value'], $images ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped in RecapKit_Blocks::output() ?>
 			</div>
 		<?php endforeach; ?>
 	</div>

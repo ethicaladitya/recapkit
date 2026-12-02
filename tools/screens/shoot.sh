@@ -9,8 +9,8 @@ mkdir -p "$OUT"
 # start the colour picker, neutral names, the builder with one block open.
 FIX='<style>input[type=checkbox]:checked,input[type=radio]:checked{-webkit-appearance:auto!important;appearance:auto!important;accent-color:#2271b1;width:16px;height:16px}input[type=checkbox]:checked::before,input[type=radio]:checked::before{content:none!important}</style><script>window.addEventListener("load",function(){setTimeout(function(){
 document.querySelectorAll("input[checked]").forEach(function(i){i.checked=true;});
-if(window.jQuery&&jQuery.fn.wpColorPicker){jQuery(".handover-color").wpColorPicker();}
-var a=document.querySelector(".handover-approvers label");if(a){a.lastChild.textContent=" Sam Lee";var b=a.cloneNode(true);b.lastChild.textContent=" Alex Kim";a.parentNode.insertBefore(b,a.nextSibling);a.parentNode.insertBefore(document.createTextNode(" "),b);}
+if(window.jQuery&&jQuery.fn.wpColorPicker){jQuery(".recapkit-color").wpColorPicker();}
+var a=document.querySelector(".recapkit-approvers label");if(a){a.lastChild.textContent=" Sam Lee";var b=a.cloneNode(true);b.lastChild.textContent=" Alex Kim";a.parentNode.insertBefore(b,a.nextSibling);a.parentNode.insertBefore(document.createTextNode(" "),b);}
 var t=document.querySelectorAll(".hb-block .hb-toggle");if(t[3]){t[3].click();}
 var c=document.querySelector("[name=active]");if(c){c.checked=true;}
 window.scrollTo(0,0);},400);});</script>'

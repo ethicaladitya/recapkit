@@ -3,10 +3,10 @@
  * Block types: the pieces a template is built from.
  *
  * Every block has an id, a type, a label, optional help, and a config set in the template builder. A report stores
- * one value per block (meta _handover_values, keyed by block id). For each type this class cleans the config and the
+ * one value per block (meta _recapkit_values, keyed by block id). For each type this class cleans the config and the
  * value, draws the input on the report screen and the output in the report.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Block types.
  */
-final class Handover_Blocks {
+final class RecapKit_Blocks {
 
 	/** Size limits, so a stored template or report can't grow without bound. */
 	const LIMITS = array(
@@ -34,17 +34,17 @@ final class Handover_Blocks {
 	 */
 	public static function types() {
 		return array(
-			'text'      => array( __( 'Text', 'handover-reports' ), __( 'Written per report, with basic formatting.', 'handover-reports' ), 'editor-paragraph' ),
-			'note'      => array( __( 'Fixed text', 'handover-reports' ), __( 'The same text in every report, set here.', 'handover-reports' ), 'text-page' ),
-			'facts'     => array( __( 'Details', 'handover-reports' ), __( 'Label and value pairs, such as plan, period or contact.', 'handover-reports' ), 'list-view' ),
-			'checklist' => array( __( 'Checklist', 'handover-reports' ), __( 'Tasks marked done, not done or not applicable. Unanswered items are left out.', 'handover-reports' ), 'yes-alt' ),
-			'table'     => array( __( 'Table', 'handover-reports' ), __( 'Rows filled in per report under the columns you set.', 'handover-reports' ), 'editor-table' ),
-			'metrics'   => array( __( 'Before & after', 'handover-reports' ), __( 'Numbers compared, with the change worked out.', 'handover-reports' ), 'chart-bar' ),
-			'images'    => array( __( 'Images', 'handover-reports' ), __( 'Screenshots or photos from the media library, with captions.', 'handover-reports' ), 'format-gallery' ),
-			'links'     => array( __( 'Links', 'handover-reports' ), __( 'Useful links: docs, dashboards, recordings.', 'handover-reports' ), 'admin-links' ),
-			'callout'   => array( __( 'Highlight', 'handover-reports' ), __( 'A short, coloured box for the key point.', 'handover-reports' ), 'megaphone' ),
-			'code'      => array( __( 'Code', 'handover-reports' ), __( 'Code, commands or settings, kept exactly as typed in a monospace font.', 'handover-reports' ), 'editor-code' ),
-			'signoff'   => array( __( 'Sign-off', 'handover-reports' ), __( 'Names and dates of the people signing off.', 'handover-reports' ), 'edit' ),
+			'text'      => array( __( 'Text', 'recapkit' ), __( 'Written per report, with basic formatting.', 'recapkit' ), 'editor-paragraph' ),
+			'note'      => array( __( 'Fixed text', 'recapkit' ), __( 'The same text in every report, set here.', 'recapkit' ), 'text-page' ),
+			'facts'     => array( __( 'Details', 'recapkit' ), __( 'Label and value pairs, such as plan, period or contact.', 'recapkit' ), 'list-view' ),
+			'checklist' => array( __( 'Checklist', 'recapkit' ), __( 'Tasks marked done, not done or not applicable. Unanswered items are left out.', 'recapkit' ), 'yes-alt' ),
+			'table'     => array( __( 'Table', 'recapkit' ), __( 'Rows filled in per report under the columns you set.', 'recapkit' ), 'editor-table' ),
+			'metrics'   => array( __( 'Before & after', 'recapkit' ), __( 'Numbers compared, with the change worked out.', 'recapkit' ), 'chart-bar' ),
+			'images'    => array( __( 'Images', 'recapkit' ), __( 'Screenshots or photos from the media library, with captions.', 'recapkit' ), 'format-gallery' ),
+			'links'     => array( __( 'Links', 'recapkit' ), __( 'Useful links: docs, dashboards, recordings.', 'recapkit' ), 'admin-links' ),
+			'callout'   => array( __( 'Highlight', 'recapkit' ), __( 'A short, coloured box for the key point.', 'recapkit' ), 'megaphone' ),
+			'code'      => array( __( 'Code', 'recapkit' ), __( 'Code, commands or settings, kept exactly as typed in a monospace font.', 'recapkit' ), 'editor-code' ),
+			'signoff'   => array( __( 'Sign-off', 'recapkit' ), __( 'Names and dates of the people signing off.', 'recapkit' ), 'edit' ),
 		);
 	}
 
@@ -363,7 +363,7 @@ final class Handover_Blocks {
 	 */
 	public static function input( array $block, $value, $name ) {
 		$config = $block['config'];
-		$uid    = 'handover-' . $block['id'];
+		$uid    = 'recapkit-' . $block['id'];
 		switch ( $block['type'] ) {
 			case 'text':
 				wp_editor(
@@ -381,12 +381,12 @@ final class Handover_Blocks {
 				break;
 
 			case 'note':
-				echo '<div class="handover-fixed">' . wp_kses_post( wpautop( $config['content'] ) ) . '</div>';
-				echo '<p class="description">' . esc_html__( 'Fixed text from the template: the same in every report.', 'handover-reports' ) . '</p>';
+				echo '<div class="recapkit-fixed">' . wp_kses_post( wpautop( $config['content'] ) ) . '</div>';
+				echo '<p class="description">' . esc_html__( 'Fixed text from the template: the same in every report.', 'recapkit' ) . '</p>';
 				break;
 
 			case 'facts':
-				echo '<table class="handover-facts-input"><tbody>';
+				echo '<table class="recapkit-facts-input"><tbody>';
 				foreach ( $config['rows'] as $row ) {
 					printf(
 						'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="text" class="regular-text" id="%1$s" name="%3$s" value="%4$s" placeholder="%5$s" maxlength="500"></td></tr>',
@@ -402,9 +402,9 @@ final class Handover_Blocks {
 
 			case 'checklist':
 				$states = self::states();
-				echo '<table class="widefat striped handover-checklist-input"><thead><tr><th>' . esc_html__( 'Item', 'handover-reports' ) . '</th><th>' . esc_html__( 'Status', 'handover-reports' ) . '</th>';
+				echo '<table class="widefat striped recapkit-checklist-input"><thead><tr><th>' . esc_html__( 'Item', 'recapkit' ) . '</th><th>' . esc_html__( 'Status', 'recapkit' ) . '</th>';
 				if ( $config['notes'] ) {
-					echo '<th>' . esc_html__( 'Note', 'handover-reports' ) . '</th>';
+					echo '<th>' . esc_html__( 'Note', 'recapkit' ) . '</th>';
 				}
 				echo '</tr></thead><tbody>';
 				foreach ( $config['items'] as $item ) {
@@ -414,14 +414,14 @@ final class Handover_Blocks {
 					);
 					echo '<tr><td><label for="' . esc_attr( $uid . '-' . $item['id'] ) . '">' . esc_html( $item['label'] ) . '</label></td><td>';
 					echo '<select id="' . esc_attr( $uid . '-' . $item['id'] ) . '" name="' . esc_attr( $name . '[' . $item['id'] . '][s]' ) . '">';
-					echo '<option value="">' . esc_html__( '— Leave out —', 'handover-reports' ) . '</option>';
+					echo '<option value="">' . esc_html__( '— Leave out —', 'recapkit' ) . '</option>';
 					foreach ( $states as $key => $label ) {
 						echo '<option value="' . esc_attr( $key ) . '"' . selected( $saved['s'], $key, false ) . '>' . esc_html( $label ) . '</option>';
 					}
 					echo '</select></td>';
 					if ( $config['notes'] ) {
 						/* translators: %s: checklist item */
-						echo '<td><input type="text" class="widefat" name="' . esc_attr( $name . '[' . $item['id'] . '][n]' ) . '" value="' . esc_attr( $saved['n'] ) . '" maxlength="500" aria-label="' . esc_attr( sprintf( __( 'Note for %s', 'handover-reports' ), $item['label'] ) ) . '"></td>';
+						echo '<td><input type="text" class="widefat" name="' . esc_attr( $name . '[' . $item['id'] . '][n]' ) . '" value="' . esc_attr( $saved['n'] ) . '" maxlength="500" aria-label="' . esc_attr( sprintf( __( 'Note for %s', 'recapkit' ), $item['label'] ) ) . '"></td>';
 					}
 					echo '</tr>';
 				}
@@ -430,25 +430,25 @@ final class Handover_Blocks {
 
 			case 'table':
 				$rows = $value ? (array) $value : array( array() );
-				echo '<table class="widefat handover-table-input" data-name="' . esc_attr( $name ) . '"><thead><tr>';
+				echo '<table class="widefat recapkit-table-input" data-name="' . esc_attr( $name ) . '"><thead><tr>';
 				foreach ( $config['columns'] as $col ) {
 					echo '<th scope="col">' . esc_html( $col['label'] ) . '</th>';
 				}
-				echo '<th class="handover-row-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'handover-reports' ) . '</span></th></tr></thead><tbody>';
+				echo '<th class="recapkit-row-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'recapkit' ) . '</span></th></tr></thead><tbody>';
 				foreach ( array_values( $rows ) as $i => $row ) {
 					self::table_row( $config['columns'], $name, $i, $row );
 				}
 				echo '</tbody></table>';
-				echo '<template class="handover-row-template">';
+				echo '<template class="recapkit-row-template">';
 				self::table_row( $config['columns'], $name, '__i__', array() );
 				echo '</template>';
-				echo '<p><button type="button" class="button handover-add-row">' . esc_html__( 'Add row', 'handover-reports' ) . '</button></p>';
+				echo '<p><button type="button" class="button recapkit-add-row">' . esc_html__( 'Add row', 'recapkit' ) . '</button></p>';
 				break;
 
 			case 'metrics':
-				$before = $config['before'] ? $config['before'] : __( 'Before', 'handover-reports' );
-				$after  = $config['after'] ? $config['after'] : __( 'After', 'handover-reports' );
-				echo '<table class="widefat striped handover-metrics-input"><thead><tr><th>' . esc_html__( 'Measure', 'handover-reports' ) . '</th><th>' . esc_html( $before ) . '</th><th>' . esc_html( $after ) . '</th></tr></thead><tbody>';
+				$before = $config['before'] ? $config['before'] : __( 'Before', 'recapkit' );
+				$after  = $config['after'] ? $config['after'] : __( 'After', 'recapkit' );
+				echo '<table class="widefat striped recapkit-metrics-input"><thead><tr><th>' . esc_html__( 'Measure', 'recapkit' ) . '</th><th>' . esc_html( $before ) . '</th><th>' . esc_html( $after ) . '</th></tr></thead><tbody>';
 				foreach ( $config['metrics'] as $metric ) {
 					$saved = $value[ $metric['id'] ] ?? array(
 						'b' => '',
@@ -457,7 +457,7 @@ final class Handover_Blocks {
 					$label = $metric['label'] . ( $metric['unit'] ? ' (' . $metric['unit'] . ')' : '' );
 					echo '<tr><td>' . esc_html( $label ) . '</td>';
 					/* translators: 1: measure, 2: "Before" or "After" */
-					$aria = __( '%1$s: %2$s', 'handover-reports' );
+					$aria = __( '%1$s: %2$s', 'recapkit' );
 					echo '<td><input type="text" inputmode="decimal" class="small-text" name="' . esc_attr( $name . '[' . $metric['id'] . '][b]' ) . '" value="' . esc_attr( $saved['b'] ) . '" maxlength="40" aria-label="' . esc_attr( sprintf( $aria, $label, $before ) ) . '"></td>';
 					echo '<td><input type="text" inputmode="decimal" class="small-text" name="' . esc_attr( $name . '[' . $metric['id'] . '][a]' ) . '" value="' . esc_attr( $saved['a'] ) . '" maxlength="40" aria-label="' . esc_attr( sprintf( $aria, $label, $after ) ) . '"></td></tr>';
 				}
@@ -465,12 +465,12 @@ final class Handover_Blocks {
 				break;
 
 			case 'images':
-				echo '<ul class="handover-images-input" data-name="' . esc_attr( $name ) . '">';
+				echo '<ul class="recapkit-images-input" data-name="' . esc_attr( $name ) . '">';
 				foreach ( array_values( (array) $value ) as $i => $image ) {
 					self::image_item( $name, $i, $image );
 				}
 				echo '</ul>';
-				echo '<template class="handover-image-template">';
+				echo '<template class="recapkit-image-template">';
 				self::image_item(
 					$name,
 					'__i__',
@@ -480,7 +480,7 @@ final class Handover_Blocks {
 					)
 				);
 				echo '</template>';
-				echo '<p><button type="button" class="button handover-add-images">' . esc_html__( 'Add images', 'handover-reports' ) . '</button></p>';
+				echo '<p><button type="button" class="button recapkit-add-images">' . esc_html__( 'Add images', 'recapkit' ) . '</button></p>';
 				break;
 
 			case 'links':
@@ -490,12 +490,12 @@ final class Handover_Blocks {
 						'u' => '',
 					),
 				);
-				echo '<table class="widefat handover-links-input" data-name="' . esc_attr( $name ) . '"><thead><tr><th scope="col">' . esc_html__( 'Title', 'handover-reports' ) . '</th><th scope="col">' . esc_html__( 'URL', 'handover-reports' ) . '</th><th class="handover-row-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'handover-reports' ) . '</span></th></tr></thead><tbody>';
+				echo '<table class="widefat recapkit-links-input" data-name="' . esc_attr( $name ) . '"><thead><tr><th scope="col">' . esc_html__( 'Title', 'recapkit' ) . '</th><th scope="col">' . esc_html__( 'URL', 'recapkit' ) . '</th><th class="recapkit-row-actions"><span class="screen-reader-text">' . esc_html__( 'Actions', 'recapkit' ) . '</span></th></tr></thead><tbody>';
 				foreach ( array_values( $links ) as $i => $link ) {
 					self::link_row( $name, $i, $link );
 				}
 				echo '</tbody></table>';
-				echo '<template class="handover-row-template">';
+				echo '<template class="recapkit-row-template">';
 				self::link_row(
 					$name,
 					'__i__',
@@ -505,12 +505,12 @@ final class Handover_Blocks {
 					)
 				);
 				echo '</template>';
-				echo '<p><button type="button" class="button handover-add-row">' . esc_html__( 'Add link', 'handover-reports' ) . '</button></p>';
+				echo '<p><button type="button" class="button recapkit-add-row">' . esc_html__( 'Add link', 'recapkit' ) . '</button></p>';
 				break;
 
 			case 'callout':
 				printf(
-					'<textarea class="large-text handover-callout-input handover-tone-%4$s" id="%1$s" name="%2$s" rows="3" maxlength="2000" placeholder="%5$s">%3$s</textarea>',
+					'<textarea class="large-text recapkit-callout-input recapkit-tone-%4$s" id="%1$s" name="%2$s" rows="3" maxlength="2000" placeholder="%5$s">%3$s</textarea>',
 					esc_attr( $uid ),
 					esc_attr( $name ),
 					esc_textarea( (string) $value ),
@@ -521,38 +521,38 @@ final class Handover_Blocks {
 
 			case 'code':
 				printf(
-					'<textarea class="large-text code handover-code-input" id="%1$s" name="%2$s" rows="8" spellcheck="false" autocapitalize="off" placeholder="%4$s" aria-label="%5$s">%3$s</textarea>',
+					'<textarea class="large-text code recapkit-code-input" id="%1$s" name="%2$s" rows="8" spellcheck="false" autocapitalize="off" placeholder="%4$s" aria-label="%5$s">%3$s</textarea>',
 					esc_attr( $uid ),
 					esc_attr( $name ),
 					esc_textarea( (string) $value ),
 					esc_attr( $config['placeholder'] ),
-					esc_attr( '' !== $block['label'] ? $block['label'] : __( 'Code', 'handover-reports' ) )
+					esc_attr( '' !== $block['label'] ? $block['label'] : __( 'Code', 'recapkit' ) )
 				);
 				break;
 
 			case 'signoff':
-				echo '<table class="handover-facts-input"><tbody>';
+				echo '<table class="recapkit-facts-input"><tbody>';
 				foreach ( $config['parties'] as $party ) {
 					$saved = $value[ $party['id'] ] ?? array(
 						'name' => '',
 						'date' => '',
 					);
 					/* translators: %s: who signs, e.g. "Approved by" */
-					$date_label = sprintf( __( 'Date for %s', 'handover-reports' ), $party['label'] );
+					$date_label = sprintf( __( 'Date for %s', 'recapkit' ), $party['label'] );
 					printf(
 						'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="text" class="regular-text" id="%1$s" name="%3$s" value="%4$s" maxlength="200" placeholder="%5$s"> <input type="date" name="%6$s" value="%7$s" aria-label="%8$s"></td></tr>',
 						esc_attr( $uid . '-' . $party['id'] ),
 						esc_html( $party['label'] ),
 						esc_attr( $name . '[' . $party['id'] . '][name]' ),
 						esc_attr( $saved['name'] ),
-						esc_attr__( 'Name', 'handover-reports' ),
+						esc_attr__( 'Name', 'recapkit' ),
 						esc_attr( $name . '[' . $party['id'] . '][date]' ),
 						esc_attr( $saved['date'] ),
 						esc_attr( $date_label )
 					);
 				}
 				echo '</tbody></table>';
-				echo '<p class="description">' . esc_html__( 'Left empty, the report prints blank lines to sign on paper.', 'handover-reports' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'Left empty, the report prints blank lines to sign on paper.', 'recapkit' ) . '</p>';
 				break;
 		}
 	}
@@ -560,9 +560,9 @@ final class Handover_Blocks {
 	/** Checklist states: key => label. */
 	public static function states() {
 		return array(
-			'done' => __( 'Done', 'handover-reports' ),
-			'todo' => __( 'Not done', 'handover-reports' ),
-			'na'   => __( 'Not applicable', 'handover-reports' ),
+			'done' => __( 'Done', 'recapkit' ),
+			'todo' => __( 'Not done', 'recapkit' ),
+			'na'   => __( 'Not applicable', 'recapkit' ),
 		);
 	}
 
@@ -572,24 +572,24 @@ final class Handover_Blocks {
 		foreach ( $columns as $col ) {
 			echo '<td><input type="text" class="widefat" name="' . esc_attr( $name . '[' . $i . '][' . $col['id'] . ']' ) . '" value="' . esc_attr( $row[ $col['id'] ] ?? '' ) . '" maxlength="500" aria-label="' . esc_attr( $col['label'] ) . '"></td>';
 		}
-		echo '<td class="handover-row-actions"><button type="button" class="button-link handover-remove-row" aria-label="' . esc_attr__( 'Remove row', 'handover-reports' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button></td></tr>';
+		echo '<td class="recapkit-row-actions"><button type="button" class="button-link recapkit-remove-row" aria-label="' . esc_attr__( 'Remove row', 'recapkit' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button></td></tr>';
 	}
 
 	/** One editable link row. */
 	private static function link_row( $name, $i, array $link ) {
-		echo '<tr><td><input type="text" class="widefat" name="' . esc_attr( $name . '[' . $i . '][t]' ) . '" value="' . esc_attr( $link['t'] ?? '' ) . '" maxlength="200" aria-label="' . esc_attr__( 'Title', 'handover-reports' ) . '"></td>';
-		echo '<td><input type="url" class="widefat" name="' . esc_attr( $name . '[' . $i . '][u]' ) . '" value="' . esc_attr( $link['u'] ?? '' ) . '" placeholder="https://" aria-label="' . esc_attr__( 'URL', 'handover-reports' ) . '"></td>';
-		echo '<td class="handover-row-actions"><button type="button" class="button-link handover-remove-row" aria-label="' . esc_attr__( 'Remove link', 'handover-reports' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button></td></tr>';
+		echo '<tr><td><input type="text" class="widefat" name="' . esc_attr( $name . '[' . $i . '][t]' ) . '" value="' . esc_attr( $link['t'] ?? '' ) . '" maxlength="200" aria-label="' . esc_attr__( 'Title', 'recapkit' ) . '"></td>';
+		echo '<td><input type="url" class="widefat" name="' . esc_attr( $name . '[' . $i . '][u]' ) . '" value="' . esc_attr( $link['u'] ?? '' ) . '" placeholder="https://" aria-label="' . esc_attr__( 'URL', 'recapkit' ) . '"></td>';
+		echo '<td class="recapkit-row-actions"><button type="button" class="button-link recapkit-remove-row" aria-label="' . esc_attr__( 'Remove link', 'recapkit' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button></td></tr>';
 	}
 
 	/** One image in the images input. */
 	private static function image_item( $name, $i, array $image ) {
 		$thumb = $image['id'] ? wp_get_attachment_image_url( $image['id'], 'medium' ) : '';
-		echo '<li class="handover-image">';
+		echo '<li class="recapkit-image">';
 		echo '<img src="' . esc_url( $thumb ? $thumb : '' ) . '" alt="">';
-		echo '<input type="hidden" class="handover-image-id" name="' . esc_attr( $name . '[' . $i . '][id]' ) . '" value="' . esc_attr( (string) $image['id'] ) . '">';
-		echo '<input type="text" class="widefat" name="' . esc_attr( $name . '[' . $i . '][c]' ) . '" value="' . esc_attr( $image['c'] ) . '" maxlength="300" placeholder="' . esc_attr__( 'Caption', 'handover-reports' ) . '" aria-label="' . esc_attr__( 'Caption', 'handover-reports' ) . '">';
-		echo '<button type="button" class="button-link handover-remove-row" aria-label="' . esc_attr__( 'Remove image', 'handover-reports' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>';
+		echo '<input type="hidden" class="recapkit-image-id" name="' . esc_attr( $name . '[' . $i . '][id]' ) . '" value="' . esc_attr( (string) $image['id'] ) . '">';
+		echo '<input type="text" class="widefat" name="' . esc_attr( $name . '[' . $i . '][c]' ) . '" value="' . esc_attr( $image['c'] ) . '" maxlength="300" placeholder="' . esc_attr__( 'Caption', 'recapkit' ) . '" aria-label="' . esc_attr__( 'Caption', 'recapkit' ) . '">';
+		echo '<button type="button" class="button-link recapkit-remove-row" aria-label="' . esc_attr__( 'Remove image', 'recapkit' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>';
 		echo '</li>';
 	}
 
@@ -600,7 +600,7 @@ final class Handover_Blocks {
 	 *
 	 * @param array $block  Block definition.
 	 * @param mixed $value  Saved value.
-	 * @param array $images Image boxes prepared by Handover_PDF (attachment id => [ src, w, h ]).
+	 * @param array $images Image boxes prepared by RecapKit_PDF (attachment id => [ src, w, h ]).
 	 * @return string
 	 */
 	public static function output( array $block, $value, array $images ) {
@@ -660,9 +660,9 @@ final class Handover_Blocks {
 				break;
 
 			case 'metrics':
-				$before = $config['before'] ? $config['before'] : __( 'Before', 'handover-reports' );
-				$after  = $config['after'] ? $config['after'] : __( 'After', 'handover-reports' );
-				echo '<table class="ho-metrics"><thead><tr><th>' . esc_html__( 'Measure', 'handover-reports' ) . '</th><th class="ho-num">' . esc_html( $before ) . '</th><th class="ho-num">' . esc_html( $after ) . '</th><th class="ho-num">' . esc_html__( 'Change', 'handover-reports' ) . '</th></tr></thead><tbody>';
+				$before = $config['before'] ? $config['before'] : __( 'Before', 'recapkit' );
+				$after  = $config['after'] ? $config['after'] : __( 'After', 'recapkit' );
+				echo '<table class="ho-metrics"><thead><tr><th>' . esc_html__( 'Measure', 'recapkit' ) . '</th><th class="ho-num">' . esc_html( $before ) . '</th><th class="ho-num">' . esc_html( $after ) . '</th><th class="ho-num">' . esc_html__( 'Change', 'recapkit' ) . '</th></tr></thead><tbody>';
 				foreach ( $config['metrics'] as $metric ) {
 					if ( ! isset( $value[ $metric['id'] ] ) ) {
 						continue;
@@ -690,7 +690,7 @@ final class Handover_Blocks {
 					echo '<table class="ho-images ho-images-' . esc_attr( (string) $cols ) . '"><tr>';
 					foreach ( $row as $image ) {
 						$box = $images[ $image['id'] ];
-						$w   = 2 === $cols ? min( $box['w'], (int) floor( Handover_PDF::CONTENT_W / 2 ) - 12 ) : $box['w'];
+						$w   = 2 === $cols ? min( $box['w'], (int) floor( RecapKit_PDF::CONTENT_W / 2 ) - 12 ) : $box['w'];
 						$h   = $box['w'] ? (int) round( $box['h'] * $w / $box['w'] ) : 0;
 						echo '<td><img src="' . esc_attr( $box['src'] ) . '" width="' . esc_attr( (string) $w ) . '"' . ( $h ? ' height="' . esc_attr( (string) $h ) . '"' : '' ) . ' alt="' . esc_attr( $image['c'] ) . '">';
 						if ( '' !== $image['c'] ) {
@@ -763,7 +763,7 @@ final class Handover_Blocks {
 		$diff = $a - $b;
 		if ( abs( $diff ) < 0.0000001 ) {
 			return array(
-				'text' => __( 'No change', 'handover-reports' ),
+				'text' => __( 'No change', 'recapkit' ),
 				'tone' => 'flat',
 			);
 		}

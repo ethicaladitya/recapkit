@@ -5,5 +5,5 @@ set -e
 HOST=${1:-ocl}
 WP=${2:-sites/2ewe/public_html}
 ROOT=${0:A:h:h}
-rsync -az -e 'ssh -q' --delete --delete-excluded --exclude-from="$ROOT/.distignore" "$ROOT/" "$HOST:$WP/wp-content/plugins/handover-reports/"
+rsync -az -e 'ssh -q' --delete --delete-excluded --exclude-from="$ROOT/.distignore" "$ROOT/" "$HOST:$WP/wp-content/plugins/recapkit/"
 echo "deployed to $HOST:$WP"

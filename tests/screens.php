@@ -2,21 +2,21 @@
 /**
  * Renders the admin screens as an administrator and reports PHP notices: wp eval-file tests/screens.php
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
 require_once ABSPATH . 'wp-admin/includes/admin.php';
 require_once ABSPATH . 'wp-admin/includes/template.php';
-require_once HANDOVER_PATH . 'includes/class-handover-builder.php';
-require_once HANDOVER_PATH . 'includes/class-handover-transfer.php';
+require_once RECAPKIT_PATH . 'includes/class-recapkit-builder.php';
+require_once RECAPKIT_PATH . 'includes/class-recapkit-transfer.php';
 
 $admin = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
 wp_set_current_user( (int) $admin[0] );
 $notices = array();
 set_error_handler(
 	static function ( $no, $str, $file, $line ) use ( &$notices ) {
-		if ( false !== strpos( $file, 'handover-reports' ) ) {
+		if ( false !== strpos( $file, 'recapkit' ) ) {
 			$notices[] = "$str in " . basename( $file ) . ":$line";
 		}
 		return true;
@@ -35,32 +35,32 @@ $render = static function ( $label, $fn ) use ( &$notices ) {
 	return $html;
 };
 
-$tid = Handover_Templates::save( 0, 'Screens test', Handover_Templates::starter( 'care' ), true );
+$tid = RecapKit_Templates::save( 0, 'Screens test', RecapKit_Templates::starter( 'care' ), true );
 $_GET = array();
-$render( 'templates list', array( 'Handover_Builder', 'page' ) );
+$render( 'templates list', array( 'RecapKit_Builder', 'page' ) );
 $_GET = array( 'action' => 'new' );
-$render( 'starters', array( 'Handover_Builder', 'page' ) );
+$render( 'starters', array( 'RecapKit_Builder', 'page' ) );
 $_GET = array( 'action' => 'import' );
-$render( 'import', array( 'Handover_Builder', 'page' ) );
+$render( 'import', array( 'RecapKit_Builder', 'page' ) );
 $_GET = array( 'action' => 'edit', 'template' => $tid );
-$html = $render( 'builder', array( 'Handover_Builder', 'page' ) );
-echo strpos( $html, 'handover-builder-form' ) ? "  builder form present\n" : "  BUILDER FORM MISSING\n";
+$html = $render( 'builder', array( 'RecapKit_Builder', 'page' ) );
+echo strpos( $html, 'recapkit-builder-form' ) ? "  builder form present\n" : "  BUILDER FORM MISSING\n";
 $_GET = array();
-$render( 'add report chooser', array( 'Handover_Reports', 'chooser_page' ) );
-$render( 'settings', array( 'Handover_Settings', 'page' ) );
+$render( 'add report chooser', array( 'RecapKit_Reports', 'chooser_page' ) );
+$render( 'settings', array( 'RecapKit_Settings', 'page' ) );
 
 // Report edit-screen boxes.
-$rid = wp_insert_post( array( 'post_type' => 'handover_report', 'post_status' => 'publish', 'post_title' => 'Screens report' ) );
-$t   = Handover_Templates::get( $tid );
-update_post_meta( $rid, Handover_Reports::META_DEF, wp_slash( array( 'name' => $t['name'], 'cover' => $t['cover'], 'sections' => $t['sections'] ) ) );
+$rid = wp_insert_post( array( 'post_type' => 'recapkit_report', 'post_status' => 'publish', 'post_title' => 'Screens report' ) );
+$t   = RecapKit_Templates::get( $tid );
+update_post_meta( $rid, RecapKit_Reports::META_DEF, wp_slash( array( 'name' => $t['name'], 'cover' => $t['cover'], 'sections' => $t['sections'] ) ) );
 $post = get_post( $rid );
-$render( 'report box', static function () use ( $post ) { Handover_Reports::box_report( $post ); } );
-$render( 'details box', static function () use ( $post ) { Handover_Reports::box_details( $post ); } );
+$render( 'report box', static function () use ( $post ) { RecapKit_Reports::box_report( $post ); } );
+$render( 'details box', static function () use ( $post ) { RecapKit_Reports::box_details( $post ); } );
 foreach ( $t['sections'] as $section ) {
-	$render( 'section: ' . substr( $section['title'], 0, 18 ), static function () use ( $post, $section ) { Handover_Reports::box_section( $post, array( 'args' => array( 'section' => $section ) ) ); } );
+	$render( 'section: ' . substr( $section['title'], 0, 18 ), static function () use ( $post, $section ) { RecapKit_Reports::box_section( $post, array( 'args' => array( 'section' => $section ) ) ); } );
 }
-foreach ( array( 'handover_template', 'handover_client', 'handover_website', 'handover_date' ) as $col ) {
-	$render( 'column ' . $col, static function () use ( $col, $rid ) { Handover_Reports::column( $col, $rid ); } );
+foreach ( array( 'recapkit_template', 'recapkit_client', 'recapkit_website', 'recapkit_date' ) as $col ) {
+	$render( 'column ' . $col, static function () use ( $col, $rid ) { RecapKit_Reports::column( $col, $rid ); } );
 }
 wp_delete_post( $rid, true );
 wp_delete_post( $tid, true );
