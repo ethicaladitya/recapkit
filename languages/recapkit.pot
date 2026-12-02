@@ -2,8 +2,8 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Handover – Service Reports for Agencies 1.1.2\n"
-"Report-Msgid-Bugs-To: https://github.com/ethicaladitya/wp-handover-reports/issues\n"
+"Project-Id-Version: RecapKit – Client & Website Reports for Agencies 1.1.3\n"
+"Report-Msgid-Bugs-To: https://github.com/ethicaladitya/recapkit/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,1177 +12,1177 @@ msgstr ""
 "POT-Creation-Date: 2026-11-28T10:25:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: handover-reports\n"
+"X-Domain: recapkit\n"
 
 #. Plugin Name of the plugin
-#: handover-reports.php
-msgid "Handover – Service Reports for Agencies"
+#: recapkit.php
+msgid "RecapKit – Client & Website Reports for Agencies"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: handover-reports.php
-msgid "https://github.com/ethicaladitya/wp-handover-reports"
+#: recapkit.php
+msgid "https://github.com/ethicaladitya/recapkit"
 msgstr ""
 
 #. Description of the plugin
-#: handover-reports.php
+#: recapkit.php
 msgid "Build report templates from simple blocks, fill them in for each client and send a branded PDF."
 msgstr ""
 
 #. Author of the plugin
-#: handover-reports.php
+#: recapkit.php
 msgid "Aditya Shah"
 msgstr ""
 
 #. Author URI of the plugin
-#: handover-reports.php
+#: recapkit.php
 msgid "https://github.com/ethicaladitya"
 msgstr ""
 
-#: includes/class-handover-blocks.php:37
+#: includes/class-recapkit-blocks.php:37
 msgid "Text"
 msgstr ""
 
-#: includes/class-handover-blocks.php:37
+#: includes/class-recapkit-blocks.php:37
 msgid "Written per report, with basic formatting."
 msgstr ""
 
-#: includes/class-handover-blocks.php:38
+#: includes/class-recapkit-blocks.php:38
 msgid "Fixed text"
 msgstr ""
 
-#: includes/class-handover-blocks.php:38
+#: includes/class-recapkit-blocks.php:38
 msgid "The same text in every report, set here."
 msgstr ""
 
-#: includes/class-handover-blocks.php:39
+#: includes/class-recapkit-blocks.php:39
 msgid "Details"
 msgstr ""
 
-#: includes/class-handover-blocks.php:39
+#: includes/class-recapkit-blocks.php:39
 msgid "Label and value pairs, such as plan, period or contact."
 msgstr ""
 
-#: includes/class-handover-blocks.php:40
+#: includes/class-recapkit-blocks.php:40
 msgid "Checklist"
 msgstr ""
 
-#: includes/class-handover-blocks.php:40
+#: includes/class-recapkit-blocks.php:40
 msgid "Tasks marked done, not done or not applicable. Unanswered items are left out."
 msgstr ""
 
-#: includes/class-handover-blocks.php:41
+#: includes/class-recapkit-blocks.php:41
 msgid "Table"
 msgstr ""
 
-#: includes/class-handover-blocks.php:41
+#: includes/class-recapkit-blocks.php:41
 msgid "Rows filled in per report under the columns you set."
 msgstr ""
 
-#: includes/class-handover-blocks.php:42
+#: includes/class-recapkit-blocks.php:42
 msgid "Before & after"
 msgstr ""
 
-#: includes/class-handover-blocks.php:42
+#: includes/class-recapkit-blocks.php:42
 msgid "Numbers compared, with the change worked out."
 msgstr ""
 
-#: includes/class-handover-blocks.php:43
+#: includes/class-recapkit-blocks.php:43
 msgid "Images"
 msgstr ""
 
-#: includes/class-handover-blocks.php:43
+#: includes/class-recapkit-blocks.php:43
 msgid "Screenshots or photos from the media library, with captions."
 msgstr ""
 
-#: includes/class-handover-blocks.php:44
+#: includes/class-recapkit-blocks.php:44
 msgid "Links"
 msgstr ""
 
-#: includes/class-handover-blocks.php:44
+#: includes/class-recapkit-blocks.php:44
 msgid "Useful links: docs, dashboards, recordings."
 msgstr ""
 
-#: includes/class-handover-blocks.php:45
+#: includes/class-recapkit-blocks.php:45
 #: starters/care.php:29
 msgid "Highlight"
 msgstr ""
 
-#: includes/class-handover-blocks.php:45
+#: includes/class-recapkit-blocks.php:45
 msgid "A short, coloured box for the key point."
 msgstr ""
 
-#: includes/class-handover-blocks.php:46
-#: includes/class-handover-blocks.php:529
+#: includes/class-recapkit-blocks.php:46
+#: includes/class-recapkit-blocks.php:529
 msgid "Code"
 msgstr ""
 
-#: includes/class-handover-blocks.php:46
+#: includes/class-recapkit-blocks.php:46
 msgid "Code, commands or settings, kept exactly as typed in a monospace font."
 msgstr ""
 
-#: includes/class-handover-blocks.php:47
+#: includes/class-recapkit-blocks.php:47
 #: starters/handover.php:93
 #: starters/handover.php:97
 msgid "Sign-off"
 msgstr ""
 
-#: includes/class-handover-blocks.php:47
+#: includes/class-recapkit-blocks.php:47
 msgid "Names and dates of the people signing off."
 msgstr ""
 
-#: includes/class-handover-blocks.php:385
+#: includes/class-recapkit-blocks.php:385
 msgid "Fixed text from the template: the same in every report."
 msgstr ""
 
-#: includes/class-handover-blocks.php:405
+#: includes/class-recapkit-blocks.php:405
 msgid "Item"
 msgstr ""
 
-#: includes/class-handover-blocks.php:405
-#: includes/class-handover-builder.php:234
-#: includes/class-handover-builder.php:285
-#: includes/class-handover-review.php:185
+#: includes/class-recapkit-blocks.php:405
+#: includes/class-recapkit-builder.php:234
+#: includes/class-recapkit-builder.php:285
+#: includes/class-recapkit-review.php:185
 msgid "Status"
 msgstr ""
 
-#: includes/class-handover-blocks.php:407
+#: includes/class-recapkit-blocks.php:407
 msgid "Note"
 msgstr ""
 
-#: includes/class-handover-blocks.php:417
+#: includes/class-recapkit-blocks.php:417
 msgid "— Leave out —"
 msgstr ""
 
 #. translators: %s: checklist item
-#: includes/class-handover-blocks.php:424
+#: includes/class-recapkit-blocks.php:424
 #, php-format
 msgid "Note for %s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:437
-#: includes/class-handover-blocks.php:493
+#: includes/class-recapkit-blocks.php:437
+#: includes/class-recapkit-blocks.php:493
 msgid "Actions"
 msgstr ""
 
-#: includes/class-handover-blocks.php:445
-#: includes/class-handover-builder.php:100
+#: includes/class-recapkit-blocks.php:445
+#: includes/class-recapkit-builder.php:100
 msgid "Add row"
 msgstr ""
 
-#: includes/class-handover-blocks.php:449
-#: includes/class-handover-blocks.php:663
+#: includes/class-recapkit-blocks.php:449
+#: includes/class-recapkit-blocks.php:663
 msgid "Before"
 msgstr ""
 
-#: includes/class-handover-blocks.php:450
-#: includes/class-handover-blocks.php:664
+#: includes/class-recapkit-blocks.php:450
+#: includes/class-recapkit-blocks.php:664
 msgid "After"
 msgstr ""
 
-#: includes/class-handover-blocks.php:451
-#: includes/class-handover-blocks.php:665
+#: includes/class-recapkit-blocks.php:451
+#: includes/class-recapkit-blocks.php:665
 msgid "Measure"
 msgstr ""
 
 #. translators: 1: measure, 2: "Before" or "After"
-#: includes/class-handover-blocks.php:460
+#: includes/class-recapkit-blocks.php:460
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:483
-#: includes/class-handover-reports.php:216
+#: includes/class-recapkit-blocks.php:483
+#: includes/class-recapkit.php:216
 msgid "Add images"
 msgstr ""
 
-#: includes/class-handover-blocks.php:493
-#: includes/class-handover-blocks.php:580
-#: includes/class-handover-builder.php:122
+#: includes/class-recapkit-blocks.php:493
+#: includes/class-recapkit-blocks.php:580
+#: includes/class-recapkit-builder.php:122
 msgid "Title"
 msgstr ""
 
-#: includes/class-handover-blocks.php:493
-#: includes/class-handover-blocks.php:581
-#: includes/class-handover-builder.php:123
+#: includes/class-recapkit-blocks.php:493
+#: includes/class-recapkit-blocks.php:581
+#: includes/class-recapkit-builder.php:123
 msgid "URL"
 msgstr ""
 
-#: includes/class-handover-blocks.php:508
-#: includes/class-handover-builder.php:105
+#: includes/class-recapkit-blocks.php:508
+#: includes/class-recapkit-builder.php:105
 msgid "Add link"
 msgstr ""
 
 #. translators: %s: who signs, e.g. "Approved by"
-#: includes/class-handover-blocks.php:541
+#: includes/class-recapkit-blocks.php:541
 #, php-format
 msgid "Date for %s"
 msgstr ""
 
-#: includes/class-handover-blocks.php:548
+#: includes/class-recapkit-blocks.php:548
 #: starters/care.php:72
 msgid "Name"
 msgstr ""
 
-#: includes/class-handover-blocks.php:555
+#: includes/class-recapkit-blocks.php:555
 msgid "Left empty, the report prints blank lines to sign on paper."
 msgstr ""
 
-#: includes/class-handover-blocks.php:563
-#: includes/class-handover-builder.php:86
+#: includes/class-recapkit-blocks.php:563
+#: includes/class-recapkit-builder.php:86
 msgid "Done"
 msgstr ""
 
-#: includes/class-handover-blocks.php:564
+#: includes/class-recapkit-blocks.php:564
 msgid "Not done"
 msgstr ""
 
-#: includes/class-handover-blocks.php:565
+#: includes/class-recapkit-blocks.php:565
 msgid "Not applicable"
 msgstr ""
 
-#: includes/class-handover-blocks.php:575
+#: includes/class-recapkit-blocks.php:575
 msgid "Remove row"
 msgstr ""
 
-#: includes/class-handover-blocks.php:582
+#: includes/class-recapkit-blocks.php:582
 msgid "Remove link"
 msgstr ""
 
-#: includes/class-handover-blocks.php:591
+#: includes/class-recapkit-blocks.php:591
 msgid "Caption"
 msgstr ""
 
-#: includes/class-handover-blocks.php:592
+#: includes/class-recapkit-blocks.php:592
 msgid "Remove image"
 msgstr ""
 
-#: includes/class-handover-blocks.php:665
+#: includes/class-recapkit-blocks.php:665
 msgid "Change"
 msgstr ""
 
-#: includes/class-handover-blocks.php:766
+#: includes/class-recapkit-blocks.php:766
 msgid "No change"
 msgstr ""
 
-#: includes/class-handover-builder.php:29
+#: includes/class-recapkit-builder.php:29
 msgid "You can't manage report templates."
 msgstr ""
 
-#: includes/class-handover-builder.php:75
+#: includes/class-recapkit-builder.php:75
 msgid "Section"
 msgstr ""
 
-#: includes/class-handover-builder.php:76
+#: includes/class-recapkit-builder.php:76
 msgid "Section title"
 msgstr ""
 
-#: includes/class-handover-builder.php:77
+#: includes/class-recapkit-builder.php:77
 msgid "Introduction (optional, printed under the title)"
 msgstr ""
 
-#: includes/class-handover-builder.php:78
-#: includes/class-handover-builder.php:339
+#: includes/class-recapkit-builder.php:78
+#: includes/class-recapkit-builder.php:339
 msgid "Add section"
 msgstr ""
 
-#: includes/class-handover-builder.php:79
+#: includes/class-recapkit-builder.php:79
 msgid "Add block"
 msgstr ""
 
-#: includes/class-handover-builder.php:80
+#: includes/class-recapkit-builder.php:80
 msgid "Choose a block"
 msgstr ""
 
-#: includes/class-handover-builder.php:81
+#: includes/class-recapkit-builder.php:81
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-handover-builder.php:82
+#: includes/class-recapkit-builder.php:82
 msgid "Move up"
 msgstr ""
 
-#: includes/class-handover-builder.php:83
+#: includes/class-recapkit-builder.php:83
 msgid "Move down"
 msgstr ""
 
-#: includes/class-handover-builder.php:84
-#: includes/class-handover-settings.php:163
+#: includes/class-recapkit-builder.php:84
+#: includes/class-recapkit-settings.php:163
 msgid "Remove"
 msgstr ""
 
-#: includes/class-handover-builder.php:85
-#: includes/class-handover-builder.php:271
+#: includes/class-recapkit-builder.php:85
+#: includes/class-recapkit-builder.php:271
 msgid "Edit"
 msgstr ""
 
-#: includes/class-handover-builder.php:87
+#: includes/class-recapkit-builder.php:87
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/class-handover-builder.php:88
+#: includes/class-recapkit-builder.php:88
 msgid "Label"
 msgstr ""
 
-#: includes/class-handover-builder.php:89
+#: includes/class-recapkit-builder.php:89
 msgid "Shown above the block in the report and on the report screen."
 msgstr ""
 
-#: includes/class-handover-builder.php:90
+#: includes/class-recapkit-builder.php:90
 msgid "Help for whoever fills it in (not printed)"
 msgstr ""
 
-#: includes/class-handover-builder.php:91
+#: includes/class-recapkit-builder.php:91
 msgid "Placeholder"
 msgstr ""
 
-#: includes/class-handover-builder.php:92
+#: includes/class-recapkit-builder.php:92
 msgid "Starting text (each new report begins with it)"
 msgstr ""
 
-#: includes/class-handover-builder.php:93
+#: includes/class-recapkit-builder.php:93
 msgid "Text (the same in every report; basic HTML allowed)"
 msgstr ""
 
-#: includes/class-handover-builder.php:94
+#: includes/class-recapkit-builder.php:94
 msgid "Rows"
 msgstr ""
 
-#: includes/class-handover-builder.php:95
+#: includes/class-recapkit-builder.php:95
 msgid "Items"
 msgstr ""
 
-#: includes/class-handover-builder.php:96
+#: includes/class-recapkit-builder.php:96
 msgid "Columns"
 msgstr ""
 
-#: includes/class-handover-builder.php:97
+#: includes/class-recapkit-builder.php:97
 msgid "Measures"
 msgstr ""
 
-#: includes/class-handover-builder.php:98
+#: includes/class-recapkit-builder.php:98
 msgid "Who signs"
 msgstr ""
 
-#: includes/class-handover-builder.php:99
+#: includes/class-recapkit-builder.php:99
 msgid "Links every new report starts with"
 msgstr ""
 
-#: includes/class-handover-builder.php:101
+#: includes/class-recapkit-builder.php:101
 msgid "Add item"
 msgstr ""
 
-#: includes/class-handover-builder.php:102
+#: includes/class-recapkit-builder.php:102
 msgid "Add column"
 msgstr ""
 
-#: includes/class-handover-builder.php:103
+#: includes/class-recapkit-builder.php:103
 msgid "Add measure"
 msgstr ""
 
-#: includes/class-handover-builder.php:104
+#: includes/class-recapkit-builder.php:104
 msgid "Add person"
 msgstr ""
 
-#: includes/class-handover-builder.php:106
+#: includes/class-recapkit-builder.php:106
 msgid "Allow a note on each item"
 msgstr ""
 
-#: includes/class-handover-builder.php:107
+#: includes/class-recapkit-builder.php:107
 msgid "Unit"
 msgstr ""
 
-#: includes/class-handover-builder.php:108
+#: includes/class-recapkit-builder.php:108
 msgid "Better when"
 msgstr ""
 
-#: includes/class-handover-builder.php:109
+#: includes/class-recapkit-builder.php:109
 msgid "Higher"
 msgstr ""
 
-#: includes/class-handover-builder.php:110
+#: includes/class-recapkit-builder.php:110
 msgid "Lower"
 msgstr ""
 
-#: includes/class-handover-builder.php:111
+#: includes/class-recapkit-builder.php:111
 msgid "Neither"
 msgstr ""
 
-#: includes/class-handover-builder.php:112
+#: includes/class-recapkit-builder.php:112
 msgid "First column title (default: Before)"
 msgstr ""
 
-#: includes/class-handover-builder.php:113
+#: includes/class-recapkit-builder.php:113
 msgid "Second column title (default: After)"
 msgstr ""
 
-#: includes/class-handover-builder.php:114
+#: includes/class-recapkit-builder.php:114
 msgid "Images per row"
 msgstr ""
 
-#: includes/class-handover-builder.php:115
+#: includes/class-recapkit-builder.php:115
 msgid "Colour"
 msgstr ""
 
-#: includes/class-handover-builder.php:117
+#: includes/class-recapkit-builder.php:117
 msgid "Accent"
 msgstr ""
 
-#: includes/class-handover-builder.php:118
+#: includes/class-recapkit-builder.php:118
 msgid "Green"
 msgstr ""
 
-#: includes/class-handover-builder.php:119
+#: includes/class-recapkit-builder.php:119
 msgid "Amber"
 msgstr ""
 
-#: includes/class-handover-builder.php:120
+#: includes/class-recapkit-builder.php:120
 msgid "Red"
 msgstr ""
 
-#: includes/class-handover-builder.php:124
+#: includes/class-recapkit-builder.php:124
 msgid "No blocks yet."
 msgstr ""
 
-#: includes/class-handover-builder.php:125
+#: includes/class-recapkit-builder.php:125
 msgid "No sections yet. Add one to start."
 msgstr ""
 
-#: includes/class-handover-builder.php:126
+#: includes/class-recapkit-builder.php:126
 msgid "Remove this section and its blocks?"
 msgstr ""
 
-#: includes/class-handover-builder.php:127
+#: includes/class-recapkit-builder.php:127
 msgid "Moved."
 msgstr ""
 
-#: includes/class-handover-builder.php:128
+#: includes/class-recapkit-builder.php:128
 msgid "Removed."
 msgstr ""
 
-#: includes/class-handover-builder.php:129
+#: includes/class-recapkit-builder.php:129
 msgid "Added."
 msgstr ""
 
-#: includes/class-handover-builder.php:130
+#: includes/class-recapkit-builder.php:130
 msgid "You have unsaved changes."
 msgstr ""
 
-#: includes/class-handover-builder.php:131
+#: includes/class-recapkit-builder.php:131
 msgid "Limit reached."
 msgstr ""
 
-#: includes/class-handover-builder.php:132
+#: includes/class-recapkit-builder.php:132
 msgid "Untitled"
 msgstr ""
 
 #. translators: 1: number of sections, 2: number of blocks
-#: includes/class-handover-builder.php:134
+#: includes/class-recapkit-builder.php:134
 #, php-format
 msgid "Sections: %1$d · Blocks: %2$d"
 msgstr ""
 
-#: includes/class-handover-builder.php:164
+#: includes/class-recapkit-builder.php:164
 msgid "Template saved."
 msgstr ""
 
-#: includes/class-handover-builder.php:165
+#: includes/class-recapkit-builder.php:165
 msgid "Template created. Shape it below, then save."
 msgstr ""
 
-#: includes/class-handover-builder.php:166
+#: includes/class-recapkit-builder.php:166
 msgid "Template duplicated."
 msgstr ""
 
-#: includes/class-handover-builder.php:167
+#: includes/class-recapkit-builder.php:167
 msgid "Template turned on: it can be used for new reports."
 msgstr ""
 
-#: includes/class-handover-builder.php:168
+#: includes/class-recapkit-builder.php:168
 msgid "Template turned off: existing reports keep working."
 msgstr ""
 
-#: includes/class-handover-builder.php:169
+#: includes/class-recapkit-builder.php:169
 msgid "Template deleted."
 msgstr ""
 
-#: includes/class-handover-builder.php:170
+#: includes/class-recapkit-builder.php:170
 msgid "Templates imported."
 msgstr ""
 
-#: includes/class-handover-builder.php:171
+#: includes/class-recapkit-builder.php:171
 msgid "Reports use this template, so it was turned off instead of deleted."
 msgstr ""
 
-#: includes/class-handover-builder.php:183
+#: includes/class-recapkit-builder.php:183
 msgid "Create your first template"
 msgstr ""
 
-#: includes/class-handover-builder.php:183
-#: includes/class-handover-builder.php:224
+#: includes/class-recapkit-builder.php:183
+#: includes/class-recapkit-builder.php:224
 msgid "Add template"
 msgstr ""
 
-#: includes/class-handover-builder.php:185
+#: includes/class-recapkit-builder.php:185
 msgid "A template is the shape of a report: its sections and the blocks your team fills in. Start from one of these and change anything."
 msgstr ""
 
-#: includes/class-handover-builder.php:202
+#: includes/class-recapkit-builder.php:202
 msgid "Start blank"
 msgstr ""
 
-#: includes/class-handover-builder.php:202
+#: includes/class-recapkit-builder.php:202
 msgid "Use this template"
 msgstr ""
 
-#: includes/class-handover-builder.php:212
-#: includes/class-handover-builder.php:313
-#: includes/class-handover-transfer.php:111
+#: includes/class-recapkit-builder.php:212
+#: includes/class-recapkit-builder.php:313
+#: includes/class-recapkit-transfer.php:111
 msgid "All templates"
 msgstr ""
 
-#: includes/class-handover-builder.php:223
-#: includes/class-handover-plugin.php:53
-#: includes/class-handover-plugin.php:63
-#: includes/class-handover-post-types.php:66
+#: includes/class-recapkit-builder.php:223
+#: includes/class-recapkit-plugin.php:53
+#: includes/class-recapkit-plugin.php:63
+#: includes/class-recapkit-post-types.php:66
 msgid "Templates"
 msgstr ""
 
-#: includes/class-handover-builder.php:231
-#: includes/class-handover-builder.php:241
-#: includes/class-handover-builder.php:343
-#: includes/class-handover-post-types.php:67
-#: includes/class-handover-reports.php:387
-#: includes/class-handover-transfer.php:121
+#: includes/class-recapkit-builder.php:231
+#: includes/class-recapkit-builder.php:241
+#: includes/class-recapkit-builder.php:343
+#: includes/class-recapkit-post-types.php:67
+#: includes/class-recapkit.php:387
+#: includes/class-recapkit-transfer.php:121
 msgid "Template"
 msgstr ""
 
-#: includes/class-handover-builder.php:232
-#: includes/class-handover-builder.php:283
-#: includes/class-handover-builder.php:338
-#: includes/class-handover-transfer.php:121
+#: includes/class-recapkit-builder.php:232
+#: includes/class-recapkit-builder.php:283
+#: includes/class-recapkit-builder.php:338
+#: includes/class-recapkit-transfer.php:121
 msgid "Sections"
 msgstr ""
 
-#: includes/class-handover-builder.php:233
-#: includes/class-handover-builder.php:284
-#: includes/class-handover-post-types.php:29
-#: includes/class-handover-post-types.php:31
+#: includes/class-recapkit-builder.php:233
+#: includes/class-recapkit-builder.php:284
+#: includes/class-recapkit-post-types.php:29
+#: includes/class-recapkit-post-types.php:31
 msgid "Reports"
 msgstr ""
 
-#: includes/class-handover-builder.php:273
+#: includes/class-recapkit-builder.php:273
 msgid "Duplicate"
 msgstr ""
 
-#: includes/class-handover-builder.php:274
+#: includes/class-recapkit-builder.php:274
 msgid "Turn off"
 msgstr ""
 
-#: includes/class-handover-builder.php:274
+#: includes/class-recapkit-builder.php:274
 msgid "Turn on"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:278
+#: includes/class-recapkit-builder.php:278
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:278
+#: includes/class-recapkit-builder.php:278
 #, php-format
 msgid "Delete the template \"%s\"? This can't be undone."
 msgstr ""
 
-#: includes/class-handover-builder.php:285
+#: includes/class-recapkit-builder.php:285
 msgid "On"
 msgstr ""
 
-#: includes/class-handover-builder.php:285
+#: includes/class-recapkit-builder.php:285
 msgid "Off"
 msgstr ""
 
-#: includes/class-handover-builder.php:314
+#: includes/class-recapkit-builder.php:314
 msgid "Edit template"
 msgstr ""
 
-#: includes/class-handover-builder.php:316
+#: includes/class-recapkit-builder.php:316
 msgid "The template builder needs JavaScript."
 msgstr ""
 
-#: includes/class-handover-builder.php:325
-#: includes/class-handover-builder.php:326
+#: includes/class-recapkit-builder.php:325
+#: includes/class-recapkit-builder.php:326
 msgid "Template name"
 msgstr ""
 
-#: includes/class-handover-builder.php:329
+#: includes/class-recapkit-builder.php:329
 msgid "Cover title"
 msgstr ""
 
-#: includes/class-handover-builder.php:330
+#: includes/class-recapkit-builder.php:330
 msgid "e.g. Website Care Report"
 msgstr ""
 
-#: includes/class-handover-builder.php:333
+#: includes/class-recapkit-builder.php:333
 msgid "Description"
 msgstr ""
 
-#: includes/class-handover-builder.php:334
+#: includes/class-recapkit-builder.php:334
 msgid "Shown when picking a template for a new report"
 msgstr ""
 
-#: includes/class-handover-builder.php:344
+#: includes/class-recapkit-builder.php:344
 msgid "Can be used for new reports"
 msgstr ""
 
-#: includes/class-handover-builder.php:346
+#: includes/class-recapkit-builder.php:346
 msgid "Save template"
 msgstr ""
 
-#: includes/class-handover-builder.php:347
+#: includes/class-recapkit-builder.php:347
 msgid "Preview with sample content"
 msgstr ""
 
-#: includes/class-handover-builder.php:348
+#: includes/class-recapkit-builder.php:348
 msgid "Reports already written keep the version of the template they were made from."
 msgstr ""
 
-#: includes/class-handover-builder.php:372
+#: includes/class-recapkit-builder.php:372
 msgid "Unknown starter template."
 msgstr ""
 
-#: includes/class-handover-builder.php:397
+#: includes/class-recapkit-builder.php:397
 msgid "That template no longer exists."
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:444
+#: includes/class-recapkit-builder.php:444
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: includes/class-handover-builder.php:490
+#: includes/class-recapkit-builder.php:490
 msgid "Sample Client Ltd"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-builder.php:497
+#: includes/class-recapkit-builder.php:497
 #, php-format
 msgid "Preview: %s"
 msgstr ""
 
-#: includes/class-handover-builder.php:508
+#: includes/class-recapkit-builder.php:508
 msgid "This is where the report's own text goes: what happened, what was found and what it means for the client. A few short paragraphs read best."
 msgstr ""
 
-#: includes/class-handover-builder.php:512
+#: includes/class-recapkit-builder.php:512
 msgid "Sample value"
 msgstr ""
 
-#: includes/class-handover-builder.php:521
+#: includes/class-recapkit-builder.php:521
 msgid "Planned for next month"
 msgstr ""
 
 #. translators: 1: column, 2: row number
-#: includes/class-handover-builder.php:531
+#: includes/class-recapkit-builder.php:531
 #, php-format
 msgid "%1$s %2$d"
 msgstr ""
 
-#: includes/class-handover-builder.php:549
+#: includes/class-recapkit-builder.php:549
 msgid "Example link"
 msgstr ""
 
-#: includes/class-handover-builder.php:554
+#: includes/class-recapkit-builder.php:554
 msgid "The one thing the client should take away from this report."
 msgstr ""
 
-#: includes/class-handover-builder.php:558
+#: includes/class-recapkit-builder.php:558
 msgid "Code, commands or settings appear exactly as typed."
 msgstr ""
 
-#: includes/class-handover-pdf.php:30
+#: includes/class-recapkit-pdf.php:30
 msgid "the bundled PDF library"
 msgstr ""
 
-#: includes/class-handover-pdf.php:33
+#: includes/class-recapkit-pdf.php:33
 msgid "the PHP mbstring extension"
 msgstr ""
 
-#: includes/class-handover-pdf.php:36
+#: includes/class-recapkit-pdf.php:36
 msgid "the PHP dom extension"
 msgstr ""
 
-#: includes/class-handover-pdf.php:39
+#: includes/class-recapkit-pdf.php:39
 msgid "the PHP gd extension"
 msgstr ""
 
 #. translators: %s: what the server is missing, e.g. "the PHP gd extension"
-#: includes/class-handover-pdf.php:53
+#: includes/class-recapkit-pdf.php:53
 #, php-format
 msgid "This server can't make PDFs (it needs %s). Use your browser's Print › Save as PDF instead."
 msgstr ""
 
-#: includes/class-handover-pdf.php:61
+#: includes/class-recapkit-pdf.php:61
 msgid "The PDF couldn't be made. Use your browser's Print › Save as PDF instead."
 msgstr ""
 
-#: includes/class-handover-pdf.php:137
-#: includes/class-handover-settings.php:32
+#: includes/class-recapkit-pdf.php:137
+#: includes/class-recapkit-settings.php:32
 msgid "DRAFT"
 msgstr ""
 
 #. translators: 1: page number, 2: number of pages
-#: includes/class-handover-pdf.php:139
+#: includes/class-recapkit-pdf.php:139
 #, php-format
 msgid "%1$d / %2$d"
 msgstr ""
 
-#: includes/class-handover-plugin.php:52
-#: includes/class-handover-post-types.php:33
-#: includes/class-handover-post-types.php:34
-#: includes/class-handover-reports.php:107
+#: includes/class-recapkit-plugin.php:52
+#: includes/class-recapkit-post-types.php:33
+#: includes/class-recapkit-post-types.php:34
+#: includes/class-recapkit.php:107
 msgid "Add report"
 msgstr ""
 
-#: includes/class-handover-plugin.php:54
-#: includes/class-handover-settings.php:144
+#: includes/class-recapkit-plugin.php:54
+#: includes/class-recapkit-settings.php:144
 msgid "Report settings"
 msgstr ""
 
-#: includes/class-handover-plugin.php:54
-#: includes/class-handover-plugin.php:64
+#: includes/class-recapkit-plugin.php:54
+#: includes/class-recapkit-plugin.php:64
 msgid "Settings"
 msgstr ""
 
-#: includes/class-handover-post-types.php:30
-#: includes/class-handover-render.php:77
-#: includes/class-handover-reports.php:225
-#: includes/class-handover-reports.php:386
+#: includes/class-recapkit-post-types.php:30
+#: includes/class-recapkit-render.php:77
+#: includes/class-recapkit.php:225
+#: includes/class-recapkit.php:386
 #: starters/blank.php:13
 msgid "Report"
 msgstr ""
 
-#: includes/class-handover-post-types.php:32
+#: includes/class-recapkit-post-types.php:32
 msgid "All reports"
 msgstr ""
 
-#: includes/class-handover-post-types.php:35
+#: includes/class-recapkit-post-types.php:35
 msgid "Edit report"
 msgstr ""
 
-#: includes/class-handover-post-types.php:36
+#: includes/class-recapkit-post-types.php:36
 msgid "New report"
 msgstr ""
 
-#: includes/class-handover-post-types.php:37
+#: includes/class-recapkit-post-types.php:37
 msgid "Search reports"
 msgstr ""
 
-#: includes/class-handover-post-types.php:38
+#: includes/class-recapkit-post-types.php:38
 msgid "No reports yet."
 msgstr ""
 
-#: includes/class-handover-post-types.php:39
+#: includes/class-recapkit-post-types.php:39
 msgid "No reports in the Trash."
 msgstr ""
 
-#: includes/class-handover-post-types.php:40
-#: includes/class-handover-post-types.php:41
-#: includes/class-handover-reports.php:375
+#: includes/class-recapkit-post-types.php:40
+#: includes/class-recapkit-post-types.php:41
+#: includes/class-recapkit.php:375
 msgid "Report saved."
 msgstr ""
 
-#: includes/class-handover-reports.php:111
+#: includes/class-recapkit.php:111
 msgid "No templates yet"
 msgstr ""
 
-#: includes/class-handover-reports.php:113
+#: includes/class-recapkit.php:113
 msgid "A report is made from a template: the sections and blocks your team fills in. Start from a ready-made one or build your own."
 msgstr ""
 
-#: includes/class-handover-reports.php:114
+#: includes/class-recapkit.php:114
 msgid "Create a template"
 msgstr ""
 
-#: includes/class-handover-reports.php:116
+#: includes/class-recapkit.php:116
 msgid "An administrator needs to create a template first, in Reports › Templates."
 msgstr ""
 
-#: includes/class-handover-reports.php:120
+#: includes/class-recapkit.php:120
 msgid "Which template is this report for?"
 msgstr ""
 
 #. translators: %d: number of sections
-#: includes/class-handover-reports.php:134
+#: includes/class-recapkit.php:134
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-handover-reports.php:138
+#: includes/class-recapkit.php:138
 msgid "Start report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-reports.php:142
+#: includes/class-recapkit.php:142
 #, php-format
 msgid "from %s"
 msgstr ""
 
-#: includes/class-handover-reports.php:150
+#: includes/class-recapkit.php:150
 msgid "Manage templates"
 msgstr ""
 
-#: includes/class-handover-reports.php:161
+#: includes/class-recapkit.php:161
 msgid "You can't add reports."
 msgstr ""
 
-#: includes/class-handover-reports.php:165
+#: includes/class-recapkit.php:165
 msgid "That template isn't available."
 msgstr ""
 
-#: includes/class-handover-reports.php:217
+#: includes/class-recapkit.php:217
 msgid "Add to report"
 msgstr ""
 
-#: includes/class-handover-reports.php:226
+#: includes/class-recapkit.php:226
 msgid "Client and report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-reports.php:240
+#: includes/class-recapkit.php:240
 #, php-format
 msgid "Template: %s"
 msgstr ""
 
-#: includes/class-handover-reports.php:251
+#: includes/class-recapkit.php:251
 msgid "Save report"
 msgstr ""
 
-#: includes/class-handover-reports.php:256
-#: includes/class-handover-reports.php:421
+#: includes/class-recapkit.php:256
+#: includes/class-recapkit.php:421
 msgid "Preview"
 msgstr ""
 
-#: includes/class-handover-reports.php:256
+#: includes/class-recapkit.php:256
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-handover-reports.php:257
+#: includes/class-recapkit.php:257
 #: templates/report.php:156
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-handover-reports.php:259
+#: includes/class-recapkit.php:259
 msgid "Preview and PDF show the last saved version."
 msgstr ""
 
-#: includes/class-handover-reports.php:262
+#: includes/class-recapkit.php:262
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/class-handover-reports.php:272
-#: includes/class-handover-reports.php:388
+#: includes/class-recapkit.php:272
+#: includes/class-recapkit.php:388
 msgid "Client"
 msgstr ""
 
-#: includes/class-handover-reports.php:272
+#: includes/class-recapkit.php:272
 msgid "Acme Bakery"
 msgstr ""
 
-#: includes/class-handover-reports.php:273
-#: includes/class-handover-reports.php:389
+#: includes/class-recapkit.php:273
+#: includes/class-recapkit.php:389
 #: templates/report.php:27
 msgid "Website"
 msgstr ""
 
-#: includes/class-handover-reports.php:274
-#: includes/class-handover-reports.php:390
+#: includes/class-recapkit.php:274
+#: includes/class-recapkit.php:390
 msgid "Report date"
 msgstr ""
 
-#: includes/class-handover-reports.php:275
+#: includes/class-recapkit.php:275
 #: templates/report.php:28
 msgid "Period"
 msgstr ""
 
-#: includes/class-handover-reports.php:275
+#: includes/class-recapkit.php:275
 msgid "e.g. October 2026"
 msgstr ""
 
-#: includes/class-handover-reports.php:276
+#: includes/class-recapkit.php:276
 #: templates/report.php:30
 msgid "Prepared by"
 msgstr ""
 
-#: includes/class-handover-reports.php:301
+#: includes/class-recapkit.php:301
 msgid "This section has no blocks."
 msgstr ""
 
-#: includes/class-handover-reports.php:370
+#: includes/class-recapkit.php:370
 msgid "Report title (left empty: client and template)"
 msgstr ""
 
-#: includes/class-handover-reports.php:422
+#: includes/class-recapkit.php:422
 msgid "PDF"
 msgstr ""
 
-#: includes/class-handover-reports.php:439
+#: includes/class-recapkit.php:439
 msgid "You can't view this report."
 msgstr ""
 
-#: includes/class-handover-review.php:58
+#: includes/class-recapkit-review.php:58
 msgid "Draft"
 msgstr ""
 
-#: includes/class-handover-review.php:59
+#: includes/class-recapkit-review.php:59
 msgid "Waiting for approval"
 msgstr ""
 
-#: includes/class-handover-review.php:60
+#: includes/class-recapkit-review.php:60
 msgid "Approved"
 msgstr ""
 
-#: includes/class-handover-review.php:97
+#: includes/class-recapkit-review.php:97
 msgid "Changes requested:"
 msgstr ""
 
-#: includes/class-handover-review.php:102
+#: includes/class-recapkit-review.php:102
 msgid "Save and submit for approval"
 msgstr ""
 
-#: includes/class-handover-review.php:105
+#: includes/class-recapkit-review.php:105
 msgid "Save and approve"
 msgstr ""
 
-#: includes/class-handover-review.php:108
+#: includes/class-recapkit-review.php:108
 msgid "Request changes"
 msgstr ""
 
-#: includes/class-handover-review.php:111
+#: includes/class-recapkit-review.php:111
 msgid "Reopen for changes"
 msgstr ""
 
-#: includes/class-handover-review.php:114
+#: includes/class-recapkit-review.php:114
 msgid "Approved: only an approver can change it now."
 msgstr ""
 
-#: includes/class-handover-review.php:117
+#: includes/class-recapkit-review.php:117
 msgid "What needs changing"
 msgstr ""
 
-#: includes/class-handover-review.php:172
+#: includes/class-recapkit-review.php:172
 msgid "Report submitted for approval."
 msgstr ""
 
-#: includes/class-handover-review.php:173
+#: includes/class-recapkit-review.php:173
 msgid "Report approved. Its PDF is final."
 msgstr ""
 
-#: includes/class-handover-review.php:174
+#: includes/class-recapkit-review.php:174
 msgid "Changes requested. The report is back with its author."
 msgstr ""
 
-#: includes/class-handover-review.php:175
+#: includes/class-recapkit-review.php:175
 msgid "Report reopened for changes."
 msgstr ""
 
-#: includes/class-handover-settings.php:126
+#: includes/class-recapkit-settings.php:126
 msgid "Choose a logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:127
+#: includes/class-recapkit-settings.php:127
 msgid "Use this logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:149
+#: includes/class-recapkit-settings.php:149
 msgid "Branding"
 msgstr ""
 
-#: includes/class-handover-settings.php:150
+#: includes/class-recapkit-settings.php:150
 msgid "How every report and PDF looks."
 msgstr ""
 
-#: includes/class-handover-settings.php:153
+#: includes/class-recapkit-settings.php:153
 msgid "Company name"
 msgstr ""
 
-#: includes/class-handover-settings.php:157
+#: includes/class-recapkit-settings.php:157
 msgid "Logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:162
+#: includes/class-recapkit-settings.php:162
 msgid "Choose logo"
 msgstr ""
 
-#: includes/class-handover-settings.php:165
+#: includes/class-recapkit-settings.php:165
 msgid "A PNG or JPG from the media library. Shown on the cover."
 msgstr ""
 
-#: includes/class-handover-settings.php:169
+#: includes/class-recapkit-settings.php:169
 msgid "Accent colour"
 msgstr ""
 
-#: includes/class-handover-settings.php:173
-#: includes/class-handover-settings.php:176
+#: includes/class-recapkit-settings.php:173
+#: includes/class-recapkit-settings.php:176
 msgid "Cover"
 msgstr ""
 
-#: includes/class-handover-settings.php:177
+#: includes/class-recapkit-settings.php:177
 msgid "Bold: the accent colour fills the cover"
 msgstr ""
 
-#: includes/class-handover-settings.php:178
+#: includes/class-recapkit-settings.php:178
 msgid "Clean: white, with an accent stripe"
 msgstr ""
 
-#: includes/class-handover-settings.php:183
+#: includes/class-recapkit-settings.php:183
 msgid "Footer"
 msgstr ""
 
-#: includes/class-handover-settings.php:186
+#: includes/class-recapkit-settings.php:186
 msgid "At the bottom of every page. {year} and {company} are filled in."
 msgstr ""
 
-#: includes/class-handover-settings.php:191
+#: includes/class-recapkit-settings.php:191
 msgid "Review"
 msgstr ""
 
-#: includes/class-handover-settings.php:192
+#: includes/class-recapkit-settings.php:192
 msgid "Optional: have reports approved before they go out."
 msgstr ""
 
-#: includes/class-handover-settings.php:195
+#: includes/class-recapkit-settings.php:195
 msgid "Approval"
 msgstr ""
 
-#: includes/class-handover-settings.php:197
+#: includes/class-recapkit-settings.php:197
 msgid "Reports need approval before the final PDF"
 msgstr ""
 
-#: includes/class-handover-settings.php:198
+#: includes/class-recapkit-settings.php:198
 msgid "Until a report is approved, its PDF carries a watermark. Once approved, only approvers can change it."
 msgstr ""
 
-#: includes/class-handover-settings.php:202
-#: includes/class-handover-settings.php:205
+#: includes/class-recapkit-settings.php:202
+#: includes/class-recapkit-settings.php:205
 msgid "Approvers"
 msgstr ""
 
-#: includes/class-handover-settings.php:210
+#: includes/class-recapkit-settings.php:210
 msgid "None ticked: every editor and administrator can approve."
 msgstr ""
 
-#: includes/class-handover-settings.php:214
+#: includes/class-recapkit-settings.php:214
 msgid "Watermark"
 msgstr ""
 
-#: includes/class-handover-settings.php:219
+#: includes/class-recapkit-settings.php:219
 msgid "Data"
 msgstr ""
 
-#: includes/class-handover-settings.php:222
+#: includes/class-recapkit-settings.php:222
 msgid "When deleted"
 msgstr ""
 
-#: includes/class-handover-settings.php:224
+#: includes/class-recapkit-settings.php:224
 msgid "Delete all reports, templates and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/class-handover-settings.php:225
+#: includes/class-recapkit-settings.php:225
 msgid "Off: they stay in the database, ready if the plugin is installed again."
 msgstr ""
 
-#: includes/class-handover-settings.php:229
+#: includes/class-recapkit-settings.php:229
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-handover-templates.php:75
+#: includes/class-recapkit-templates.php:75
 msgid "Untitled section"
 msgstr ""
 
-#: includes/class-handover-templates.php:146
+#: includes/class-recapkit-templates.php:146
 msgid "Untitled template"
 msgstr ""
 
-#: includes/class-handover-transfer.php:41
+#: includes/class-recapkit-transfer.php:41
 msgid "Import"
 msgstr ""
 
-#: includes/class-handover-transfer.php:42
+#: includes/class-recapkit-transfer.php:42
 msgid "Export all"
 msgstr ""
 
-#: includes/class-handover-transfer.php:47
+#: includes/class-recapkit-transfer.php:47
 msgid "Export"
 msgstr ""
 
-#: includes/class-handover-transfer.php:52
+#: includes/class-recapkit-transfer.php:52
 msgid "Have a template file from another site?"
 msgstr ""
 
-#: includes/class-handover-transfer.php:52
-#: includes/class-handover-transfer.php:112
+#: includes/class-recapkit-transfer.php:52
+#: includes/class-recapkit-transfer.php:112
 msgid "Import templates"
 msgstr ""
 
-#: includes/class-handover-transfer.php:59
+#: includes/class-recapkit-transfer.php:59
 msgid "Choose a template file (.json) to import."
 msgstr ""
 
-#: includes/class-handover-transfer.php:60
+#: includes/class-recapkit-transfer.php:60
 msgid "That file is too large for a template file (1 MB at most)."
 msgstr ""
 
-#: includes/class-handover-transfer.php:61
+#: includes/class-recapkit-transfer.php:61
 msgid "That isn't a Handover template file."
 msgstr ""
 
-#: includes/class-handover-transfer.php:62
+#: includes/class-recapkit-transfer.php:62
 msgid "The file has no templates in it."
 msgstr ""
 
-#: includes/class-handover-transfer.php:63
+#: includes/class-recapkit-transfer.php:63
 msgid "The import took too long and expired. Upload the file again."
 msgstr ""
 
-#: includes/class-handover-transfer.php:76
+#: includes/class-recapkit-transfer.php:76
 msgid "You can't export templates."
 msgstr ""
 
-#: includes/class-handover-transfer.php:115
+#: includes/class-recapkit-transfer.php:115
 msgid "This file has the templates below. Pick the ones to add. They're added as new templates; nothing on this site is replaced."
 msgstr ""
 
-#: includes/class-handover-transfer.php:121
+#: includes/class-recapkit-transfer.php:121
 msgid "Blocks"
 msgstr ""
 
-#: includes/class-handover-transfer.php:133
+#: includes/class-recapkit-transfer.php:133
 msgid "Add these templates"
 msgstr ""
 
-#: includes/class-handover-transfer.php:136
+#: includes/class-recapkit-transfer.php:136
 msgid "Add templates exported from Handover on another site. They're checked and cleaned before anything is added, and you see them first."
 msgstr ""
 
-#: includes/class-handover-transfer.php:140
+#: includes/class-recapkit-transfer.php:140
 msgid "Template file (.json)"
 msgstr ""
 
-#: includes/class-handover-transfer.php:142
+#: includes/class-recapkit-transfer.php:142
 msgid "Check the file"
 msgstr ""
 
-#: includes/class-handover-transfer.php:172
-#: includes/class-handover-transfer.php:232
+#: includes/class-recapkit-transfer.php:172
+#: includes/class-recapkit-transfer.php:232
 msgid "You can't import templates."
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-handover-transfer.php:248
+#: includes/class-recapkit-transfer.php:248
 #, php-format
 msgid "%s (imported)"
 msgstr ""

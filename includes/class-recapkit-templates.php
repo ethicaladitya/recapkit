@@ -1,12 +1,12 @@
 <?php
 /**
- * Templates: what a report is made of (sections of blocks), stored as handover_template posts.
+ * Templates: what a report is made of (sections of blocks), stored as recapkit_template posts.
  *
  * The post title is the template's name; the definition (description, cover title and sections) is the post meta
- * _handover_template. A published template can be used for new reports; a draft one is turned off. A report copies
+ * _recapkit_template. A published template can be used for new reports; a draft one is turned off. A report copies
  * the definition when it's created, so editing a template never changes reports already written.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,9 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Templates.
  */
-final class Handover_Templates {
+final class RecapKit_Templates {
 
-	const META = '_handover_template';
+	const META = '_recapkit_template';
 
 	const LIMITS = array(
 		'sections' => 20,
@@ -39,10 +39,10 @@ final class Handover_Templates {
 		$total    = 0;
 		$sections = array();
 		$unique   = static function ( $id, $prefix ) use ( &$used ) {
-			$id = Handover_Blocks::id( $id );
+			$id = RecapKit_Blocks::id( $id );
 			if ( '' === $id || isset( $used[ $id ] ) || 'details' === $id ) {
 				do {
-					$id = Handover_Blocks::new_id( $prefix );
+					$id = RecapKit_Blocks::new_id( $prefix );
 				} while ( isset( $used[ $id ] ) );
 			}
 			$used[ $id ] = true;
@@ -54,32 +54,32 @@ final class Handover_Templates {
 			}
 			$blocks = array();
 			foreach ( array_slice( is_array( $section['blocks'] ?? null ) ? array_values( $section['blocks'] ) : array(), 0, self::LIMITS['blocks'] ) as $block ) {
-				if ( ! is_array( $block ) || ! Handover_Blocks::exists( $block['type'] ?? '' ) || $total >= self::LIMITS['total'] ) {
+				if ( ! is_array( $block ) || ! RecapKit_Blocks::exists( $block['type'] ?? '' ) || $total >= self::LIMITS['total'] ) {
 					continue;
 				}
 				$blocks[] = array(
 					'id'     => $unique( $block['id'] ?? '', 'b' ),
 					'type'   => $block['type'],
-					'label'  => Handover_Blocks::line( $block['label'] ?? '', 120 ),
-					'help'   => Handover_Blocks::line( $block['help'] ?? '', 300 ),
-					'config' => Handover_Blocks::sanitize_config( $block['type'], $block['config'] ?? array() ),
+					'label'  => RecapKit_Blocks::line( $block['label'] ?? '', 120 ),
+					'help'   => RecapKit_Blocks::line( $block['help'] ?? '', 300 ),
+					'config' => RecapKit_Blocks::sanitize_config( $block['type'], $block['config'] ?? array() ),
 				);
 				++$total;
 			}
-			$title = Handover_Blocks::line( $section['title'] ?? '', 120 );
+			$title = RecapKit_Blocks::line( $section['title'] ?? '', 120 );
 			if ( '' === $title && ! $blocks ) {
 				continue;
 			}
 			$sections[] = array(
 				'id'     => $unique( $section['id'] ?? '', 's' ),
-				'title'  => '' !== $title ? $title : __( 'Untitled section', 'handover-reports' ),
-				'intro'  => Handover_Blocks::para( $section['intro'] ?? '', 1000 ),
+				'title'  => '' !== $title ? $title : __( 'Untitled section', 'recapkit' ),
+				'intro'  => RecapKit_Blocks::para( $section['intro'] ?? '', 1000 ),
 				'blocks' => $blocks,
 			);
 		}
 		return array(
-			'description' => Handover_Blocks::line( $raw['description'] ?? '', 300 ),
-			'cover'       => Handover_Blocks::line( $raw['cover'] ?? '', 80 ),
+			'description' => RecapKit_Blocks::line( $raw['description'] ?? '', 300 ),
+			'cover'       => RecapKit_Blocks::line( $raw['cover'] ?? '', 80 ),
 			'sections'    => $sections,
 		);
 	}
@@ -92,7 +92,7 @@ final class Handover_Templates {
 	 */
 	public static function get( $id ) {
 		$post = get_post( (int) $id );
-		if ( ! $post || Handover_Post_Types::TEMPLATE !== $post->post_type || 'trash' === $post->post_status ) {
+		if ( ! $post || RecapKit_Post_Types::TEMPLATE !== $post->post_type || 'trash' === $post->post_status ) {
 			return null;
 		}
 		$def = get_post_meta( $post->ID, self::META, true );
@@ -116,7 +116,7 @@ final class Handover_Templates {
 	public static function all( $active_only = false ) {
 		$ids = get_posts(
 			array(
-				'post_type'              => Handover_Post_Types::TEMPLATE,
+				'post_type'              => RecapKit_Post_Types::TEMPLATE,
 				'post_status'            => $active_only ? array( 'publish' ) : array( 'publish', 'draft' ),
 				'posts_per_page'         => 100,
 				'orderby'                => 'title',
@@ -140,10 +140,10 @@ final class Handover_Templates {
 	 * @return int|WP_Error Template ID.
 	 */
 	public static function save( $id, $name, $def, $active = true ) {
-		$name = Handover_Blocks::line( $name, 120 );
+		$name = RecapKit_Blocks::line( $name, 120 );
 		$data = array(
-			'post_type'   => Handover_Post_Types::TEMPLATE,
-			'post_title'  => '' !== $name ? $name : __( 'Untitled template', 'handover-reports' ),
+			'post_type'   => RecapKit_Post_Types::TEMPLATE,
+			'post_title'  => '' !== $name ? $name : __( 'Untitled template', 'recapkit' ),
 			'post_status' => $active ? 'publish' : 'draft',
 		);
 		if ( $id ) {
@@ -169,7 +169,7 @@ final class Handover_Templates {
 		if ( ! in_array( $key, self::STARTERS, true ) ) {
 			return null;
 		}
-		$starter = include HANDOVER_PATH . 'starters/' . $key . '.php';
+		$starter = include RECAPKIT_PATH . 'starters/' . $key . '.php';
 		return is_array( $starter ) ? $starter : null;
 	}
 
@@ -194,7 +194,7 @@ final class Handover_Templates {
 		global $wpdb;
 		static $counts = null;
 		if ( null === $counts ) {
-			$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT m.meta_value AS tpl, COUNT(*) AS n FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_type = %s AND p.post_status NOT IN ( 'trash', 'auto-draft' ) GROUP BY m.meta_value", Handover_Reports::META_TEMPLATE, Handover_Post_Types::REPORT ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- one grouped count for the templates list, fresh on each load
+			$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT m.meta_value AS tpl, COUNT(*) AS n FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_type = %s AND p.post_status NOT IN ( 'trash', 'auto-draft' ) GROUP BY m.meta_value", RecapKit_Reports::META_TEMPLATE, RecapKit_Post_Types::REPORT ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- one grouped count for the templates list, fresh on each load
 			$counts = array();
 			foreach ( (array) $rows as $row ) {
 				$counts[ (int) $row->tpl ] = (int) $row->n;

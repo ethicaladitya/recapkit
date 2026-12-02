@@ -1,4 +1,4 @@
-# Handover – Service Reports for Agencies
+# RecapKit – Client & Website Reports for Agencies
 
 A WordPress plugin for branded client reports: design templates from blocks (text, checklists, tables, before & after numbers, images, links, highlights, sign-off), fill them in per client, and send a PDF.
 
@@ -12,9 +12,9 @@ See [readme.txt](readme.txt) for the full description.
 ## Development
 
 ```bash
-composer install          # builds vendor-prefixed/ (Dompdf under Handover\Vendor\) with Strauss
+composer install          # builds vendor-prefixed/ (Dompdf under RecapKit\Vendor\) with Strauss
 tools/deploy.sh           # copies the plugin to a test site over SSH
-tools/build-zip.sh        # makes build/handover-reports.zip
+tools/build-zip.sh        # makes build/recapkit.zip
 ```
 
 WordPress.org: see [docs/wporg-submission.md](docs/wporg-submission.md) (assets in `.wordpress-org/`, release with `tools/svn-release.sh`; screenshots are rebuilt with `tools/screens/`).

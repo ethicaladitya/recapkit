@@ -2,7 +2,7 @@
 /**
  * The two post types: reports, and the templates they're made from. Neither is public.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,10 +10,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Post types.
  */
-final class Handover_Post_Types {
+final class RecapKit_Post_Types {
 
-	const REPORT   = 'handover_report';
-	const TEMPLATE = 'handover_template';
+	const REPORT   = 'recapkit_report';
+	const TEMPLATE = 'recapkit_template';
 
 	/** Hooks. */
 	public static function init() {
@@ -26,19 +26,19 @@ final class Handover_Post_Types {
 			self::REPORT,
 			array(
 				'labels'              => array(
-					'name'               => __( 'Reports', 'handover-reports' ),
-					'singular_name'      => __( 'Report', 'handover-reports' ),
-					'menu_name'          => __( 'Reports', 'handover-reports' ),
-					'all_items'          => __( 'All reports', 'handover-reports' ),
-					'add_new'            => __( 'Add report', 'handover-reports' ),
-					'add_new_item'       => __( 'Add report', 'handover-reports' ),
-					'edit_item'          => __( 'Edit report', 'handover-reports' ),
-					'new_item'           => __( 'New report', 'handover-reports' ),
-					'search_items'       => __( 'Search reports', 'handover-reports' ),
-					'not_found'          => __( 'No reports yet.', 'handover-reports' ),
-					'not_found_in_trash' => __( 'No reports in the Trash.', 'handover-reports' ),
-					'item_updated'       => __( 'Report saved.', 'handover-reports' ),
-					'item_published'     => __( 'Report saved.', 'handover-reports' ),
+					'name'               => __( 'Reports', 'recapkit' ),
+					'singular_name'      => __( 'Report', 'recapkit' ),
+					'menu_name'          => __( 'Reports', 'recapkit' ),
+					'all_items'          => __( 'All reports', 'recapkit' ),
+					'add_new'            => __( 'Add report', 'recapkit' ),
+					'add_new_item'       => __( 'Add report', 'recapkit' ),
+					'edit_item'          => __( 'Edit report', 'recapkit' ),
+					'new_item'           => __( 'New report', 'recapkit' ),
+					'search_items'       => __( 'Search reports', 'recapkit' ),
+					'not_found'          => __( 'No reports yet.', 'recapkit' ),
+					'not_found_in_trash' => __( 'No reports in the Trash.', 'recapkit' ),
+					'item_updated'       => __( 'Report saved.', 'recapkit' ),
+					'item_published'     => __( 'Report saved.', 'recapkit' ),
 				),
 				'public'              => false,
 				'show_ui'             => true,
@@ -63,8 +63,8 @@ final class Handover_Post_Types {
 			self::TEMPLATE,
 			array(
 				'labels'              => array(
-					'name'          => __( 'Templates', 'handover-reports' ),
-					'singular_name' => __( 'Template', 'handover-reports' ),
+					'name'          => __( 'Templates', 'recapkit' ),
+					'singular_name' => __( 'Template', 'recapkit' ),
 				),
 				'public'              => false,
 				'show_ui'             => false, // edited in Reports › Templates

@@ -1,11 +1,11 @@
 <?php
 /**
- * The report as HTML (preview) and as a PDF (Dompdf, bundled under the Handover\Vendor namespace).
+ * The report as HTML (preview) and as a PDF (Dompdf, bundled under the RecapKit\Vendor namespace).
  *
  * Dompdf never fetches anything over the network: images are read from this site's uploads folder on disk, and
  * anything else is left out.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * PDF output.
  */
-final class Handover_PDF {
+final class RecapKit_PDF {
 
 	/** Printable width of A4 at 96 dpi with 18 mm side margins, and the tallest an image may be (~110 mm). */
 	const CONTENT_W = 656;
@@ -26,17 +26,17 @@ final class Handover_PDF {
 	 */
 	public static function missing() {
 		$missing = array();
-		if ( ! file_exists( HANDOVER_PATH . 'vendor-prefixed/autoload.php' ) ) {
-			$missing[] = __( 'the bundled PDF library', 'handover-reports' );
+		if ( ! file_exists( RECAPKIT_PATH . 'vendor-prefixed/autoload.php' ) ) {
+			$missing[] = __( 'the bundled PDF library', 'recapkit' );
 		}
 		if ( ! function_exists( 'mb_convert_encoding' ) ) {
-			$missing[] = __( 'the PHP mbstring extension', 'handover-reports' );
+			$missing[] = __( 'the PHP mbstring extension', 'recapkit' );
 		}
 		if ( ! class_exists( 'DOMDocument' ) ) {
-			$missing[] = __( 'the PHP dom extension', 'handover-reports' );
+			$missing[] = __( 'the PHP dom extension', 'recapkit' );
 		}
 		if ( ! function_exists( 'imagecreatefrompng' ) ) {
-			$missing[] = __( 'the PHP gd extension', 'handover-reports' );
+			$missing[] = __( 'the PHP gd extension', 'recapkit' );
 		}
 		return $missing;
 	}
@@ -44,21 +44,21 @@ final class Handover_PDF {
 	/**
 	 * Streams the PDF as a download, or shows the browser preview with a note when it can't be made. Never returns.
 	 *
-	 * @param array $data Report data (Handover_Render::data()).
+	 * @param array $data Report data (RecapKit_Render::data()).
 	 */
 	public static function download( array $data ) {
 		$missing = self::missing();
 		if ( $missing ) {
 			/* translators: %s: what the server is missing, e.g. "the PHP gd extension" */
-			self::fallback( $data, sprintf( __( 'This server can\'t make PDFs (it needs %s). Use your browser\'s Print › Save as PDF instead.', 'handover-reports' ), implode( ', ', $missing ) ) );
+			self::fallback( $data, sprintf( __( 'This server can\'t make PDFs (it needs %s). Use your browser\'s Print › Save as PDF instead.', 'recapkit' ), implode( ', ', $missing ) ) );
 		}
 		try {
 			$dompdf = self::build( $data );
 		} catch ( \Throwable $e ) {
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Handover: PDF failed for report ' . (int) $data['post_id'] . ': ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with WP_DEBUG: why the PDF fell back to the print view
+				error_log( 'RecapKit: PDF failed for report ' . (int) $data['post_id'] . ': ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with WP_DEBUG: why the PDF fell back to the print view
 			}
-			self::fallback( $data, __( 'The PDF couldn\'t be made. Use your browser\'s Print › Save as PDF instead.', 'handover-reports' ) );
+			self::fallback( $data, __( 'The PDF couldn\'t be made. Use your browser\'s Print › Save as PDF instead.', 'recapkit' ) );
 		}
 		nocache_headers();
 		$dompdf->stream( self::filename( $data ), array( 'Attachment' => true ) );
@@ -78,33 +78,33 @@ final class Handover_PDF {
 	 * The report rendered by Dompdf (also used by the tests).
 	 *
 	 * @param array $data Report data.
-	 * @return \Handover\Vendor\Dompdf\Dompdf
+	 * @return \RecapKit\Vendor\Dompdf\Dompdf
 	 */
 	public static function build( array $data ) {
-		require_once HANDOVER_PATH . 'vendor-prefixed/autoload.php';
+		require_once RECAPKIT_PATH . 'vendor-prefixed/autoload.php';
 		wp_raise_memory_limit( 'admin' );
 		$uploads = wp_get_upload_dir();
 		$fonts   = self::font_dir();
 
-		$options = new \Handover\Vendor\Dompdf\Options();
+		$options = new \RecapKit\Vendor\Dompdf\Options();
 		$options->set( 'defaultFont', 'DejaVu Sans' );
 		$options->set( 'isHtml5ParserEnabled', true );
 		$options->set( 'isFontSubsettingEnabled', true );
 		$options->set( 'isPhpEnabled', false );
 		$options->set( 'isJavascriptEnabled', false );
 		$options->set( 'isRemoteEnabled', false );
-		$options->set( 'chroot', array_values( array_filter( array( HANDOVER_PATH, $uploads['basedir'] ?? '' ) ) ) );
+		$options->set( 'chroot', array_values( array_filter( array( RECAPKIT_PATH, $uploads['basedir'] ?? '' ) ) ) );
 		$options->set( 'tempDir', get_temp_dir() );
 		$options->set( 'fontDir', $fonts );
 		$options->set( 'fontCache', $fonts );
 		$options->set( 'dpi', 96 );
 
-		$dompdf = new \Handover\Vendor\Dompdf\Dompdf( $options );
+		$dompdf = new \RecapKit\Vendor\Dompdf\Dompdf( $options );
 		$dompdf->loadHtml( self::render_html( $data ), 'UTF-8' );
 		$dompdf->setPaper( 'A4', 'portrait' );
 		$dompdf->addInfo( 'Title', '' !== $data['title'] ? $data['title'] : $data['cover'] );
 		$dompdf->addInfo( 'Author', $data['brand']['company'] );
-		$dompdf->addInfo( 'Creator', 'Handover' );
+		$dompdf->addInfo( 'Creator', 'RecapKit' );
 		$dompdf->render();
 		self::running_header_footer( $dompdf, $data );
 		return $dompdf;
@@ -128,15 +128,15 @@ final class Handover_PDF {
 			static function ( $c ) {
 				return $c / 255;
 			},
-			Handover_Render::rgb( $data['brand']['accent'] )
+			RecapKit_Render::rgb( $data['brand']['accent'] )
 		);
 		$left    = $data['cover'];
 		$right   = '' !== $data['details']['client'] ? $data['details']['client'] : $data['details']['host'];
 		$footer  = $data['brand']['footer'];
 		$draft   = $data['draft'];
-		$mark    = '' !== $data['mark'] ? $data['mark'] : __( 'DRAFT', 'handover-reports' );
+		$mark    = '' !== $data['mark'] ? $data['mark'] : __( 'DRAFT', 'recapkit' );
 		/* translators: 1: page number, 2: number of pages */
-		$page_of = __( '%1$d / %2$d', 'handover-reports' );
+		$page_of = __( '%1$d / %2$d', 'recapkit' );
 
 		$canvas->page_script(
 			static function ( $page, $count, $c ) use ( $metrics, $regular, $bold, $w, $h, $x0, $x1, $grey, $rule, $accent, $left, $right, $footer, $draft, $mark, $page_of ) {
@@ -187,7 +187,7 @@ final class Handover_PDF {
 		}
 		$logo = $data['brand']['logo'] ? self::image_box( $data['brand']['logo'], 220, 64, $web, 'full' ) : null;
 		ob_start();
-		include HANDOVER_PATH . 'templates/report.php';
+		include RECAPKIT_PATH . 'templates/report.php';
 		return (string) ob_get_clean();
 	}
 
@@ -238,10 +238,10 @@ final class Handover_PDF {
 		return $real && $base && 0 === strpos( $real, $base . '/' ) && is_file( $real ) ? $real : null;
 	}
 
-	/** Where Dompdf keeps prepared fonts: uploads/handover-cache/fonts, or the temp folder. */
+	/** Where Dompdf keeps prepared fonts: uploads/recapkit-cache/fonts, or the temp folder. */
 	private static function font_dir() {
 		$uploads = wp_get_upload_dir();
-		foreach ( array( ( $uploads['basedir'] ?? '' ) ? $uploads['basedir'] . '/handover-cache/fonts' : '', get_temp_dir() . 'handover-fonts' ) as $dir ) {
+		foreach ( array( ( $uploads['basedir'] ?? '' ) ? $uploads['basedir'] . '/recapkit-cache/fonts' : '', get_temp_dir() . 'recapkit-fonts' ) as $dir ) {
 			if ( $dir && wp_mkdir_p( $dir ) && wp_is_writable( $dir ) ) {
 				return wp_normalize_path( $dir );
 			}

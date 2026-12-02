@@ -2,12 +2,12 @@
 /**
  * Starter: website audit.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$handover_items = static function ( array $labels ) {
+$recapkit_items = static function ( array $labels ) {
 	return array_map(
 		static function ( $label ) {
 			return array( 'label' => $label );
@@ -17,45 +17,45 @@ $handover_items = static function ( array $labels ) {
 };
 
 return array(
-	'name'        => __( 'Website audit', 'handover-reports' ),
-	'description' => __( 'Findings, scores against targets and what to fix first.', 'handover-reports' ),
-	'cover'       => __( 'Website Audit', 'handover-reports' ),
+	'name'        => __( 'Website audit', 'recapkit' ),
+	'description' => __( 'Findings, scores against targets and what to fix first.', 'recapkit' ),
+	'cover'       => __( 'Website Audit', 'recapkit' ),
 	'sections'    => array(
 		array(
-			'title'  => __( 'Summary', 'handover-reports' ),
+			'title'  => __( 'Summary', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'callout',
-					'label'  => __( 'Key finding', 'handover-reports' ),
+					'label'  => __( 'Key finding', 'recapkit' ),
 					'config' => array(
 						'tone'        => 'warning',
-						'placeholder' => __( 'The biggest issue, and why it matters.', 'handover-reports' ),
+						'placeholder' => __( 'The biggest issue, and why it matters.', 'recapkit' ),
 					),
 				),
 				array(
 					'type'   => 'metrics',
-					'label'  => __( 'Scores', 'handover-reports' ),
+					'label'  => __( 'Scores', 'recapkit' ),
 					'config' => array(
-						'before'  => __( 'Now', 'handover-reports' ),
-						'after'   => __( 'Target', 'handover-reports' ),
+						'before'  => __( 'Now', 'recapkit' ),
+						'after'   => __( 'Target', 'recapkit' ),
 						'metrics' => array(
 							array(
-								'label'  => __( 'Performance', 'handover-reports' ),
+								'label'  => __( 'Performance', 'recapkit' ),
 								'unit'   => '',
 								'better' => 'up',
 							),
 							array(
-								'label'  => __( 'Accessibility', 'handover-reports' ),
+								'label'  => __( 'Accessibility', 'recapkit' ),
 								'unit'   => '',
 								'better' => 'up',
 							),
 							array(
-								'label'  => __( 'Search engine basics', 'handover-reports' ),
+								'label'  => __( 'Search engine basics', 'recapkit' ),
 								'unit'   => '',
 								'better' => 'up',
 							),
 							array(
-								'label'  => __( 'Page weight', 'handover-reports' ),
+								'label'  => __( 'Page weight', 'recapkit' ),
 								'unit'   => 'MB',
 								'better' => 'down',
 							),
@@ -65,26 +65,26 @@ return array(
 			),
 		),
 		array(
-			'title'  => __( 'Findings', 'handover-reports' ),
+			'title'  => __( 'Findings', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'table',
-					'label'  => __( 'Findings', 'handover-reports' ),
-					'config' => array( 'columns' => $handover_items( array( __( 'Area', 'handover-reports' ), __( 'Finding', 'handover-reports' ), __( 'Priority', 'handover-reports' ), __( 'Recommendation', 'handover-reports' ) ) ) ),
+					'label'  => __( 'Findings', 'recapkit' ),
+					'config' => array( 'columns' => $recapkit_items( array( __( 'Area', 'recapkit' ), __( 'Finding', 'recapkit' ), __( 'Priority', 'recapkit' ), __( 'Recommendation', 'recapkit' ) ) ) ),
 				),
 				array(
 					'type'   => 'checklist',
-					'label'  => __( 'Checks', 'handover-reports' ),
+					'label'  => __( 'Checks', 'recapkit' ),
 					'config' => array(
 						'notes' => true,
-						'items' => $handover_items(
+						'items' => $recapkit_items(
 							array(
-								__( 'Secure connection (HTTPS) everywhere', 'handover-reports' ),
-								__( 'Works well on phones', 'handover-reports' ),
-								__( 'Images sized and compressed', 'handover-reports' ),
-								__( 'Software up to date', 'handover-reports' ),
-								__( 'Backups in place', 'handover-reports' ),
-								__( 'Readable text contrast', 'handover-reports' ),
+								__( 'Secure connection (HTTPS) everywhere', 'recapkit' ),
+								__( 'Works well on phones', 'recapkit' ),
+								__( 'Images sized and compressed', 'recapkit' ),
+								__( 'Software up to date', 'recapkit' ),
+								__( 'Backups in place', 'recapkit' ),
+								__( 'Readable text contrast', 'recapkit' ),
 							)
 						),
 					),
@@ -92,21 +92,21 @@ return array(
 			),
 		),
 		array(
-			'title'  => __( 'Screenshots', 'handover-reports' ),
+			'title'  => __( 'Screenshots', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'   => 'images',
-					'label'  => __( 'Screenshots', 'handover-reports' ),
+					'label'  => __( 'Screenshots', 'recapkit' ),
 					'config' => array( 'columns' => 2 ),
 				),
 			),
 		),
 		array(
-			'title'  => __( 'Next steps', 'handover-reports' ),
+			'title'  => __( 'Next steps', 'recapkit' ),
 			'blocks' => array(
 				array(
 					'type'  => 'text',
-					'label' => __( 'Plan', 'handover-reports' ),
+					'label' => __( 'Plan', 'recapkit' ),
 				),
 			),
 		),

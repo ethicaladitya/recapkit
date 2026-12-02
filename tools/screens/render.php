@@ -4,20 +4,20 @@
  * the site by URL) for wp.org screenshots. Run on a test site: wp eval-file render.php <out-dir>
  * Uses a sample template and report it creates and deletes; changes no settings.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
 require_once ABSPATH . 'wp-admin/includes/admin.php';
-require_once HANDOVER_PATH . 'includes/class-handover-builder.php';
+require_once RECAPKIT_PATH . 'includes/class-recapkit-builder.php';
 
-$out = rtrim( (string) ( $args[0] ?? '/tmp/handover-screens' ), '/' );
+$out = rtrim( (string) ( $args[0] ?? '/tmp/recapkit-screens' ), '/' );
 wp_mkdir_p( $out );
 wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );
 
 // Neutral sample branding for the screenshots only (not saved).
 add_filter(
-	'option_handover_settings',
+	'option_recapkit_settings',
 	static function ( $s ) {
 		return array_merge( (array) $s, array( 'company' => 'Northstar Studio', 'logo' => 0, 'accent' => '#2f5bea', 'cover' => 'bold', 'footer' => '© {year} {company}', 'review' => false ) );
 	}
@@ -27,7 +27,7 @@ $page = static function ( $file, $title, $body, array $scripts = array(), $width
 	wp_styles()->done  = array(); // every page is its own document: print the styles and scripts again
 	wp_scripts()->done = array();
 	ob_start();
-	wp_print_styles( array( 'common', 'forms', 'buttons', 'dashicons', 'list-tables', 'edit', 'admin-menu', 'wp-color-picker', 'editor-buttons', 'handover-admin' ) );
+	wp_print_styles( array( 'common', 'forms', 'buttons', 'dashicons', 'list-tables', 'edit', 'admin-menu', 'wp-color-picker', 'editor-buttons', 'recapkit-admin' ) );
 	$styles = ob_get_clean();
 	ob_start();
 	wp_print_scripts( $scripts );
@@ -39,7 +39,7 @@ $page = static function ( $file, $title, $body, array $scripts = array(), $width
 	file_put_contents( $out . '/' . $file, $html );
 	echo $file, "\n";
 };
-wp_register_style( 'handover-admin', HANDOVER_URL . 'assets/css/admin.css', array(), HANDOVER_VERSION );
+wp_register_style( 'recapkit-admin', RECAPKIT_URL . 'assets/css/admin.css', array(), RECAPKIT_VERSION );
 // WordPress registers its colour picker only on admin pages; register it here so the Settings screen draws it.
 if ( ! wp_script_is( 'wp-color-picker', 'registered' ) ) {
 	wp_register_script( 'iris', admin_url( 'js/iris.min.js' ), array( 'jquery-ui-draggable', 'jquery-ui-slider', 'jquery-touch-punch' ), '1.1.1', true );
@@ -47,26 +47,26 @@ if ( ! wp_script_is( 'wp-color-picker', 'registered' ) ) {
 }
 
 // Sample template (care starter) and a filled-in report.
-$tid = Handover_Templates::save( 0, 'Monthly website care', Handover_Templates::starter( 'care' ), true );
-$t   = Handover_Templates::get( $tid );
+$tid = RecapKit_Templates::save( 0, 'Monthly website care', RecapKit_Templates::starter( 'care' ), true );
+$t   = RecapKit_Templates::get( $tid );
 
 // 1. Builder, with the checklist block open.
-$_GET = array( 'page' => 'handover-templates', 'action' => 'edit', 'template' => $tid );
-Handover_Builder::assets( 'handover_report_page_handover-templates' );
+$_GET = array( 'page' => 'recapkit-templates', 'action' => 'edit', 'template' => $tid );
+RecapKit_Builder::assets( 'recapkit_report_page_recapkit-templates' );
 ob_start();
-Handover_Builder::page();
-$page( 'builder.html', 'Template builder', ob_get_clean(), array( 'handover-builder' ) );
+RecapKit_Builder::page();
+$page( 'builder.html', 'Template builder', ob_get_clean(), array( 'recapkit-builder' ) );
 
 // 2. Starters.
 $_GET = array( 'action' => 'new' );
 ob_start();
-Handover_Builder::page();
+RecapKit_Builder::page();
 $page( 'starters.html', 'Add template', ob_get_clean() );
 
 // 3. Report screen: the boxes as wp-admin draws them.
-$rid = wp_insert_post( array( 'post_type' => 'handover_report', 'post_status' => 'publish', 'post_title' => 'Northwind Bakery – Monthly website care' ) );
-update_post_meta( $rid, Handover_Reports::META_TEMPLATE, $tid );
-update_post_meta( $rid, Handover_Reports::META_DEF, wp_slash( array( 'name' => $t['name'], 'cover' => $t['cover'], 'sections' => $t['sections'] ) ) );
+$rid = wp_insert_post( array( 'post_type' => 'recapkit_report', 'post_status' => 'publish', 'post_title' => 'Northwind Bakery – Monthly website care' ) );
+update_post_meta( $rid, RecapKit_Reports::META_TEMPLATE, $tid );
+update_post_meta( $rid, RecapKit_Reports::META_DEF, wp_slash( array( 'name' => $t['name'], 'cover' => $t['cover'], 'sections' => $t['sections'] ) ) );
 $values = array();
 foreach ( $t['sections'] as $s ) {
 	foreach ( $s['blocks'] as $b ) {
@@ -100,21 +100,21 @@ foreach ( $t['sections'] as $s ) {
 		}
 	}
 }
-update_post_meta( $rid, Handover_Reports::META_VALUES, wp_slash( $values ) );
-update_post_meta( $rid, Handover_Reports::META_DETAILS, array( 'client' => 'Northwind Bakery', 'website' => 'https://northwind.example', 'date' => '2026-11-28', 'period' => 'November 2026', 'prepared' => '' ) );
+update_post_meta( $rid, RecapKit_Reports::META_VALUES, wp_slash( $values ) );
+update_post_meta( $rid, RecapKit_Reports::META_DETAILS, array( 'client' => 'Northwind Bakery', 'website' => 'https://northwind.example', 'date' => '2026-11-28', 'period' => 'November 2026', 'prepared' => '' ) );
 $post = get_post( $rid );
 $box  = static function ( $title, $cb ) {
 	ob_start();
 	$cb();
 	return '<div class="postbox"><div class="postbox-header"><h2 class="hndle">' . esc_html( $title ) . '</h2></div><div class="inside">' . ob_get_clean() . '</div></div>';
 };
-$main = $box( 'Client and report', static function () use ( $post ) { Handover_Reports::box_details( $post ); } );
+$main = $box( 'Client and report', static function () use ( $post ) { RecapKit_Reports::box_details( $post ); } );
 foreach ( array_slice( $t['sections'], 0, 2 ) as $section ) {
-	$main .= $box( $section['title'], static function () use ( $post, $section ) { Handover_Reports::box_section( $post, array( 'args' => array( 'section' => $section ) ) ); } );
+	$main .= $box( $section['title'], static function () use ( $post, $section ) { RecapKit_Reports::box_section( $post, array( 'args' => array( 'section' => $section ) ) ); } );
 }
-$side = $box( 'Report', static function () use ( $post ) { Handover_Reports::box_report( $post ); } );
+$side = $box( 'Report', static function () use ( $post ) { RecapKit_Reports::box_report( $post ); } );
 $body = '<div class="wrap"><h1 class="wp-heading-inline">Edit report</h1><div id="poststuff"><div id="post-body" class="metabox-holder columns-2">'
-	. '<div id="post-body-content"><div id="titlediv"><div id="titlewrap"><input type="text" id="title" value="' . esc_attr( $post->post_title ) . '" size="30"></div></div><p class="handover-template-name">Template: Monthly website care</p></div>'
+	. '<div id="post-body-content"><div id="titlediv"><div id="titlewrap"><input type="text" id="title" value="' . esc_attr( $post->post_title ) . '" size="30"></div></div><p class="recapkit-template-name">Template: Monthly website care</p></div>'
 	. '<div id="postbox-container-1" class="postbox-container">' . $side . '</div><div id="postbox-container-2" class="postbox-container">' . $main . '</div></div></div></div>';
 wp_scripts()->done = array();
 ob_start();
@@ -126,11 +126,11 @@ $page( 'report.html', 'Edit report', $body, array(), 'post-php', $editor );
 
 // 4. Settings.
 ob_start();
-Handover_Settings::page();
-$page( 'settings.html', 'Report settings', ob_get_clean(), array( 'handover-settings' ) );
+RecapKit_Settings::page();
+$page( 'settings.html', 'Report settings', ob_get_clean(), array( 'recapkit-settings' ) );
 
 // 5. The PDF, for the first screenshot.
-file_put_contents( $out . '/report.pdf', Handover_PDF::build( Handover_Render::data( $rid ) )->output() );
+file_put_contents( $out . '/report.pdf', RecapKit_PDF::build( RecapKit_Render::data( $rid ) )->output() );
 echo "report.pdf\n";
 
 wp_delete_post( $rid, true );

@@ -2,7 +2,7 @@
 /**
  * What a report prints: its cover details, branding and the sections with the blocks that hold something.
  *
- * @package Handover
+ * @package RecapKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Report data for the template.
  */
-final class Handover_Render {
+final class RecapKit_Render {
 
 	/**
 	 * Everything templates/report.php needs for one report.
@@ -19,10 +19,10 @@ final class Handover_Render {
 	 * @return array
 	 */
 	public static function data( $post_id ) {
-		$def     = Handover_Reports::definition( $post_id );
-		$values  = Handover_Reports::values( $post_id );
-		$details = Handover_Reports::details( $post_id );
-		return self::assemble( (int) $post_id, get_the_title( $post_id ), $def, $values, $details, Handover_Review::is_draft( $post_id ) );
+		$def     = RecapKit_Reports::definition( $post_id );
+		$values  = RecapKit_Reports::values( $post_id );
+		$details = RecapKit_Reports::details( $post_id );
+		return self::assemble( (int) $post_id, get_the_title( $post_id ), $def, $values, $details, RecapKit_Review::is_draft( $post_id ) );
 	}
 
 	/**
@@ -43,7 +43,7 @@ final class Handover_Render {
 			$blocks = array();
 			foreach ( (array) $section['blocks'] as $block ) {
 				$value = $values[ $block['id'] ] ?? null;
-				if ( Handover_Blocks::is_empty( $block, $value ) ) {
+				if ( RecapKit_Blocks::is_empty( $block, $value ) ) {
 					continue;
 				}
 				if ( 'images' === $block['type'] ) {
@@ -66,7 +66,7 @@ final class Handover_Render {
 			}
 		}
 
-		$settings = Handover_Settings::get();
+		$settings = RecapKit_Settings::get();
 		$host     = $details['website'] ? (string) wp_parse_url( $details['website'], PHP_URL_HOST ) : '';
 		$name     = (string) ( $def['name'] ?? '' );
 		$cover    = (string) ( $def['cover'] ?? '' );
@@ -74,7 +74,7 @@ final class Handover_Render {
 		return array(
 			'post_id'  => $post_id,
 			'title'    => (string) $title,
-			'cover'    => '' !== $cover ? $cover : ( '' !== $name ? $name : __( 'Report', 'handover-reports' ) ),
+			'cover'    => '' !== $cover ? $cover : ( '' !== $name ? $name : __( 'Report', 'recapkit' ) ),
 			'template' => $name,
 			'details'  => array(
 				'client'   => $details['client'],
@@ -90,7 +90,7 @@ final class Handover_Render {
 				'logo'    => (int) $settings['logo'],
 				'accent'  => (string) $settings['accent'],
 				'cover'   => (string) $settings['cover'],
-				'footer'  => Handover_Settings::footer(),
+				'footer'  => RecapKit_Settings::footer(),
 			),
 			'sections' => $sections,
 			'images'   => array_values( array_unique( $images ) ),
