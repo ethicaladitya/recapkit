@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:25:46+00:00\n"
+"POT-Creation-Date: 2026-12-08T05:50:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: recapkit\n"
@@ -192,7 +192,7 @@ msgid "%1$s: %2$s"
 msgstr ""
 
 #: includes/class-recapkit-blocks.php:483
-#: includes/class-recapkit.php:216
+#: includes/class-recapkit-reports.php:216
 msgid "Add images"
 msgstr ""
 
@@ -537,7 +537,7 @@ msgstr ""
 
 #: includes/class-recapkit-builder.php:212
 #: includes/class-recapkit-builder.php:313
-#: includes/class-recapkit-transfer.php:111
+#: includes/class-recapkit-transfer.php:117
 msgid "All templates"
 msgstr ""
 
@@ -552,15 +552,15 @@ msgstr ""
 #: includes/class-recapkit-builder.php:241
 #: includes/class-recapkit-builder.php:343
 #: includes/class-recapkit-post-types.php:67
-#: includes/class-recapkit.php:387
-#: includes/class-recapkit-transfer.php:121
+#: includes/class-recapkit-reports.php:387
+#: includes/class-recapkit-transfer.php:127
 msgid "Template"
 msgstr ""
 
 #: includes/class-recapkit-builder.php:232
 #: includes/class-recapkit-builder.php:283
 #: includes/class-recapkit-builder.php:338
-#: includes/class-recapkit-transfer.php:121
+#: includes/class-recapkit-transfer.php:127
 msgid "Sections"
 msgstr ""
 
@@ -741,7 +741,7 @@ msgstr ""
 #: includes/class-recapkit-plugin.php:52
 #: includes/class-recapkit-post-types.php:33
 #: includes/class-recapkit-post-types.php:34
-#: includes/class-recapkit.php:107
+#: includes/class-recapkit-reports.php:107
 msgid "Add report"
 msgstr ""
 
@@ -757,8 +757,8 @@ msgstr ""
 
 #: includes/class-recapkit-post-types.php:30
 #: includes/class-recapkit-render.php:77
-#: includes/class-recapkit.php:225
-#: includes/class-recapkit.php:386
+#: includes/class-recapkit-reports.php:225
+#: includes/class-recapkit-reports.php:386
 #: starters/blank.php:13
 msgid "Report"
 msgstr ""
@@ -789,147 +789,147 @@ msgstr ""
 
 #: includes/class-recapkit-post-types.php:40
 #: includes/class-recapkit-post-types.php:41
-#: includes/class-recapkit.php:375
+#: includes/class-recapkit-reports.php:375
 msgid "Report saved."
 msgstr ""
 
-#: includes/class-recapkit.php:111
+#: includes/class-recapkit-reports.php:111
 msgid "No templates yet"
 msgstr ""
 
-#: includes/class-recapkit.php:113
+#: includes/class-recapkit-reports.php:113
 msgid "A report is made from a template: the sections and blocks your team fills in. Start from a ready-made one or build your own."
 msgstr ""
 
-#: includes/class-recapkit.php:114
+#: includes/class-recapkit-reports.php:114
 msgid "Create a template"
 msgstr ""
 
-#: includes/class-recapkit.php:116
+#: includes/class-recapkit-reports.php:116
 msgid "An administrator needs to create a template first, in Reports › Templates."
 msgstr ""
 
-#: includes/class-recapkit.php:120
+#: includes/class-recapkit-reports.php:120
 msgid "Which template is this report for?"
 msgstr ""
 
 #. translators: %d: number of sections
-#: includes/class-recapkit.php:134
+#: includes/class-recapkit-reports.php:134
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-recapkit.php:138
+#: includes/class-recapkit-reports.php:138
 msgid "Start report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-recapkit.php:142
+#: includes/class-recapkit-reports.php:142
 #, php-format
 msgid "from %s"
 msgstr ""
 
-#: includes/class-recapkit.php:150
+#: includes/class-recapkit-reports.php:150
 msgid "Manage templates"
 msgstr ""
 
-#: includes/class-recapkit.php:161
+#: includes/class-recapkit-reports.php:161
 msgid "You can't add reports."
 msgstr ""
 
-#: includes/class-recapkit.php:165
+#: includes/class-recapkit-reports.php:165
 msgid "That template isn't available."
 msgstr ""
 
-#: includes/class-recapkit.php:217
+#: includes/class-recapkit-reports.php:217
 msgid "Add to report"
 msgstr ""
 
-#: includes/class-recapkit.php:226
+#: includes/class-recapkit-reports.php:226
 msgid "Client and report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-recapkit.php:240
+#: includes/class-recapkit-reports.php:240
 #, php-format
 msgid "Template: %s"
 msgstr ""
 
-#: includes/class-recapkit.php:251
+#: includes/class-recapkit-reports.php:251
 msgid "Save report"
 msgstr ""
 
-#: includes/class-recapkit.php:256
-#: includes/class-recapkit.php:421
+#: includes/class-recapkit-reports.php:256
+#: includes/class-recapkit-reports.php:421
 msgid "Preview"
 msgstr ""
 
-#: includes/class-recapkit.php:256
+#: includes/class-recapkit-reports.php:256
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-recapkit.php:257
+#: includes/class-recapkit-reports.php:257
 #: templates/report.php:156
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-recapkit.php:259
+#: includes/class-recapkit-reports.php:259
 msgid "Preview and PDF show the last saved version."
 msgstr ""
 
-#: includes/class-recapkit.php:262
+#: includes/class-recapkit-reports.php:262
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/class-recapkit.php:272
-#: includes/class-recapkit.php:388
+#: includes/class-recapkit-reports.php:272
+#: includes/class-recapkit-reports.php:388
 msgid "Client"
 msgstr ""
 
-#: includes/class-recapkit.php:272
+#: includes/class-recapkit-reports.php:272
 msgid "Acme Bakery"
 msgstr ""
 
-#: includes/class-recapkit.php:273
-#: includes/class-recapkit.php:389
+#: includes/class-recapkit-reports.php:273
+#: includes/class-recapkit-reports.php:389
 #: templates/report.php:27
 msgid "Website"
 msgstr ""
 
-#: includes/class-recapkit.php:274
-#: includes/class-recapkit.php:390
+#: includes/class-recapkit-reports.php:274
+#: includes/class-recapkit-reports.php:390
 msgid "Report date"
 msgstr ""
 
-#: includes/class-recapkit.php:275
+#: includes/class-recapkit-reports.php:275
 #: templates/report.php:28
 msgid "Period"
 msgstr ""
 
-#: includes/class-recapkit.php:275
+#: includes/class-recapkit-reports.php:275
 msgid "e.g. October 2026"
 msgstr ""
 
-#: includes/class-recapkit.php:276
+#: includes/class-recapkit-reports.php:276
 #: templates/report.php:30
 msgid "Prepared by"
 msgstr ""
 
-#: includes/class-recapkit.php:301
+#: includes/class-recapkit-reports.php:301
 msgid "This section has no blocks."
 msgstr ""
 
-#: includes/class-recapkit.php:370
+#: includes/class-recapkit-reports.php:370
 msgid "Report title (left empty: client and template)"
 msgstr ""
 
-#: includes/class-recapkit.php:422
+#: includes/class-recapkit-reports.php:422
 msgid "PDF"
 msgstr ""
 
-#: includes/class-recapkit.php:439
+#: includes/class-recapkit-reports.php:439
 msgid "You can't view this report."
 msgstr ""
 
@@ -1124,7 +1124,7 @@ msgid "Have a template file from another site?"
 msgstr ""
 
 #: includes/class-recapkit-transfer.php:52
-#: includes/class-recapkit-transfer.php:112
+#: includes/class-recapkit-transfer.php:118
 msgid "Import templates"
 msgstr ""
 
@@ -1137,7 +1137,7 @@ msgid "That file is too large for a template file (1 MB at most)."
 msgstr ""
 
 #: includes/class-recapkit-transfer.php:61
-msgid "That isn't a Handover template file."
+msgid "That isn't a RecapKit template file."
 msgstr ""
 
 #: includes/class-recapkit-transfer.php:62
@@ -1152,37 +1152,37 @@ msgstr ""
 msgid "You can't export templates."
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:115
+#: includes/class-recapkit-transfer.php:121
 msgid "This file has the templates below. Pick the ones to add. They're added as new templates; nothing on this site is replaced."
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:121
+#: includes/class-recapkit-transfer.php:127
 msgid "Blocks"
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:133
+#: includes/class-recapkit-transfer.php:139
 msgid "Add these templates"
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:136
-msgid "Add templates exported from Handover on another site. They're checked and cleaned before anything is added, and you see them first."
+#: includes/class-recapkit-transfer.php:142
+msgid "Add templates exported from RecapKit on another site. They're checked and cleaned before anything is added, and you see them first."
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:140
+#: includes/class-recapkit-transfer.php:146
 msgid "Template file (.json)"
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:142
+#: includes/class-recapkit-transfer.php:148
 msgid "Check the file"
 msgstr ""
 
-#: includes/class-recapkit-transfer.php:172
-#: includes/class-recapkit-transfer.php:232
+#: includes/class-recapkit-transfer.php:178
+#: includes/class-recapkit-transfer.php:239
 msgid "You can't import templates."
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-recapkit-transfer.php:248
+#: includes/class-recapkit-transfer.php:255
 #, php-format
 msgid "%s (imported)"
 msgstr ""
