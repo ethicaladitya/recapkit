@@ -4,7 +4,7 @@ Tags: client report, website report, maintenance report, pdf report, agency
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,9 @@ Drag sections and blocks into place, preview the template with sample content, a
 
 **Reports in minutes.** Pick a template, fill in the client's details and the blocks, preview, download the PDF. Each report keeps the version of the template it was made from, so improving a template never changes reports you've already sent.
 
-**Your brand.** Logo, accent colour, a bold or clean cover, and your own footer on every page.
+**Your brand.** Logo, accent colour, a bold or clean cover, your own footer on every page, and A4 or US Letter paper.
+
+**Make it yours.** Add your own CSS in Settings, or override anything in code: copy the report template into your theme, or use the filters for the report data, each block, the styles, the paper and the file name.
 
 **Optional approval.** Turn on review and reports carry a watermark until an approver signs them off; approved reports are locked.
 
@@ -76,6 +78,23 @@ Your server lacks something the PDF library needs (the PHP mbstring, dom or gd e
 
 Please don't. PDFs get forwarded. Share passwords through a password manager.
 
+= Can I change how the PDF looks? =
+
+Yes, in three ways:
+
+1. **Custom CSS** (Reports › Settings): rules you add there come after RecapKit's own, so they win. Use pt and mm for sizes in PDFs. For example, `.section-head h2 { font-size: 18pt; }`.
+2. **Your own template**: copy `wp-content/plugins/recapkit/templates/report.php` to `recapkit/report.php` in your child theme and edit the copy. RecapKit uses it for every PDF and preview. Plugin updates don't touch it.
+3. **Filters**, in a small plugin or your theme's functions.php:
+
+* `recapkit_report_data` ($data, $post_id): change anything the report shows: cover title, client details, branding, sections and blocks.
+* `recapkit_block_html` ($html, $block, $value, $images): replace or adjust the HTML of one block.
+* `recapkit_report_css` ($css, $data, $web): add CSS in code.
+* `recapkit_report_html` ($html, $data, $web): the finished HTML, just before it becomes a PDF or a preview.
+* `recapkit_pdf_paper` ($size, $data): a4, letter, legal or a5.
+* `recapkit_pdf_filename` ($name, $data): the download's file name.
+* `recapkit_template_file` ($file): load the report template from anywhere.
+* `recapkit_starters` ($starters): add, change or remove the ready-made templates on the Templates screen.
+
 = What happens to my data if I delete the plugin? =
 
 It stays, unless you tick "Delete all reports, templates and settings when the plugin is deleted" in Reports › Settings first.
@@ -89,6 +108,11 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 5. Branding: logo, accent colour, cover style and footer.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: Custom CSS in Settings, added after RecapKit's styles in every PDF and preview.
+* New: paper size setting, A4 or US Letter. The cover adapts to the page.
+* New: override the report template from your theme (recapkit/report.php), and filters for the report data, each block's HTML, CSS, the finished HTML, paper size, file name, template file and starter templates. See the FAQ.
 
 = 1.1.4 =
 * PDF: the details card on the cover now keeps the same margin on both sides.
@@ -116,6 +140,9 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Make reports your own: Custom CSS, US Letter paper, theme template overrides and developer filters.
 
 = 1.1.4 =
 Cleaner PDF layout and an always-visible Save button on long reports.

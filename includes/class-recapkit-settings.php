@@ -30,6 +30,8 @@ final class RecapKit_Settings {
 			'review'      => false,
 			'approvers'   => array(),
 			'watermark'   => __( 'DRAFT', 'recapkit' ),
+			'paper'       => 'a4',
+			'css'         => '',
 			'delete_data' => false,
 		);
 	}
@@ -107,8 +109,22 @@ final class RecapKit_Settings {
 			'review'      => ! empty( $raw['review'] ),
 			'approvers'   => array_values( array_unique( array_slice( $approvers, 0, 50 ) ) ),
 			'watermark'   => RecapKit_Blocks::line( $raw['watermark'] ?? '', 30 ),
+			'paper'       => in_array( $raw['paper'] ?? '', array( 'a4', 'letter' ), true ) ? $raw['paper'] : 'a4',
+			'css'         => self::css( $raw['css'] ?? '' ),
 			'delete_data' => ! empty( $raw['delete_data'] ),
 		);
+	}
+
+	/**
+	 * Custom CSS, cleaned: plain text, no tags, and nothing that could close the style element.
+	 *
+	 * @param mixed $css Posted CSS.
+	 * @return string
+	 */
+	public static function css( $css ) {
+		$css = wp_strip_all_tags( (string) $css );
+		$css = str_replace( array( '</', '<!--', '-->' ), array( '<\\/', '', '' ), $css );
+		return substr( trim( $css ), 0, 20000 );
 	}
 
 	/** The settings page. */
@@ -184,6 +200,23 @@ final class RecapKit_Settings {
 						<td>
 							<input type="text" class="regular-text" id="recapkit-footer" name="<?php echo esc_attr( $name ); ?>[footer]" value="<?php echo esc_attr( $s['footer'] ); ?>" placeholder="<?php echo esc_attr( '© {year} {company}' ); ?>" maxlength="160">
 							<p class="description"><?php esc_html_e( 'At the bottom of every page. {year} and {company} are filled in.', 'recapkit' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Paper size', 'recapkit' ); ?></th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Paper size', 'recapkit' ); ?></legend>
+								<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[paper]" value="a4" <?php checked( $s['paper'], 'a4' ); ?>> <?php esc_html_e( 'A4', 'recapkit' ); ?></label><br>
+								<label><input type="radio" name="<?php echo esc_attr( $name ); ?>[paper]" value="letter" <?php checked( $s['paper'], 'letter' ); ?>> <?php esc_html_e( 'US Letter', 'recapkit' ); ?></label>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="recapkit-css"><?php esc_html_e( 'Custom CSS', 'recapkit' ); ?></label></th>
+						<td>
+							<textarea id="recapkit-css" class="large-text code" rows="8" name="<?php echo esc_attr( $name ); ?>[css]" spellcheck="false" placeholder="<?php echo esc_attr( ".section-head h2 { font-size: 18pt; }\n.ho-table th { background: #f3f4f6; }" ); ?>"><?php echo esc_textarea( $s['css'] ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Added after RecapKit\'s own styles in every PDF and preview, so your rules win. Units like pt and mm work best in PDFs.', 'recapkit' ); ?></p>
 						</td>
 					</tr>
 				</table>

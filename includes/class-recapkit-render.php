@@ -71,7 +71,7 @@ final class RecapKit_Render {
 		$name     = (string) ( $def['name'] ?? '' );
 		$cover    = (string) ( $def['cover'] ?? '' );
 
-		return array(
+		$data = array(
 			'post_id'  => $post_id,
 			'title'    => (string) $title,
 			'cover'    => '' !== $cover ? $cover : ( '' !== $name ? $name : __( 'Report', 'recapkit' ) ),
@@ -96,7 +96,18 @@ final class RecapKit_Render {
 			'images'   => array_values( array_unique( $images ) ),
 			'draft'    => (bool) $draft,
 			'mark'     => (string) $settings['watermark'],
+			'paper'    => (string) $settings['paper'],
+			'css'      => (string) $settings['css'],
 		);
+
+		/**
+		 * Filters everything the report shows (cover, details, branding, sections and blocks) before it is drawn.
+		 *
+		 * @param array $data    Report data.
+		 * @param int   $post_id Report ID, 0 for a template preview.
+		 */
+		$data = apply_filters( 'recapkit_report_data', $data, $post_id );
+		return is_array( $data ) ? $data : array();
 	}
 
 	/**

@@ -101,7 +101,8 @@ final class RecapKit_PDF {
 
 		$dompdf = new \RecapKit\Vendor\Dompdf\Dompdf( $options );
 		$dompdf->loadHtml( self::render_html( $data ), 'UTF-8' );
-		$dompdf->setPaper( 'A4', 'portrait' );
+		$paper = self::paper( $data );
+		$dompdf->setPaper( $paper['size'], 'portrait' );
 		$dompdf->addInfo( 'Title', '' !== $data['title'] ? $data['title'] : $data['cover'] );
 		$dompdf->addInfo( 'Author', $data['brand']['company'] );
 		$dompdf->addInfo( 'Creator', 'RecapKit' );
@@ -178,17 +179,75 @@ final class RecapKit_PDF {
 	 * @return string
 	 */
 	public static function render_html( array $data, $web = false ) {
-		$images = array();
+		$paper   = self::paper( $data );
+		$width   = min( self::CONTENT_W, (int) floor( ( $paper['w'] - 36 ) * 96 / 25.4 ) ); // page less 2 x 18mm margins, at 96 dpi
+		$images  = array();
 		foreach ( $data['images'] as $id ) {
-			$box = self::image_box( $id, self::CONTENT_W, self::IMAGE_H, $web );
+			$box = self::image_box( $id, $width, self::IMAGE_H, $web );
 			if ( $box ) {
 				$images[ $id ] = $box;
 			}
 		}
-		$logo = $data['brand']['logo'] ? self::image_box( $data['brand']['logo'], 220, 64, $web, 'full' ) : null;
+		$logo  = $data['brand']['logo'] ? self::image_box( $data['brand']['logo'], 220, 64, $web, 'full' ) : null;
+		/**
+		 * Extra CSS for the report, added after RecapKit's styles and the Custom CSS setting.
+		 *
+		 * @param string $css  CSS.
+		 * @param array  $data Report data.
+		 * @param bool   $web  True for the browser preview, false for the PDF.
+		 */
+		$css = RecapKit_Settings::css( apply_filters( 'recapkit_report_css', (string) ( $data['css'] ?? '' ), $data, $web ) );
 		ob_start();
-		include RECAPKIT_PATH . 'templates/report.php';
-		return (string) ob_get_clean();
+		include self::template();
+		/**
+		 * Filters the report's finished HTML, before Dompdf draws it or the browser shows it.
+		 *
+		 * @param string $html The HTML.
+		 * @param array  $data Report data.
+		 * @param bool   $web  True for the browser preview, false for the PDF.
+		 */
+		return (string) apply_filters( 'recapkit_report_html', (string) ob_get_clean(), $data, $web );
+	}
+
+	/**
+	 * The report template file: recapkit/report.php in the child or parent theme when there is one, else the
+	 * plugin's own. Filter recapkit_template_file to load one from anywhere else.
+	 *
+	 * @return string
+	 */
+	public static function template() {
+		$own   = RECAPKIT_PATH . 'templates/report.php';
+		$theme = locate_template( array( 'recapkit/report.php' ) );
+		$file  = (string) apply_filters( 'recapkit_template_file', $theme ? $theme : $own );
+		return '' !== $file && is_readable( $file ) && '.php' === substr( $file, -4 ) ? $file : $own;
+	}
+
+	/**
+	 * The paper: Dompdf size name and its width and height in mm (portrait).
+	 *
+	 * @param array $data Report data.
+	 * @return array [ size, w, h ]
+	 */
+	public static function paper( array $data ) {
+		$sizes = array(
+			'a4'     => array( 210, 297 ),
+			'letter' => array( 215.9, 279.4 ),
+			'legal'  => array( 215.9, 355.6 ),
+			'a5'     => array( 148, 210 ),
+		);
+		/**
+		 * Filters the PDF paper size: a4, letter, legal or a5 (portrait).
+		 *
+		 * @param string $size Paper size from Settings.
+		 * @param array  $data Report data.
+		 */
+		$size = strtolower( (string) apply_filters( 'recapkit_pdf_paper', (string) ( $data['paper'] ?? 'a4' ), $data ) );
+		$size = isset( $sizes[ $size ] ) ? $size : 'a4';
+		return array(
+			'size' => $size,
+			'w'    => $sizes[ $size ][0],
+			'h'    => $sizes[ $size ][1],
+		);
 	}
 
 	/**
@@ -254,6 +313,16 @@ final class RecapKit_PDF {
 		$parts = array( '' !== $data['details']['client'] ? $data['details']['client'] : $data['details']['host'], $data['template'] );
 		$slug  = trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( remove_accents( implode( ' ', array_filter( $parts ) ) ) ) ), '-' );
 		$slug  = substr( '' !== $slug ? $slug : 'report-' . (int) $data['post_id'], 0, 80 );
-		return $slug . '-' . ( $data['details']['date_raw'] ? $data['details']['date_raw'] : wp_date( 'Y-m-d' ) ) . '.pdf';
+		$name = $slug . '-' . ( $data['details']['date_raw'] ? $data['details']['date_raw'] : wp_date( 'Y-m-d' ) ) . '.pdf';
+		/**
+		 * Filters the PDF's download name.
+		 *
+		 * @param string $name File name, ending in .pdf.
+		 * @param array  $data Report data.
+		 */
+		$name = (string) apply_filters( 'recapkit_pdf_filename', $name, $data );
+		$name = trim( preg_replace( array( '/[^A-Za-z0-9._-]+/', '/-{2,}/' ), '-', remove_accents( sanitize_file_name( $name ) ) ), '-.' );
+		$name = '' !== $name ? $name : 'report';
+		return '.pdf' === strtolower( substr( $name, -4 ) ) ? $name : $name . '.pdf';
 	}
 }

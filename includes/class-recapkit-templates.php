@@ -166,23 +166,35 @@ final class RecapKit_Templates {
 	 * @return array|null [ name, description, cover, sections ]
 	 */
 	public static function starter( $key ) {
-		if ( ! in_array( $key, self::STARTERS, true ) ) {
-			return null;
-		}
-		$starter = include RECAPKIT_PATH . 'starters/' . $key . '.php';
-		return is_array( $starter ) ? $starter : null;
+		$all = self::starters();
+		return $all[ $key ] ?? null;
 	}
 
-	/** Every starter: key => [ name, description ]. */
+	/**
+	 * Every starter: key => [ name, description, cover, sections ].
+	 *
+	 * Filter recapkit_starters to add, change or remove starters. A starter is the same array as the files in
+	 * starters/; it is cleaned like any template when someone creates a template from it.
+	 *
+	 * @return array
+	 */
 	public static function starters() {
 		$out = array();
 		foreach ( self::STARTERS as $key ) {
-			$starter = self::starter( $key );
-			if ( $starter ) {
+			$starter = include RECAPKIT_PATH . 'starters/' . $key . '.php';
+			if ( is_array( $starter ) ) {
 				$out[ $key ] = $starter;
 			}
 		}
-		return $out;
+		$out   = apply_filters( 'recapkit_starters', $out );
+		$clean = array();
+		foreach ( is_array( $out ) ? $out : array() as $key => $starter ) {
+			$key = sanitize_key( (string) $key );
+			if ( '' !== $key && is_array( $starter ) && '' !== trim( (string) ( $starter['name'] ?? '' ) ) ) {
+				$clean[ $key ] = $starter;
+			}
+		}
+		return $clean;
 	}
 
 	/**
