@@ -736,7 +736,15 @@ final class RecapKit_Blocks {
 				echo '</tr></table>';
 				break;
 		}
-		return (string) ob_get_clean();
+		/**
+		 * Filters one block's HTML in the report.
+		 *
+		 * @param string $html   The block's HTML (values already escaped).
+		 * @param array  $block  Block definition: id, type, label, config.
+		 * @param mixed  $value  The saved value.
+		 * @param array  $images Image boxes (attachment id => [ src, w, h ]).
+		 */
+		return (string) apply_filters( 'recapkit_block_html', (string) ob_get_clean(), $block, $value, $images );
 	}
 
 	/**

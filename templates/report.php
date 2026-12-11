@@ -3,7 +3,10 @@
  * The report: one HTML document for the PDF (Dompdf) and the browser preview.
  *
  * In scope: $data (RecapKit_Render::data()), $images (attachment id => [ src, w, h ]), $logo ([ src, w, h ] or null),
- * $web (true for the browser preview).
+ * $web (true for the browser preview), $paper ([ size, w, h ] in mm) and $css (custom CSS, already cleaned).
+ *
+ * To change this file, copy it to recapkit/report.php in your (child) theme and edit the copy: RecapKit loads it
+ * instead. Keep escaping every value.
  *
  * @package RecapKit
  */
@@ -21,6 +24,11 @@ $recapkit_font   = static function ( $file ) use ( $web ) {
 	return $web ? RECAPKIT_URL . 'assets/fonts/' . $file : 'file://' . RECAPKIT_PATH . 'assets/fonts/' . $file;
 };
 $recapkit_d      = $data['details'];
+$recapkit_pw     = (float) $paper['w'];
+$recapkit_ph     = (float) $paper['h'];
+$recapkit_mm     = static function ( $n ) {
+	return esc_attr( rtrim( rtrim( number_format( (float) $n, 1, '.', '' ), '0' ), '.' ) ) . 'mm';
+};
 $recapkit_rows   = array_filter(
 	array(
 		__( 'Prepared for', 'recapkit' ) => $recapkit_d['client'],
@@ -45,7 +53,7 @@ $recapkit_rows   = array_filter(
 <?php foreach ( array( array( 'Regular', 'normal', 'normal' ), array( 'Bold', 'bold', 'normal' ), array( 'Italic', 'normal', 'italic' ), array( 'BoldItalic', 'bold', 'italic' ) ) as $recapkit_f ) : ?>
 @font-face { font-family: 'Roboto'; src: url('<?php echo esc_attr( $recapkit_font( 'Roboto-' . $recapkit_f[0] . '.ttf' ) ); ?>') format('truetype'); font-weight: <?php echo esc_attr( $recapkit_f[1] ); ?>; font-style: <?php echo esc_attr( $recapkit_f[2] ); ?>; }
 <?php endforeach; ?>
-@page { margin: 22mm 18mm 20mm 18mm; }
+@page { size: <?php echo esc_attr( $paper['size'] ); ?> portrait; margin: 22mm 18mm 20mm 18mm; }
 @page :first { margin: 0; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Roboto', 'DejaVu Sans', sans-serif; font-size: 9.4pt; line-height: 1.55; color: #1f2937; }
@@ -57,23 +65,23 @@ ul, ol { margin: 0 0 6pt; padding-left: 14pt; }
 li { margin-bottom: 2.5pt; }
 
 /* Cover */
-.cover { position: relative; height: 296.6mm; overflow: hidden; page-break-after: always; <?php echo $recapkit_bold ? 'background: ' . esc_attr( $recapkit_accent ) . '; color: ' . esc_attr( $recapkit_on ) . ';' : 'background: #ffffff; color: #111827;'; ?> }
-.cover .stripe { position: absolute; left: 0; top: 0; width: 7mm; height: 296.6mm; background: <?php echo esc_attr( $recapkit_accent ); ?>; }
+.cover { position: relative; height: <?php echo $recapkit_mm( $recapkit_ph - 0.4 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; overflow: hidden; page-break-after: always; <?php echo $recapkit_bold ? 'background: ' . esc_attr( $recapkit_accent ) . '; color: ' . esc_attr( $recapkit_on ) . ';' : 'background: #ffffff; color: #111827;'; ?> }
+.cover .stripe { position: absolute; left: 0; top: 0; width: 7mm; height: <?php echo $recapkit_mm( $recapkit_ph - 0.4 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; background: <?php echo esc_attr( $recapkit_accent ); ?>; }
 .cover .orb { position: absolute; border-radius: 50%; background: <?php echo esc_attr( $recapkit_bold ? RecapKit_Render::tint( $recapkit_accent, 0.12 ) : $recapkit_tint ); ?>; }
 .cover .orb-1 { right: -45mm; top: -45mm; width: 150mm; height: 150mm; }
 .cover .orb-2 { right: 38mm; top: 70mm; width: 34mm; height: 34mm; background: <?php echo esc_attr( $recapkit_bold ? RecapKit_Render::tint( $recapkit_accent, 0.22 ) : $recapkit_soft ); ?>; }
 .cover .brand { position: absolute; left: 22mm; top: 20mm; }
 .cover .brand .logo { display: inline-block; <?php echo $recapkit_bold ? 'background: #ffffff; padding: 7pt 10pt; border-radius: 6pt;' : ''; ?> }
 .cover .brand .name { font-size: 12pt; font-weight: bold; letter-spacing: 0.2pt; }
-.cover .main { position: absolute; left: 22mm; top: 92mm; width: 160mm; }
+.cover .main { position: absolute; left: 22mm; top: <?php echo $recapkit_mm( $recapkit_ph * 0.31 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; width: <?php echo $recapkit_mm( $recapkit_pw - 50 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; }
 .cover .label { font-size: 8pt; font-weight: bold; letter-spacing: 1.6pt; text-transform: uppercase; <?php echo $recapkit_bold ? 'opacity: 0.8;' : 'color: ' . esc_attr( $recapkit_accent ) . ';'; ?> }
 .cover h1 { font-size: 34pt; line-height: 1.08; margin: 8pt 0 10pt; font-weight: bold; }
 .cover .who { font-size: 13pt; <?php echo $recapkit_bold ? 'opacity: 0.9;' : 'color: #4b5563;'; ?> }
-.cover .card { position: absolute; left: 22mm; top: 214mm; width: 154.7mm; /* 166mm less 2 x 16pt padding: Dompdf adds padding to the width here */ background: #ffffff; color: #111827; border-radius: 10pt; padding: 14pt 16pt; <?php echo $recapkit_bold ? '' : 'border: 0.7pt solid #e5e7eb;'; ?> }
+.cover .card { position: absolute; left: 22mm; top: <?php echo $recapkit_mm( $recapkit_ph - 83 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; width: <?php echo $recapkit_mm( $recapkit_pw - 44 - 11.3 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; /* page less 2 x 22mm margins and 2 x 16pt padding: Dompdf adds padding to the width here */ background: #ffffff; color: #111827; border-radius: 10pt; padding: 14pt 16pt; <?php echo $recapkit_bold ? '' : 'border: 0.7pt solid #e5e7eb;'; ?> }
 .cover .card td { vertical-align: top; padding: 0 12pt 0 0; }
 .cover .card .k { font-size: 6.6pt; letter-spacing: 1pt; text-transform: uppercase; color: #6b7280; margin-bottom: 2pt; }
 .cover .card .v { font-size: 9pt; font-weight: bold; color: #111827; }
-.cover .foot { position: absolute; left: 22mm; top: 280mm; font-size: 7pt; <?php echo $recapkit_bold ? 'opacity: 0.75;' : 'color: #6b7280;'; ?> }
+.cover .foot { position: absolute; left: 22mm; top: <?php echo $recapkit_mm( $recapkit_ph - 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; font-size: 7pt; <?php echo $recapkit_bold ? 'opacity: 0.75;' : 'color: #6b7280;'; ?> }
 
 /* Sections */
 .section { margin: 0 0 16pt; }
@@ -133,12 +141,12 @@ html { background: #e5e7eb; }
 body { padding: 64px 16px 40px; }
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 18px; background: #111827; color: #f9fafb; font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .bar a { color: #111827; background: #ffffff; border-radius: 4px; padding: 6px 12px; font-weight: 600; }
-.sheet { width: 210mm; max-width: 100%; margin: 0 auto 24px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.cover { height: auto; min-height: 296.6mm; }
+.sheet { width: <?php echo $recapkit_mm( $recapkit_pw ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; max-width: 100%; margin: 0 auto 24px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.cover { height: auto; min-height: <?php echo $recapkit_mm( $recapkit_ph - 0.4 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; }
 .sheet-body { padding: 22mm 18mm 20mm; }
-.cover .card { width: 166mm; max-width: calc(100% - 44mm); }
+.cover .card { width: <?php echo $recapkit_mm( $recapkit_pw - 44 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; max-width: calc(100% - 44mm); }
 .ho-pill, .ho-change { top: 0; vertical-align: middle; }
-.draft-note { margin: 0 auto 12px; width: 210mm; max-width: 100%; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 4px; padding: 8px 12px; font: 13px/1.4 sans-serif; }
+.draft-note { margin: 0 auto 12px; width: <?php echo $recapkit_mm( $recapkit_pw ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $recapkit_mm ?>; max-width: 100%; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 4px; padding: 8px 12px; font: 13px/1.4 sans-serif; }
 @media (max-width: 820px) {
 	.cover { min-height: 0; padding-bottom: 24px; }
 	.cover .brand, .cover .main, .cover .card, .cover .foot { position: static; width: auto; margin: 20px 20px 0; }
@@ -147,6 +155,11 @@ body { padding: 64px 16px 40px; }
 	.cover .card td { display: block; padding: 0 0 8px; }
 }
 @media print { .bar, .draft-note { display: none; } html, body { background: none; padding: 0; } .sheet { box-shadow: none; margin: 0; } }
+<?php endif; ?>
+<?php if ( '' !== $css ) : ?>
+/* Custom CSS */
+<?php echo $css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- cleaned by RecapKit_Settings::css(): no tags, nothing can close the style element ?>
+
 <?php endif; ?>
 </style>
 </head>
