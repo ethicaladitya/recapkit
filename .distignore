@@ -27,3 +27,4 @@ node_modules
 /vendor-prefixed/dompdf/dompdf/lib/fonts/mustRead.html
 /.wordpress-org
 /docs
+/.studio

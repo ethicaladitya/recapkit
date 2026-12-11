@@ -3,7 +3,7 @@
  * Plugin Name:       RecapKit – Client & Website Reports for Agencies
  * Plugin URI:        https://github.com/ethicaladitya/recapkit
  * Description:       Build report templates from simple blocks, fill them in for each client and send a branded PDF.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Aditya Shah
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RECAPKIT_VERSION', '1.1.3' );
+define( 'RECAPKIT_VERSION', '1.1.4' );
 define( 'RECAPKIT_FILE', __FILE__ );
 define( 'RECAPKIT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'RECAPKIT_URL', plugin_dir_url( __FILE__ ) );

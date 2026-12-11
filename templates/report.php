@@ -69,7 +69,7 @@ li { margin-bottom: 2.5pt; }
 .cover .label { font-size: 8pt; font-weight: bold; letter-spacing: 1.6pt; text-transform: uppercase; <?php echo $recapkit_bold ? 'opacity: 0.8;' : 'color: ' . esc_attr( $recapkit_accent ) . ';'; ?> }
 .cover h1 { font-size: 34pt; line-height: 1.08; margin: 8pt 0 10pt; font-weight: bold; }
 .cover .who { font-size: 13pt; <?php echo $recapkit_bold ? 'opacity: 0.9;' : 'color: #4b5563;'; ?> }
-.cover .card { position: absolute; left: 22mm; top: 214mm; width: 166mm; background: #ffffff; color: #111827; border-radius: 10pt; padding: 14pt 16pt; <?php echo $recapkit_bold ? '' : 'border: 0.7pt solid #e5e7eb;'; ?> }
+.cover .card { position: absolute; left: 22mm; top: 214mm; width: 154.7mm; /* 166mm less 2 x 16pt padding: Dompdf adds padding to the width here */ background: #ffffff; color: #111827; border-radius: 10pt; padding: 14pt 16pt; <?php echo $recapkit_bold ? '' : 'border: 0.7pt solid #e5e7eb;'; ?> }
 .cover .card td { vertical-align: top; padding: 0 12pt 0 0; }
 .cover .card .k { font-size: 6.6pt; letter-spacing: 1pt; text-transform: uppercase; color: #6b7280; margin-bottom: 2pt; }
 .cover .card .v { font-size: 9pt; font-weight: bold; color: #111827; }
@@ -94,7 +94,7 @@ tr, .ho-callout, .ho-images td, .ho-signoff td { page-break-inside: avoid; }
 .ho-checklist td { padding: 5pt 0; border-bottom: 0.6pt solid #f0f1f3; vertical-align: top; }
 .ho-checklist .ho-check-state { width: 82pt; padding: 6.5pt 8pt 4pt 0; }
 .ho-check-note { color: #6b7280; font-size: 8.4pt; margin-top: 1pt; }
-.ho-pill { display: inline-block; font-size: 7pt; font-weight: bold; line-height: 1; letter-spacing: 0.3pt; border-radius: 8pt; padding: 3.5pt 7pt; }
+.ho-pill { display: inline-block; font-size: 7pt; font-weight: bold; line-height: 1; letter-spacing: 0.3pt; border-radius: 8pt; padding: 3.5pt 7pt; position: relative; top: 2pt; }
 .ho-pill-done { background: #dcfce7; color: #166534; }
 .ho-pill-todo { background: #fef3c7; color: #92400e; }
 .ho-pill-na { background: #f3f4f6; color: #4b5563; }
@@ -105,7 +105,7 @@ tr, .ho-callout, .ho-images td, .ho-signoff td { page-break-inside: avoid; }
 .ho-num { text-align: right; white-space: nowrap; }
 th.ho-num { text-align: right; }
 .ho-strong { font-weight: bold; color: #111827; }
-.ho-change { display: inline-block; font-size: 7.6pt; font-weight: bold; line-height: 1; border-radius: 8pt; padding: 3pt 6pt; }
+.ho-change { display: inline-block; font-size: 7.6pt; font-weight: bold; line-height: 1; border-radius: 8pt; padding: 3pt 6pt; position: relative; top: 2pt; }
 .ho-change-good { background: #dcfce7; color: #166534; }
 .ho-change-bad { background: #fee2e2; color: #991b1b; }
 .ho-change-flat { background: #f3f4f6; color: #4b5563; }
@@ -136,6 +136,8 @@ body { padding: 64px 16px 40px; }
 .sheet { width: 210mm; max-width: 100%; margin: 0 auto 24px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .cover { height: auto; min-height: 296.6mm; }
 .sheet-body { padding: 22mm 18mm 20mm; }
+.cover .card { width: 166mm; max-width: calc(100% - 44mm); }
+.ho-pill, .ho-change { top: 0; vertical-align: middle; }
 .draft-note { margin: 0 auto 12px; width: 210mm; max-width: 100%; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 4px; padding: 8px 12px; font: 13px/1.4 sans-serif; }
 @media (max-width: 820px) {
 	.cover { min-height: 0; padding-bottom: 24px; }
