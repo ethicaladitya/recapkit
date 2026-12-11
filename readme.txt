@@ -2,9 +2,9 @@
 Contributors: ethicaladitya
 Tags: client report, website report, maintenance report, pdf report, agency
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,12 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 
 == Changelog ==
 
+= 1.1.4 =
+* PDF: the details card on the cover now keeps the same margin on both sides.
+* PDF: status and change badges line up with the text of their row.
+* The Report box with the Save button stays in view while you scroll a long report.
+* Tested with WordPress 7.2.
+
 = 1.1.3 =
 * New name: RecapKit.
 * The import screen now checks a nonce before showing an uploaded file's templates.
@@ -110,6 +116,9 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+Cleaner PDF layout and an always-visible Save button on long reports.
 
 = 1.1.3 =
 New name, RecapKit, and a security hardening on template import.
