@@ -112,6 +112,7 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 3. Filling in a report from its template.
 4. Starting a template from blank or a ready-made one.
 5. Branding: logo, accent colour, cover style and footer.
+6. Start next report: the same client and template, with the period moved on and a fresh draft status.
 
 == Changelog ==
 

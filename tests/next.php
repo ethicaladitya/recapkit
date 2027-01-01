@@ -102,6 +102,10 @@ $ok( 'auto-draft' === get_post_status( $nid ), 'kept only once saved (auto-draft
 $ok( array( 'Acme', 'https://acme.example', 'Studio' ) === array( $d['client'], $d['website'], $d['prepared'] ), 'client details carried over' );
 $ok( 'December 2026' === $d['period'] && wp_date( 'Y-m-d' ) === $d['date'], 'period moved on, date is today' );
 $ok( 'Acme \\ Co – December 2026' === get_post_field( 'post_title', $nid, 'raw' ), 'period in the title moved on: ' . get_post_field( 'post_title', $nid, 'raw' ) );
+$screen             = clone get_post( $nid );
+$screen->post_title = ''; // what WordPress does to an auto-draft on its edit screen
+RecapKit_Reports::show_next_title( $screen );
+$ok( 'Acme \\ Co – December 2026' === $screen->post_title, 'that title shows on the edit screen before the first save' );
 $ok( $tid === (int) get_post_meta( $nid, RecapKit_Reports::META_TEMPLATE, true ) && RecapKit_Reports::definition( $nid ) === RecapKit_Reports::definition( $rid ), 'template carried over' );
 $ok( $values['b_facts'] === $v['b_facts'] && $values['b_links'] === $v['b_links'], 'details and links carried over' );
 $ok( array( 'load' => array( 'b' => '1.2', 'a' => '' ), 'seen' => array( 'b' => '100', 'a' => '' ) ) === $v['b_metrics'], 'after becomes before (an empty after keeps the before)' );

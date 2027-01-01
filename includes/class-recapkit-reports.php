@@ -38,6 +38,7 @@ final class RecapKit_Reports {
 		add_action( 'manage_' . RecapKit_Post_Types::REPORT . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 		add_filter( 'post_row_actions', array( __CLASS__, 'row_actions' ), 10, 2 );
 		add_filter( 'enter_title_here', array( __CLASS__, 'title_placeholder' ), 10, 2 );
+		add_action( 'edit_form_top', array( __CLASS__, 'show_next_title' ) );
 		add_action( 'edit_form_after_title', array( __CLASS__, 'after_title' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'next_notice' ) );
 		add_filter( 'post_updated_messages', array( __CLASS__, 'messages' ) );
@@ -339,6 +340,13 @@ final class RecapKit_Reports {
 		}
 		wp_safe_redirect( admin_url( 'post.php?post=' . $id . '&action=edit&recapkit_next=1' ) );
 		exit;
+	}
+
+	/** WordPress empties an auto-draft's title on its edit screen: show the one create_next() gave it. */
+	public static function show_next_title( $post ) {
+		if ( RecapKit_Post_Types::REPORT === $post->post_type && 'auto-draft' === $post->post_status ) {
+			$post->post_title = get_post_field( 'post_title', $post->ID, 'raw' );
+		}
 	}
 
 	/** Says what was carried over, on the new report until its first save. */
