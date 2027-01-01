@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T10:50:52+00:00\n"
+"POT-Creation-Date: 2027-01-01T11:01:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: recapkit\n"
@@ -192,7 +192,7 @@ msgid "%1$s: %2$s"
 msgstr ""
 
 #: includes/class-recapkit-blocks.php:483
-#: includes/class-recapkit-reports.php:375
+#: includes/class-recapkit-reports.php:392
 msgid "Add images"
 msgstr ""
 
@@ -552,7 +552,7 @@ msgstr ""
 #: includes/class-recapkit-builder.php:241
 #: includes/class-recapkit-builder.php:343
 #: includes/class-recapkit-post-types.php:67
-#: includes/class-recapkit-reports.php:550
+#: includes/class-recapkit-reports.php:567
 #: includes/class-recapkit-transfer.php:127
 msgid "Template"
 msgstr ""
@@ -757,8 +757,8 @@ msgstr ""
 
 #: includes/class-recapkit-post-types.php:30
 #: includes/class-recapkit-render.php:77
-#: includes/class-recapkit-reports.php:384
-#: includes/class-recapkit-reports.php:549
+#: includes/class-recapkit-reports.php:401
+#: includes/class-recapkit-reports.php:566
 #: starters/blank.php:13
 msgid "Report"
 msgstr ""
@@ -789,7 +789,7 @@ msgstr ""
 
 #: includes/class-recapkit-post-types.php:40
 #: includes/class-recapkit-post-types.php:41
-#: includes/class-recapkit-reports.php:538
+#: includes/class-recapkit-reports.php:555
 msgid "Report saved."
 msgstr ""
 
@@ -843,110 +843,114 @@ msgstr ""
 msgid "That template isn't available."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:335
+#: includes/class-recapkit-reports.php:349
+msgid "This report is in the Trash. Restore it before starting the next one."
+msgstr ""
+
+#: includes/class-recapkit-reports.php:352
 msgid "Save this report before starting the next one."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:357
-msgid "This is the next report for the same client. Client details, plan details and links are carried over, and last time's \"after\" numbers are now the \"before\" ones. Texts, checklists, tables and sign-off start fresh. Check the period, fill it in and save."
+#: includes/class-recapkit-reports.php:374
+msgid "This is the next report for the same client. The client details and links are carried over, and last time's \"after\" numbers are now the \"before\" ones. Plan and other details, texts, checklists, tables, images and sign-off start empty or from the template. Check the title, period and links, then fill it in and save."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:376
+#: includes/class-recapkit-reports.php:393
 msgid "Add to report"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:385
+#: includes/class-recapkit-reports.php:402
 msgid "Client and report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-recapkit-reports.php:399
+#: includes/class-recapkit-reports.php:416
 #, php-format
 msgid "Template: %s"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:410
+#: includes/class-recapkit-reports.php:427
 msgid "Save report"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:415
-#: includes/class-recapkit-reports.php:584
+#: includes/class-recapkit-reports.php:432
+#: includes/class-recapkit-reports.php:601
 msgid "Preview"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:415
+#: includes/class-recapkit-reports.php:432
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:416
+#: includes/class-recapkit-reports.php:433
 #: templates/report.php:171
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:418
+#: includes/class-recapkit-reports.php:435
 msgid "Preview and PDF show the last saved version."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:420
-#: includes/class-recapkit-reports.php:587
+#: includes/class-recapkit-reports.php:437
+#: includes/class-recapkit-reports.php:604
 msgid "Start next report"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:421
+#: includes/class-recapkit-reports.php:438
 msgid "Same client and template, for the next period. This report stays as it is."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:425
+#: includes/class-recapkit-reports.php:442
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:435
-#: includes/class-recapkit-reports.php:551
+#: includes/class-recapkit-reports.php:452
+#: includes/class-recapkit-reports.php:568
 msgid "Client"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:435
+#: includes/class-recapkit-reports.php:452
 msgid "Acme Bakery"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:436
-#: includes/class-recapkit-reports.php:552
+#: includes/class-recapkit-reports.php:453
+#: includes/class-recapkit-reports.php:569
 #: templates/report.php:35
 msgid "Website"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:437
-#: includes/class-recapkit-reports.php:553
+#: includes/class-recapkit-reports.php:454
+#: includes/class-recapkit-reports.php:570
 msgid "Report date"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:438
+#: includes/class-recapkit-reports.php:455
 #: templates/report.php:36
 msgid "Period"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:438
+#: includes/class-recapkit-reports.php:455
 msgid "e.g. October 2026"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:439
+#: includes/class-recapkit-reports.php:456
 #: templates/report.php:38
 msgid "Prepared by"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:464
+#: includes/class-recapkit-reports.php:481
 msgid "This section has no blocks."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:533
+#: includes/class-recapkit-reports.php:550
 msgid "Report title (left empty: client and template)"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:585
+#: includes/class-recapkit-reports.php:602
 msgid "PDF"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:605
+#: includes/class-recapkit-reports.php:622
 msgid "You can't view this report."
 msgstr ""
 

@@ -225,8 +225,7 @@ final class RecapKit_Reports {
 		$details = self::details( $post_id );
 		$period  = self::next_period( $details['period'] );
 		$title   = get_post_field( 'post_title', $post_id, 'raw' );
-		// Keep a title that names the period, moved on; any other is made again from client and template on the first save.
-		$title = '' !== $period && false !== strpos( $title, $details['period'] ) ? str_replace( $details['period'], $period, $title ) : '';
+		$title   = '' !== $period ? self::next_title( $title, $details['period'], $period ) : '';
 
 		$id = wp_insert_post(
 			array(
@@ -250,8 +249,24 @@ final class RecapKit_Reports {
 	}
 
 	/**
-	 * What the next report starts with. Details and links stay, and each "after" number becomes the new "before".
-	 * Everything that describes one period (texts, checklists, tables, images, highlights, code, sign-off) starts again.
+	 * The title with its period moved on, or '' when it doesn't name the period or names it inside a longer date
+	 * ("2026-11-30", "30 November 2026"). An empty title is made again from client and template on the first save.
+	 */
+	private static function next_title( $title, $old, $period ) {
+		$next = (string) preg_replace_callback(
+			'/(?<![\\pL\\d])(?<!\\d[\\s.\\/-])(?<!\\d[.,]\\s)(?<!\\d(?:st|nd|rd|th)\\s)' . preg_quote( $old, '/' ) . '(?![\\pL\\d]|[.\\/-]\\d)/u',
+			static function () use ( $period ) {
+				return $period;
+			},
+			$title
+		);
+		return $next === $title || false !== strpos( $next, $old ) ? '' : $next;
+	}
+
+	/**
+	 * What the next report starts with. Links stay, and each "after" number becomes the new "before". Everything else
+	 * starts again: a details row can hold this month's hours as easily as the client's plan, and nothing in a template
+	 * says which, so an old value is never carried over unseen.
 	 */
 	private static function next_values( array $def, array $old, array $values ) {
 		$types = array();
@@ -265,14 +280,13 @@ final class RecapKit_Reports {
 			foreach ( $section['blocks'] as $block ) {
 				$same  = ( $types[ $block['id'] ] ?? '' ) === $block['type'];
 				$value = $same ? ( $values[ $block['id'] ] ?? null ) : null;
-				if ( $same && in_array( $block['type'], array( 'facts', 'links' ), true ) ) {
+				if ( $same && 'links' === $block['type'] ) {
 					$value = RecapKit_Blocks::sanitize_value( $block, $value );
 				} elseif ( $same && 'metrics' === $block['type'] ) {
 					$moved = array();
 					foreach ( (array) $value as $metric => $pair ) {
-						$after            = (string) ( $pair['a'] ?? '' );
 						$moved[ $metric ] = array(
-							'b' => '' !== $after ? $after : (string) ( $pair['b'] ?? '' ),
+							'b' => (string) ( $pair['a'] ?? '' ),
 							'a' => '',
 						);
 					}
@@ -331,6 +345,9 @@ final class RecapKit_Reports {
 	/** "Next report": creates it and opens it. */
 	public static function handle_next() {
 		$post_id = self::requested_report( 'recapkit_next' );
+		if ( 'trash' === get_post_status( $post_id ) ) {
+			wp_die( esc_html__( 'This report is in the Trash. Restore it before starting the next one.', 'recapkit' ), 400 );
+		}
 		if ( ! self::can_start_next( get_post( $post_id ) ) ) {
 			wp_die( esc_html__( 'Save this report before starting the next one.', 'recapkit' ), 400 );
 		}
@@ -354,7 +371,7 @@ final class RecapKit_Reports {
 		if ( ! isset( $_GET['recapkit_next'] ) || ! RecapKit_Plugin::is_screen() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only
 			return;
 		}
-		echo '<div class="notice notice-info"><p>' . esc_html__( 'This is the next report for the same client. Client details, plan details and links are carried over, and last time\'s "after" numbers are now the "before" ones. Texts, checklists, tables and sign-off start fresh. Check the period, fill it in and save.', 'recapkit' ) . '</p></div>';
+		echo '<div class="notice notice-info"><p>' . esc_html__( 'This is the next report for the same client. The client details and links are carried over, and last time\'s "after" numbers are now the "before" ones. Plan and other details, texts, checklists, tables, images and sign-off start empty or from the template. Check the title, period and links, then fill it in and save.', 'recapkit' ) . '</p></div>';
 	}
 
 	/* ------------------------------------------------------------------ edit screen */
