@@ -24,6 +24,7 @@ final class RecapKit_Reports {
 	/** Hooks. */
 	public static function init() {
 		add_action( 'admin_post_recapkit_new_report', array( __CLASS__, 'handle_new' ) );
+		add_action( 'admin_post_recapkit_next', array( __CLASS__, 'handle_next' ) );
 		add_action( 'admin_post_recapkit_preview', array( __CLASS__, 'handle_preview' ) );
 		add_action( 'admin_post_recapkit_pdf', array( __CLASS__, 'handle_pdf' ) );
 		if ( ! is_admin() ) {
@@ -37,7 +38,9 @@ final class RecapKit_Reports {
 		add_action( 'manage_' . RecapKit_Post_Types::REPORT . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 		add_filter( 'post_row_actions', array( __CLASS__, 'row_actions' ), 10, 2 );
 		add_filter( 'enter_title_here', array( __CLASS__, 'title_placeholder' ), 10, 2 );
+		add_action( 'edit_form_top', array( __CLASS__, 'show_next_title' ) );
 		add_action( 'edit_form_after_title', array( __CLASS__, 'after_title' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'next_notice' ) );
 		add_filter( 'post_updated_messages', array( __CLASS__, 'messages' ) );
 		add_filter( 'wp_insert_post_data', array( __CLASS__, 'saved_status' ), 10, 2 );
 	}
@@ -198,6 +201,179 @@ final class RecapKit_Reports {
 		exit;
 	}
 
+	/* ------------------------------------------------------------------ the next period's report */
+
+	/**
+	 * Starts the next period's report from a saved one and returns its id. The old report is only read.
+	 *
+	 * Like any new report it follows the template as it is now; if that was deleted or switched off, the old report's
+	 * own copy is used. Nothing of the review is carried over, so it starts as a draft.
+	 *
+	 * @return int|WP_Error
+	 */
+	public static function create_next( $post_id ) {
+		$def      = self::definition( $post_id );
+		$old      = $def;
+		$template = RecapKit_Templates::get( (int) get_post_meta( $post_id, self::META_TEMPLATE, true ) );
+		if ( $template && $template['active'] ) {
+			$def = array(
+				'name'     => $template['name'],
+				'cover'    => $template['cover'],
+				'sections' => $template['sections'],
+			);
+		}
+		$details = self::details( $post_id );
+		$period  = self::next_period( $details['period'] );
+		$title   = get_post_field( 'post_title', $post_id, 'raw' );
+		$title   = '' !== $period ? self::next_title( $title, $details['period'], $period ) : '';
+
+		$id = wp_insert_post(
+			array(
+				'post_type'   => RecapKit_Post_Types::REPORT,
+				'post_status' => 'auto-draft', // as in handle_new(): a real report on its first save
+				'post_title'  => wp_slash( $title ),
+				'post_author' => get_current_user_id(),
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
+		$details['date']   = wp_date( 'Y-m-d' );
+		$details['period'] = $period;
+		update_post_meta( $id, self::META_TEMPLATE, (int) get_post_meta( $post_id, self::META_TEMPLATE, true ) );
+		update_post_meta( $id, self::META_DEF, wp_slash( $def ) );
+		update_post_meta( $id, self::META_VALUES, wp_slash( self::next_values( $def, $old, self::values( $post_id ) ) ) );
+		update_post_meta( $id, self::META_DETAILS, wp_slash( $details ) );
+		return $id;
+	}
+
+	/**
+	 * The title with its period moved on, or '' when it doesn't name the period or names it inside a longer date
+	 * ("2026-11-30", "30 November 2026"). An empty title is made again from client and template on the first save.
+	 */
+	private static function next_title( $title, $old, $period ) {
+		$next = (string) preg_replace_callback(
+			'/(?<![\\pL\\d])(?<!\\d[\\s.\\/-])(?<!\\d[.,]\\s)(?<!\\d(?:st|nd|rd|th)\\s)' . preg_quote( $old, '/' ) . '(?![\\pL\\d]|[.\\/-]\\d)/u',
+			static function () use ( $period ) {
+				return $period;
+			},
+			$title
+		);
+		return $next === $title || false !== strpos( $next, $old ) ? '' : $next;
+	}
+
+	/**
+	 * What the next report starts with. Links stay, and each "after" number becomes the new "before". Everything else
+	 * starts again: a details row can hold this month's hours as easily as the client's plan, and nothing in a template
+	 * says which, so an old value is never carried over unseen.
+	 */
+	private static function next_values( array $def, array $old, array $values ) {
+		$types = array();
+		foreach ( $old['sections'] as $section ) {
+			foreach ( $section['blocks'] as $block ) {
+				$types[ $block['id'] ] = $block['type'];
+			}
+		}
+		$next = array();
+		foreach ( $def['sections'] as $section ) {
+			foreach ( $section['blocks'] as $block ) {
+				$same  = ( $types[ $block['id'] ] ?? '' ) === $block['type'];
+				$value = $same ? ( $values[ $block['id'] ] ?? null ) : null;
+				if ( $same && 'links' === $block['type'] ) {
+					$value = RecapKit_Blocks::sanitize_value( $block, $value );
+				} elseif ( $same && 'metrics' === $block['type'] ) {
+					$moved = array();
+					foreach ( (array) $value as $metric => $pair ) {
+						$moved[ $metric ] = array(
+							'b' => (string) ( $pair['a'] ?? '' ),
+							'a' => '',
+						);
+					}
+					$value = RecapKit_Blocks::sanitize_value( $block, $moved );
+				} else {
+					$value = RecapKit_Blocks::default_value( $block );
+				}
+				if ( null !== $value && array() !== $value && '' !== $value ) {
+					$next[ $block['id'] ] = $value;
+				}
+			}
+		}
+		return $next;
+	}
+
+	/**
+	 * The period after "November 2026", "Nov 2026", "2026-11" or "Q4 2026", written the same way. Months are matched in
+	 * the site's language and in English. Anything else gives '' for the writer to fill in.
+	 */
+	public static function next_period( $period ) {
+		global $wp_locale;
+		$period = trim( (string) $period );
+		if ( preg_match( '/^(\d{4})-(0[1-9]|1[0-2])$/', $period, $m ) ) {
+			return 12 === (int) $m[2] ? ( (int) $m[1] + 1 ) . '-01' : sprintf( '%s-%02d', $m[1], (int) $m[2] + 1 );
+		}
+		if ( ! preg_match( '/^(.+?)([\s,]+)(\d{4})$/u', $period, $m ) ) {
+			return '';
+		}
+		$english = array( 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' );
+		$short   = static function ( $name ) {
+			return substr( $name, 0, 3 );
+		};
+		$lists   = array(
+			array( 'Q1', 'Q2', 'Q3', 'Q4' ),
+			array_values( $wp_locale->month ),
+			array_values( $wp_locale->month_abbrev ),
+			$english,
+			array_map( $short, $english ),
+		);
+		foreach ( $lists as $names ) {
+			foreach ( $names as $i => $name ) {
+				if ( 0 === strcasecmp( $name, $m[1] ) ) {
+					$last = count( $names ) - 1 === $i;
+					return $names[ $last ? 0 : $i + 1 ] . $m[2] . ( (int) $m[3] + ( $last ? 1 : 0 ) );
+				}
+			}
+		}
+		return '';
+	}
+
+	/** Can the current user start the next report from this one? It must be saved and theirs to edit. */
+	private static function can_start_next( $post ) {
+		return ! in_array( $post->post_status, array( 'auto-draft', 'trash' ), true ) && current_user_can( 'edit_posts' ) && current_user_can( 'edit_post', $post->ID );
+	}
+
+	/** "Next report": creates it and opens it. */
+	public static function handle_next() {
+		$post_id = self::requested_report( 'recapkit_next' );
+		if ( 'trash' === get_post_status( $post_id ) ) {
+			wp_die( esc_html__( 'This report is in the Trash. Restore it before starting the next one.', 'recapkit' ), 400 );
+		}
+		if ( ! self::can_start_next( get_post( $post_id ) ) ) {
+			wp_die( esc_html__( 'Save this report before starting the next one.', 'recapkit' ), 400 );
+		}
+		$id = self::create_next( $post_id );
+		if ( is_wp_error( $id ) ) {
+			wp_die( esc_html( $id->get_error_message() ) );
+		}
+		wp_safe_redirect( admin_url( 'post.php?post=' . $id . '&action=edit&recapkit_next=1' ) );
+		exit;
+	}
+
+	/** WordPress empties an auto-draft's title on its edit screen: show the one create_next() gave it. */
+	public static function show_next_title( $post ) {
+		if ( RecapKit_Post_Types::REPORT === $post->post_type && 'auto-draft' === $post->post_status ) {
+			$post->post_title = get_post_field( 'post_title', $post->ID, 'raw' );
+		}
+	}
+
+	/** Says what was carried over, on the new report until its first save. */
+	public static function next_notice() {
+		if ( ! isset( $_GET['recapkit_next'] ) || ! RecapKit_Plugin::is_screen() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only
+			return;
+		}
+		echo '<div class="notice notice-info"><p>' . esc_html__( 'This is the next report for the same client. The client details and links are carried over, and last time\'s "after" numbers are now the "before" ones. Plan and other details, texts, checklists, tables, images and sign-off start empty or from the template. Check the title, period and links, then fill it in and save.', 'recapkit' ) . '</p></div>';
+	}
+
 	/* ------------------------------------------------------------------ edit screen */
 
 	/** Scripts and styles for the report screen. */
@@ -257,6 +433,10 @@ final class RecapKit_Reports {
 			echo '<a class="button" href="' . esc_url( self::action_url( 'recapkit_pdf', $post->ID ) ) . '">' . esc_html__( 'Download PDF', 'recapkit' ) . '</a>';
 			echo '</p>';
 			echo '<p class="description">' . esc_html__( 'Preview and PDF show the last saved version.', 'recapkit' ) . '</p>';
+			if ( self::can_start_next( $post ) ) {
+				echo '<p><a class="button recapkit-next" href="' . esc_url( self::action_url( 'recapkit_next', $post->ID ) ) . '">' . esc_html__( 'Start next report', 'recapkit' ) . '</a></p>';
+				echo '<p class="description">' . esc_html__( 'Same client and template, for the next period. This report stays as it is.', 'recapkit' ) . '</p>';
+			}
 		}
 		if ( current_user_can( 'delete_post', $post->ID ) ) {
 			echo '<p class="recapkit-trash"><a class="submitdelete" href="' . esc_url( get_delete_post_link( $post->ID ) ) . '">' . esc_html__( 'Move to Trash', 'recapkit' ) . '</a></p>';
@@ -412,7 +592,7 @@ final class RecapKit_Reports {
 		do_action( 'recapkit_report_column', $column, $post_id );
 	}
 
-	/** Preview and PDF in the list's row actions. */
+	/** Preview, PDF and the next report in the list's row actions. */
 	public static function row_actions( $actions, $post ) {
 		if ( RecapKit_Post_Types::REPORT !== $post->post_type || 'trash' === $post->post_status || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return $actions;
@@ -420,17 +600,20 @@ final class RecapKit_Reports {
 		unset( $actions['inline hide-if-no-js'] );
 		$actions['recapkit_preview'] = '<a href="' . esc_url( self::action_url( 'recapkit_preview', $post->ID ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview', 'recapkit' ) . '</a>';
 		$actions['recapkit_pdf']     = '<a href="' . esc_url( self::action_url( 'recapkit_pdf', $post->ID ) ) . '">' . esc_html__( 'PDF', 'recapkit' ) . '</a>';
+		if ( self::can_start_next( $post ) ) {
+			$actions['recapkit_next'] = '<a href="' . esc_url( self::action_url( 'recapkit_next', $post->ID ) ) . '">' . esc_html__( 'Start next report', 'recapkit' ) . '</a>';
+		}
 		return $actions;
 	}
 
 	/* ------------------------------------------------------------------ preview and PDF */
 
-	/** Nonced admin-post URL for preview or PDF. */
+	/** Nonced admin-post URL for preview, PDF or the next report. */
 	public static function action_url( $action, $post_id ) {
 		return wp_nonce_url( admin_url( 'admin-post.php?action=' . $action . '&report=' . (int) $post_id ), $action . '_' . (int) $post_id );
 	}
 
-	/** The report a preview or PDF request is for, after the nonce and capability checks. */
+	/** The report a preview, PDF or next-report request is for, after the nonce and capability checks. */
 	private static function requested_report( $action ) {
 		$post_id = absint( $_GET['report'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked on the next line
 		check_admin_referer( $action . '_' . $post_id );
