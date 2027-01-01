@@ -4,7 +4,7 @@ Tags: client report, website report, maintenance report, pdf report, agency
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,8 @@ RecapKit turns the work you do for clients into clear, branded reports: monthly 
 Drag sections and blocks into place, preview the template with sample content, and save. Start blank or from a ready-made template: monthly website care, project handover or website audit.
 
 **Reports in minutes.** Pick a template, fill in the client's details and the blocks, preview, download the PDF. Each report keeps the version of the template it was made from, so improving a template never changes reports you've already sent.
+
+**The next report in one click.** Monthly client? Choose "Start next report" on last month's report. The client, template, plan details and links are carried over, the period moves on, and last month's "after" numbers become this month's "before". Checklists, texts, tables, sign-off and approval start fresh, and the report you already sent stays exactly as it was.
 
 **Your brand.** Logo, accent colour, a bold or clean cover, your own footer on every page, and A4 or US Letter paper.
 
@@ -74,6 +76,10 @@ No. A report copies its template when it's created. Later changes to the templat
 
 Your server lacks something the PDF library needs (the PHP mbstring, dom or gd extension). RecapKit then shows the report in the browser so you can use Print › Save as PDF, and says what's missing.
 
+= How do I make next month's report for the same client? =
+
+Open last month's report, or find it in the list, and choose **Start next report**. You get a new report for the same client on the current version of its template. Details, links and the previous numbers are filled in; everything that describes one month is empty. The period moves on when it's written like "November 2026", "2026-11" or "Q4 2026"; otherwise you type it. The new report is kept once you save it.
+
 = Can I put passwords in a report? =
 
 Please don't. PDFs get forwarded. Share passwords through a password manager.
@@ -109,6 +115,9 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 
 == Changelog ==
 
+= 1.3.0 =
+* New: Start next report. One click on a saved report starts the next period's report for the same client: client, template, details and links carried over, the period moved on, and the previous "after" numbers as the new "before". Checklists, texts, tables, images, sign-off and approval start fresh. The original report isn't changed.
+
 = 1.2.0 =
 * New: Custom CSS in Settings, added after RecapKit's styles in every PDF and preview.
 * New: paper size setting, A4 or US Letter. The cover adapts to the page.
@@ -140,6 +149,9 @@ It stays, unless you tick "Delete all reports, templates and settings when the p
 * First release: template builder with ten block types, four starter templates, reports with preview and PDF, branding, optional approval, template export and import.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Repeat monthly client reports in one click: start the next period's report from the last one.
 
 = 1.2.0 =
 Make reports your own: Custom CSS, US Letter paper, theme template overrides and developer filters.

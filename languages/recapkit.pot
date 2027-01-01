@@ -1,15 +1,15 @@
-# Copyright (C) 2026 Aditya Shah
+# Copyright (C) 2027 Aditya Shah
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: RecapKit – Client & Website Reports for Agencies 1.1.3\n"
+"Project-Id-Version: RecapKit – Client & Website Reports for Agencies 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ethicaladitya/recapkit/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T05:50:23+00:00\n"
+"POT-Creation-Date: 2027-01-01T10:46:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: recapkit\n"
@@ -192,7 +192,7 @@ msgid "%1$s: %2$s"
 msgstr ""
 
 #: includes/class-recapkit-blocks.php:483
-#: includes/class-recapkit-reports.php:216
+#: includes/class-recapkit-reports.php:367
 msgid "Add images"
 msgstr ""
 
@@ -261,7 +261,7 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
-#: includes/class-recapkit-blocks.php:766
+#: includes/class-recapkit-blocks.php:774
 msgid "No change"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgid "Move down"
 msgstr ""
 
 #: includes/class-recapkit-builder.php:84
-#: includes/class-recapkit-settings.php:163
+#: includes/class-recapkit-settings.php:179
 msgid "Remove"
 msgstr ""
 
@@ -552,7 +552,7 @@ msgstr ""
 #: includes/class-recapkit-builder.php:241
 #: includes/class-recapkit-builder.php:343
 #: includes/class-recapkit-post-types.php:67
-#: includes/class-recapkit-reports.php:387
+#: includes/class-recapkit-reports.php:542
 #: includes/class-recapkit-transfer.php:127
 msgid "Template"
 msgstr ""
@@ -727,13 +727,13 @@ msgstr ""
 msgid "The PDF couldn't be made. Use your browser's Print › Save as PDF instead."
 msgstr ""
 
-#: includes/class-recapkit-pdf.php:137
+#: includes/class-recapkit-pdf.php:138
 #: includes/class-recapkit-settings.php:32
 msgid "DRAFT"
 msgstr ""
 
 #. translators: 1: page number, 2: number of pages
-#: includes/class-recapkit-pdf.php:139
+#: includes/class-recapkit-pdf.php:140
 #, php-format
 msgid "%1$d / %2$d"
 msgstr ""
@@ -741,12 +741,12 @@ msgstr ""
 #: includes/class-recapkit-plugin.php:52
 #: includes/class-recapkit-post-types.php:33
 #: includes/class-recapkit-post-types.php:34
-#: includes/class-recapkit-reports.php:107
+#: includes/class-recapkit-reports.php:109
 msgid "Add report"
 msgstr ""
 
 #: includes/class-recapkit-plugin.php:54
-#: includes/class-recapkit-settings.php:144
+#: includes/class-recapkit-settings.php:160
 msgid "Report settings"
 msgstr ""
 
@@ -757,8 +757,8 @@ msgstr ""
 
 #: includes/class-recapkit-post-types.php:30
 #: includes/class-recapkit-render.php:77
-#: includes/class-recapkit-reports.php:225
-#: includes/class-recapkit-reports.php:386
+#: includes/class-recapkit-reports.php:376
+#: includes/class-recapkit-reports.php:541
 #: starters/blank.php:13
 msgid "Report"
 msgstr ""
@@ -789,147 +789,164 @@ msgstr ""
 
 #: includes/class-recapkit-post-types.php:40
 #: includes/class-recapkit-post-types.php:41
-#: includes/class-recapkit-reports.php:375
+#: includes/class-recapkit-reports.php:530
 msgid "Report saved."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:111
+#: includes/class-recapkit-reports.php:113
 msgid "No templates yet"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:113
+#: includes/class-recapkit-reports.php:115
 msgid "A report is made from a template: the sections and blocks your team fills in. Start from a ready-made one or build your own."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:114
+#: includes/class-recapkit-reports.php:116
 msgid "Create a template"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:116
+#: includes/class-recapkit-reports.php:118
 msgid "An administrator needs to create a template first, in Reports › Templates."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:120
+#: includes/class-recapkit-reports.php:122
 msgid "Which template is this report for?"
 msgstr ""
 
 #. translators: %d: number of sections
-#: includes/class-recapkit-reports.php:134
+#: includes/class-recapkit-reports.php:136
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-recapkit-reports.php:138
+#: includes/class-recapkit-reports.php:140
 msgid "Start report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-recapkit-reports.php:142
+#: includes/class-recapkit-reports.php:144
 #, php-format
 msgid "from %s"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:150
+#: includes/class-recapkit-reports.php:152
 msgid "Manage templates"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:161
+#: includes/class-recapkit-reports.php:163
 msgid "You can't add reports."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:165
+#: includes/class-recapkit-reports.php:167
 msgid "That template isn't available."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:217
+#: includes/class-recapkit-reports.php:334
+msgid "Save this report before starting the next one."
+msgstr ""
+
+#: includes/class-recapkit-reports.php:349
+msgid "This is the next report for the same client. Client details, plan details and links are carried over, and last time's \"after\" numbers are now the \"before\" ones. Texts, checklists, tables and sign-off start fresh. Check the period, fill it in and save."
+msgstr ""
+
+#: includes/class-recapkit-reports.php:368
 msgid "Add to report"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:226
+#: includes/class-recapkit-reports.php:377
 msgid "Client and report"
 msgstr ""
 
 #. translators: %s: template name
-#: includes/class-recapkit-reports.php:240
+#: includes/class-recapkit-reports.php:391
 #, php-format
 msgid "Template: %s"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:251
+#: includes/class-recapkit-reports.php:402
 msgid "Save report"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:256
-#: includes/class-recapkit-reports.php:421
+#: includes/class-recapkit-reports.php:407
+#: includes/class-recapkit-reports.php:576
 msgid "Preview"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:256
+#: includes/class-recapkit-reports.php:407
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:257
-#: templates/report.php:156
+#: includes/class-recapkit-reports.php:408
+#: templates/report.php:171
 msgid "Download PDF"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:259
+#: includes/class-recapkit-reports.php:410
 msgid "Preview and PDF show the last saved version."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:262
+#: includes/class-recapkit-reports.php:412
+#: includes/class-recapkit-reports.php:579
+msgid "Start next report"
+msgstr ""
+
+#: includes/class-recapkit-reports.php:413
+msgid "Same client and template, for the next period. This report stays as it is."
+msgstr ""
+
+#: includes/class-recapkit-reports.php:417
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:272
-#: includes/class-recapkit-reports.php:388
+#: includes/class-recapkit-reports.php:427
+#: includes/class-recapkit-reports.php:543
 msgid "Client"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:272
+#: includes/class-recapkit-reports.php:427
 msgid "Acme Bakery"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:273
-#: includes/class-recapkit-reports.php:389
-#: templates/report.php:27
+#: includes/class-recapkit-reports.php:428
+#: includes/class-recapkit-reports.php:544
+#: templates/report.php:35
 msgid "Website"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:274
-#: includes/class-recapkit-reports.php:390
+#: includes/class-recapkit-reports.php:429
+#: includes/class-recapkit-reports.php:545
 msgid "Report date"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:275
-#: templates/report.php:28
+#: includes/class-recapkit-reports.php:430
+#: templates/report.php:36
 msgid "Period"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:275
+#: includes/class-recapkit-reports.php:430
 msgid "e.g. October 2026"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:276
-#: templates/report.php:30
+#: includes/class-recapkit-reports.php:431
+#: templates/report.php:38
 msgid "Prepared by"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:301
+#: includes/class-recapkit-reports.php:456
 msgid "This section has no blocks."
 msgstr ""
 
-#: includes/class-recapkit-reports.php:370
+#: includes/class-recapkit-reports.php:525
 msgid "Report title (left empty: client and template)"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:422
+#: includes/class-recapkit-reports.php:577
 msgid "PDF"
 msgstr ""
 
-#: includes/class-recapkit-reports.php:439
+#: includes/class-recapkit-reports.php:597
 msgid "You can't view this report."
 msgstr ""
 
@@ -989,113 +1006,134 @@ msgstr ""
 msgid "Report reopened for changes."
 msgstr ""
 
-#: includes/class-recapkit-settings.php:126
+#: includes/class-recapkit-settings.php:142
 msgid "Choose a logo"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:127
+#: includes/class-recapkit-settings.php:143
 msgid "Use this logo"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:149
+#: includes/class-recapkit-settings.php:165
 msgid "Branding"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:150
+#: includes/class-recapkit-settings.php:166
 msgid "How every report and PDF looks."
 msgstr ""
 
-#: includes/class-recapkit-settings.php:153
+#: includes/class-recapkit-settings.php:169
 msgid "Company name"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:157
+#: includes/class-recapkit-settings.php:173
 msgid "Logo"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:162
+#: includes/class-recapkit-settings.php:178
 msgid "Choose logo"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:165
+#: includes/class-recapkit-settings.php:181
 msgid "A PNG or JPG from the media library. Shown on the cover."
 msgstr ""
 
-#: includes/class-recapkit-settings.php:169
+#: includes/class-recapkit-settings.php:185
 msgid "Accent colour"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:173
-#: includes/class-recapkit-settings.php:176
+#: includes/class-recapkit-settings.php:189
+#: includes/class-recapkit-settings.php:192
 msgid "Cover"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:177
+#: includes/class-recapkit-settings.php:193
 msgid "Bold: the accent colour fills the cover"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:178
+#: includes/class-recapkit-settings.php:194
 msgid "Clean: white, with an accent stripe"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:183
+#: includes/class-recapkit-settings.php:199
 msgid "Footer"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:186
+#: includes/class-recapkit-settings.php:202
 msgid "At the bottom of every page. {year} and {company} are filled in."
 msgstr ""
 
-#: includes/class-recapkit-settings.php:191
-msgid "Review"
-msgstr ""
-
-#: includes/class-recapkit-settings.php:192
-msgid "Optional: have reports approved before they go out."
-msgstr ""
-
-#: includes/class-recapkit-settings.php:195
-msgid "Approval"
-msgstr ""
-
-#: includes/class-recapkit-settings.php:197
-msgid "Reports need approval before the final PDF"
-msgstr ""
-
-#: includes/class-recapkit-settings.php:198
-msgid "Until a report is approved, its PDF carries a watermark. Once approved, only approvers can change it."
-msgstr ""
-
-#: includes/class-recapkit-settings.php:202
-#: includes/class-recapkit-settings.php:205
-msgid "Approvers"
+#: includes/class-recapkit-settings.php:206
+#: includes/class-recapkit-settings.php:209
+msgid "Paper size"
 msgstr ""
 
 #: includes/class-recapkit-settings.php:210
-msgid "None ticked: every editor and administrator can approve."
+msgid "A4"
 msgstr ""
 
-#: includes/class-recapkit-settings.php:214
-msgid "Watermark"
+#: includes/class-recapkit-settings.php:211
+msgid "US Letter"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:216
+msgid "Custom CSS"
 msgstr ""
 
 #: includes/class-recapkit-settings.php:219
-msgid "Data"
-msgstr ""
-
-#: includes/class-recapkit-settings.php:222
-msgid "When deleted"
+msgid "Added after RecapKit's own styles in every PDF and preview, so your rules win. Units like pt and mm work best in PDFs."
 msgstr ""
 
 #: includes/class-recapkit-settings.php:224
-msgid "Delete all reports, templates and settings when the plugin is deleted"
+msgid "Review"
 msgstr ""
 
 #: includes/class-recapkit-settings.php:225
+msgid "Optional: have reports approved before they go out."
+msgstr ""
+
+#: includes/class-recapkit-settings.php:228
+msgid "Approval"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:230
+msgid "Reports need approval before the final PDF"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:231
+msgid "Until a report is approved, its PDF carries a watermark. Once approved, only approvers can change it."
+msgstr ""
+
+#: includes/class-recapkit-settings.php:235
+#: includes/class-recapkit-settings.php:238
+msgid "Approvers"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:243
+msgid "None ticked: every editor and administrator can approve."
+msgstr ""
+
+#: includes/class-recapkit-settings.php:247
+msgid "Watermark"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:252
+msgid "Data"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:255
+msgid "When deleted"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:257
+msgid "Delete all reports, templates and settings when the plugin is deleted"
+msgstr ""
+
+#: includes/class-recapkit-settings.php:258
 msgid "Off: they stay in the database, ready if the plugin is installed again."
 msgstr ""
 
-#: includes/class-recapkit-settings.php:229
+#: includes/class-recapkit-settings.php:262
 msgid "Save settings"
 msgstr ""
 
@@ -1442,7 +1480,7 @@ msgid "Tasks"
 msgstr ""
 
 #: starters/care.php:117
-#: templates/report.php:29
+#: templates/report.php:37
 msgid "Date"
 msgstr ""
 
@@ -1603,14 +1641,14 @@ msgstr ""
 msgid "Accepted by"
 msgstr ""
 
-#: templates/report.php:26
+#: templates/report.php:34
 msgid "Prepared for"
 msgstr ""
 
-#: templates/report.php:160
+#: templates/report.php:175
 msgid "Not approved yet: the PDF carries a watermark until it is."
 msgstr ""
 
-#: templates/report.php:203
+#: templates/report.php:218
 msgid "This report is empty so far."
 msgstr ""
